@@ -1913,6 +1913,67 @@
       switchTab(state.activeTab || "today");
     });
   </script>
+  <script>
+(function () {
+  function closeShaabanDrawer() {
+    var panels = document.querySelectorAll(
+      ".sidebar, .drawer, .side-menu, .nav-drawer, .offcanvas, #sidebar, #drawer, #sideMenu, #navDrawer"
+    );
+    var backdrops = document.querySelectorAll(
+      ".backdrop, .overlay, .drawer-backdrop, .sidebar-backdrop, #backdrop, #overlay"
+    );
+
+    panels.forEach(function (el) {
+      el.classList.remove("open", "active", "show", "is-open", "visible", "drawer-open");
+      el.setAttribute("aria-hidden", "true");
+      el.style.transform = "translateX(100%)";
+      el.style.visibility = "hidden";
+      el.style.opacity = "0";
+      el.style.pointerEvents = "none";
+    });
+
+    backdrops.forEach(function (bg) {
+      bg.classList.remove("open", "active", "show", "is-open", "visible");
+      bg.style.display = "none";
+      bg.style.opacity = "0";
+      bg.style.pointerEvents = "none";
+    });
+
+    document.body.classList.remove("sidebar-open", "drawer-open", "menu-open", "overflow-hidden", "no-scroll");
+    document.documentElement.classList.remove("sidebar-open", "drawer-open", "menu-open");
+    document.body.style.overflow = "";
+  }
+
+  function handleTrigger(event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+
+    var closeAction = target.closest(
+      ".close-btn, .close-drawer, .close-sidebar, .drawer-close, .sidebar-close, [data-close-drawer], [data-dismiss='drawer']"
+    );
+    var navLink = target.closest(
+      ".sidebar a, .sidebar button, .drawer a, .drawer button, .side-menu a, .side-menu button, #sidebar a, #sidebar button, #drawer a, #drawer button"
+    );
+    var backdropHit = target.closest(
+      ".backdrop, .overlay, .drawer-backdrop, .sidebar-backdrop, #backdrop, #overlay"
+    );
+
+    if (closeAction || backdropHit) {
+      event.preventDefault();
+      closeShaabanDrawer();
+      return;
+    }
+
+    if (navLink) {
+      setTimeout(closeShaabanDrawer, 60);
+    }
+  }
+
+  document.addEventListener("click", handleTrigger, true);
+  document.addEventListener("touchend", handleTrigger, true);
+})();
+</script>
+
 </body>
 
 ```
