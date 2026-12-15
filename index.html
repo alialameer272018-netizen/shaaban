@@ -1,797 +1,1918 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4f46e5" />
-  <title>مفكرة شعبان الخير</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
+  <meta name="theme-color" content="#1e4d3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="شعبان الخير" />
+  <meta name="description" content="مفكّرة شعبان الخير — برنامج عبادي يومي هادئ يعمل دون إنترنت مستمد من كتاب أعمال شهر شعبان." />
+  <title>مفكّرة شعبان الخير — برنامج عبادي يومي هادئ</title>
+
+  <!-- تحميل Tailwind CSS للتصميم المتجاوب والمنسق -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- تحميل خطوط عربية أصيلة مع بدائل محلية آمنة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emeraldCalm: {
+              50: '#f2f8f5',
+              100: '#e0efe8',
+              200: '#c1dfd2',
+              500: '#246b51',
+              600: '#1c5640',
+              700: '#174534',
+              800: '#12372a',
+              900: '#0e2c22'
+            },
+            paperWarm: '#fbf7ef',
+            paperSepia: '#f4ead5',
+            charcoalNight: '#121514',
+            charcoalCard: '#1a1f1d'
+          },
+          fontFamily: {
+            ui: ['"IBM Plex Sans Arabic"', 'system-ui', '-apple-system', 'sans-serif'],
+            amiri: ['"Amiri"', '"Noto Naskh Arabic"', 'serif'],
+            scheherazade: ['"Scheherazade New"', '"Amiri"', 'serif'],
+            ruqaa: ['"Aref Ruqaa"', '"Amiri"', 'serif'],
+            naskh: ['"Noto Naskh Arabic"', '"Amiri"', 'serif'],
+            plex: ['"IBM Plex Sans Arabic"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
+    /* أنماط مخصصة للراحة البصرية والورق والقراءة الهادئة */
     :root {
-      --bg: #fdf8ee;
-      --paper: #fffdf9;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --accent: #0f766e;
-      --border: #e2e8f0;
-      --drawer-bg: linear-gradient(180deg, #5b52f0 0%, #4338ca 100%);
+      --bg-app: #f7f4ed;
+      --bg-surface: #ffffff;
+      --bg-paper: #fbf7ef;
+      --text-main: #1d2622;
+      --text-muted: #5b6862;
+      --border-subtle: #e5dfd2;
+      --accent-primary: #1e5641;
+      --accent-gold: #9c7429;
     }
 
-    body.theme-old-paper {
-      --bg: #f4ead5;
-      --paper: #fbf5e6;
-      --ink: #2c2116;
-      --muted: #6b5a47;
-      --border: #dfd0b1;
+    html.theme-night {
+      --bg-app: #101412;
+      --bg-surface: #181e1b;
+      --bg-paper: #141916;
+      --text-main: #e8ece9;
+      --text-muted: #9aa7a0;
+      --border-subtle: #28322d;
+      --accent-primary: #389872;
+      --accent-gold: #d4a64a;
     }
 
-    body.font-amiri {
-      font-family: "Amiri", Georgia, "Times New Roman", serif;
-    }
-
-    body:not(.font-amiri) {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    html.theme-sepia {
+      --bg-app: #efe5d1;
+      --bg-surface: #f8f1e3;
+      --bg-paper: #f3e8d2;
+      --text-main: #2b2116;
+      --text-muted: #6b5944;
+      --border-subtle: #decfa9;
+      --accent-primary: #275d47;
+      --accent-gold: #8c6219;
     }
 
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      padding-bottom: 78px;
-      transition: background 0.2s ease, color 0.2s ease;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    .surface-card {
+      background-color: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .paper-canvas {
+      background-color: var(--bg-paper);
+      color: var(--text-main);
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      font-weight: 700;
+    .muted-text {
+      color: var(--text-muted);
     }
 
-    .brand-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
+    .subtle-border {
+      border-color: var(--border-subtle);
     }
 
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      opacity: 0.9;
+    /* خطوط القارئ الورقي */
+    .reader-font-amiri { font-family: "Amiri", "Noto Naskh Arabic", serif; }
+    .reader-font-scheherazade { font-family: "Scheherazade New", "Amiri", serif; }
+    .reader-font-ruqaa { font-family: "Aref Ruqaa", "Amiri", serif; }
+    .reader-font-naskh { font-family: "Noto Naskh Arabic", "Amiri", serif; }
+    .reader-font-plex { font-family: "IBM Plex Sans Arabic", sans-serif; }
+
+    /* نبض لطيف عند عدّ المسبحة */
+    @keyframes gentlePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.97); }
+      100% { transform: scale(1); }
+    }
+    .tasbih-pop {
+      animation: gentlePop 160ms ease-out;
     }
 
-    .icon-btn {
-      border: 0;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      font-size: 20px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
+    /* إخفاء شريط التمرير الأفقي في شرائط الاختيار مع إبقاء السحب سهلاً */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* القائمة الجانبية والطبقة الخلفية */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      z-index: 40;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
-    }
-
-    .drawer-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    aside.side-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(82vw, 320px);
-      background: var(--drawer-bg);
-      color: #ffffff;
-      z-index: 50;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-      transform: translateX(100%);
-      visibility: hidden;
-      pointer-events: none;
-      transition: transform 0.25s ease, visibility 0.25s ease;
-      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.25);
-    }
-
-    aside.side-drawer.is-open {
-      transform: translateX(0);
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .drawer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .drawer-close {
-      border: 0;
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .drawer-section-title {
-      font-size: 12px;
-      opacity: 0.85;
-      margin: 6px 4px 2px;
-    }
-
-    .drawer-item {
-      width: 100%;
-      border: 0;
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: right;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drawer-item:hover,
-    .drawer-item:active {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .drawer-footer {
-      margin-top: auto;
-      font-size: 12px;
-      opacity: 0.85;
-      text-align: center;
-      padding-top: 10px;
-    }
-
-    main.container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 18px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 0 0 12px;
-      line-height: 1.6;
-    }
-
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .day-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 10px 0;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .day-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .row-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .btn.active-option {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    textarea, input[type="text"] {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 15px;
-      font-family: inherit;
-    }
-
-    textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
-
-    .tasbih-box {
-      text-align: center;
-      padding: 12px 0;
-    }
-
-    .tasbih-count {
-      font-size: 44px;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 10px 0 16px;
-    }
-
-    nav.bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 25;
-      background: var(--paper);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
-    }
-
-    .nav-tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 4px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .nav-tab.active {
-      color: var(--primary);
-      background: rgba(79, 70, 229, 0.09);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 86px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      z-index: 70;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
+    /* مسافة أمان أسفل الصفحة للشريط السفلي على الجوال */
+    .safe-bottom-pad {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
     }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">☾</div>
-      <div>
-        <h1 class="brand-title">مفكرة شعبان الخير</h1>
-        <p class="brand-sub">برنامج عبادي يومي هادئ • يعمل محلياً</p>
+<body class="min-h-screen selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- شريط إشعارات أو رسائل داخلية بديلة عن alert/confirm -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] rounded-2xl px-4 py-3 text-sm font-medium shadow-lg border transition-all duration-200 surface-card subtle-border">
+    <div class="flex items-center justify-between gap-3">
+      <span id="toastMessage" class="leading-relaxed"></span>
+      <button type="button" onclick="hideToast()" class="text-xs px-2 py-1 rounded-lg opacity-75 hover:opacity-100">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- الترويسة العلوية الثابتة الهادئة -->
+  <header id="mainHeader" class="sticky top-0 z-30 backdrop-blur-md border-b subtle-border" style="background-color: color-mix(in srgb, var(--bg-app) 88%, transparent);">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- شعار هلال ونور هادئ بصيغة SVG -->
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 border subtle-border" style="background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent); color: var(--accent-primary);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            <circle cx="17.5" cy="5.5" r="1" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold truncate leading-snug" style="color: var(--accent-primary);">
+            مفكّرة شعبان الخير
+          </h1>
+          <p class="text-[11px] sm:text-xs muted-text truncate">
+            برنامج عبادي يومي هادئ • يعمل 100% دون إنترنت
+          </p>
+        </div>
+      </div>
+
+      <!-- أزرار سريعة للتبديل الفوري للوضع الليلي/الورقي أو فتح القارئ -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="offlineBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border subtle-border muted-text">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>أوفلاين</span>
+        </span>
+        <button type="button" onclick="cycleThemeQuick()" title="تبديل نمط الإضاءة" class="p-2.5 rounded-xl border subtle-border surface-card hover:opacity-90 transition active:scale-95">
+          <svg id="themeIconSvg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" onclick="switchTab('reader')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-sm transition active:scale-95" style="background-color: var(--accent-primary);">
+          القارئ الورقي
+        </button>
       </div>
     </div>
-    <button id="openDrawerBtn" class="icon-btn" type="button" aria-label="فتح القائمة الجانبية">☰</button>
+
+    <!-- شريط التنقل العلوي للشاشات المتوسطة والكبيرة -->
+    <nav class="hidden md:block border-t subtle-border">
+      <div class="max-w-5xl mx-auto px-4 flex items-center gap-1 py-1.5" id="desktopNav">
+        <button data-tab="today" onclick="switchTab('today')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition">اليوم</button>
+        <button data-tab="planner" onclick="switchTab('planner')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition">المفكرة</button>
+        <button data-tab="tasbih" onclick="switchTab('tasbih')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition">المسبحة</button>
+        <button data-tab="reader" onclick="switchTab('reader')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition">القارئ الورقي</button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition">الإعدادات</button>
+      </div>
+    </nav>
   </header>
 
-  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <!-- المحتوى الرئيسي للتطبيق -->
+  <main id="appMain" class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 safe-bottom-pad">
 
-  <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
-    <div class="drawer-top">
-      <strong>عناصر التحكم السريعة</strong>
-      <button id="closeDrawerBtn" class="drawer-close" type="button" aria-label="إغلاق القائمة الجانبية">✕</button>
-    </div>
+    <!-- ============================================================
+         1. قسم اليوم (Today's Worship View)
+         ============================================================ -->
+    <section id="view-today" class="tab-view space-y-4">
+      <!-- بطاقة اختيار اليوم والمحطات الخاصة -->
+      <div class="rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="selectedDayBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold" style="background-color: color-mix(in srgb, var(--accent-primary) 14%, transparent); color: var(--accent-primary);">
+                اليوم 1 من شعبان
+              </span>
+              <span id="selectedDayOccasionBadge" class="hidden inline-flex items-center px-3 py-1 rounded-full text-xs font-bold" style="background-color: color-mix(in srgb, var(--accent-gold) 16%, transparent); color: var(--accent-gold);"></span>
+            </div>
+            <h2 id="selectedDayTitle" class="text-lg sm:text-xl font-bold mt-1.5">غُرّة شهر شعبان المبارك</h2>
+            <p id="selectedDaySubtitle" class="text-xs sm:text-sm muted-text mt-0.5">
+              «هذا يوم غرة شعبان الكريم، سماه ربنا شعبان لتشعب الخيرات فيه...»
+            </p>
+          </div>
 
-    <div class="drawer-section-title">إجراءات سريعة</div>
-    <button class="drawer-item" type="button" data-goto-tab="today">
-      <span>الرئيسية (اليوم)</span>
-      <span>⌂</span>
-    </button>
-    <button class="drawer-item" type="button" data-goto-tab="notes">
-      <span>المفكرة اليومية</span>
-      <span>✎</span>
-    </button>
-    <button class="drawer-item" type="button" data-goto-tab="tasbih">
-      <span>المسبحة الإلكترونية</span>
-      <span>◎</span>
-    </button>
-    <button class="drawer-item" type="button" data-goto-tab="settings">
-      <span>الإعدادات والتخصيص</span>
-      <span>⚙</span>
-    </button>
+          <!-- أزرار تنقل سريع بين الأيام -->
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="stepDay(-1)" class="px-3 py-2 rounded-xl border subtle-border text-xs font-semibold hover:opacity-80 transition active:scale-95">
+              ← اليوم السابق
+            </button>
+            <button type="button" onclick="stepDay(1)" class="px-3 py-2 rounded-xl border subtle-border text-xs font-semibold hover:opacity-80 transition active:scale-95">
+              اليوم التالي →
+            </button>
+          </div>
+        </div>
 
-    <div class="drawer-section-title">أدوات</div>
-    <button id="shareAppBtn" class="drawer-item" type="button">
-      <span>مشاركة التطبيق</span>
-      <span>⤴</span>
-    </button>
-    <button id="drawerCloseActionBtn" class="drawer-item" type="button">
-      <span>إغلاق القائمة</span>
-      <span>×</span>
-    </button>
+        <!-- شريط أرقام الأيام من 1 إلى 30 -->
+        <div>
+          <label class="block text-xs font-semibold muted-text mb-2">اختر يوم الشهر (1 – 30 شعبان):</label>
+          <div id="daySelectorStrip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
 
-    <div class="drawer-footer">الإصدار 1.0 • مفكرة شعبان الخير</div>
-  </aside>
+        <!-- أزرار القفز السريع للمحطات والمناسبات الخاصة -->
+        <div>
+          <span class="block text-xs font-semibold muted-text mb-2">محطات ومناسبات شعبان الخاصة:</span>
+          <div class="flex flex-wrap gap-1.5 sm:gap-2">
+            <button type="button" onclick="selectDay(3)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border subtle-border hover:border-emerald-600 transition">3 شعبان • مولد الإمام الحسين ع</button>
+            <button type="button" onclick="selectDay(4)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border subtle-border hover:border-emerald-600 transition">4 شعبان • مولد أبي الفضل العباس ع</button>
+            <button type="button" onclick="selectDay(5)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border subtle-border hover:border-emerald-600 transition">5 شعبان • مولد الإمام السجاد ع</button>
+            <button type="button" onclick="openNight15ModalOrJump()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border subtle-border hover:border-emerald-600 transition" style="color: var(--accent-gold);">ليلة 15 شعبان • الإحياء والمناجاة</button>
+            <button type="button" onclick="selectDay(15)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border subtle-border hover:border-emerald-600 transition">يوم 15 شعبان • المولد والزيارة</button>
+            <button type="button" onclick="jumpToNearestThursday()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border subtle-border hover:border-emerald-600 transition">يوم الخميس • صلاة وصوم</button>
+            <button type="button" onclick="selectDay(28)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border subtle-border hover:border-emerald-600 transition">الجمعة الأخيرة ووداع شعبان</button>
+          </div>
+        </div>
 
-  <main class="container">
-    <!-- تبويب اليوم -->
-    <section id="tab-today" class="tab-panel">
-      <div class="card">
-        <h2 id="selectedDayHeading">اليوم 1 من شعبان</h2>
-        <p id="selectedDayDesc" class="muted">
-          بداية شهر شعبان المبارك؛ اغتنم أيامه بالذكر والاستغفار وتلاوة القرآن والأعمال الصالحة.
-        </p>
-        <div class="row-actions">
-          <button id="prevDayBtn" class="btn" type="button">← اليوم السابق</button>
-          <button id="nextDayBtn" class="btn" type="button">اليوم التالي →</button>
+        <!-- شريط إنجاز أعمال اليوم المختار -->
+        <div class="pt-2 border-t subtle-border">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold muted-text">إنجاز أعمال هذا اليوم</span>
+            <span id="dayProgressLabel" class="font-bold" style="color: var(--accent-primary);">0 / 0</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: color-mix(in srgb, var(--border-subtle) 70%, transparent);">
+            <div id="dayProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--accent-primary);"></div>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>اختر يوم الشهر (1 – 30 شعبان)</h2>
-        <div id="daysGrid" class="days-grid"></div>
+      <!-- بطاقة فضل الصيام اليومي من 1 إلى 30 يوماً -->
+      <div id="fastingMeritCard" class="rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wide" style="color: var(--accent-gold);">فضل الصيام في شعبان</span>
+            <h3 id="fastingMeritTitle" class="text-base sm:text-lg font-bold mt-1">ثواب صيام اليوم الأول من شعبان</h3>
+            <p id="fastingMeritText" class="text-sm leading-relaxed mt-1.5 muted-text"></p>
+          </div>
+          <button type="button" onclick="openReaderWithText('fasting_merits')" class="shrink-0 px-3 py-2 rounded-xl border subtle-border text-xs font-semibold hover:opacity-85 transition">
+            قراءة سجل الصيام (1–30)
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الأعمال مرتبة حسب الوقت والمناسبة مع مربعات إتمام وعدادات سريعة -->
+      <div id="dailyActsContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ============================================================
+         2. قسم المفكرة (30-Day Interactive Grid & Custom Awrad)
+         ============================================================ -->
+    <section id="view-planner" class="tab-view hidden space-y-5">
+      <!-- شبكة الأيام الثلاثين التفاعلية -->
+      <div class="rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold">المفكرة الثلاثينية لشهر شعبان</h2>
+            <p class="text-xs sm:text-sm muted-text">متابعة التقدم اليومي عبر 30 يوماً والانتقال المباشر لأي يوم</p>
+          </div>
+          <div class="text-left">
+            <span id="monthCompletionSummary" class="text-sm font-bold" style="color: var(--accent-primary);">0% مكتمل</span>
+            <p class="text-[11px] muted-text">إجمالي الأعمال المنجزة</p>
+          </div>
+        </div>
+
+        <div id="thirtyDayGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <!-- قسم الأوراد والأعمال المخصصة -->
+      <div class="rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">أورادي وأعمالي المخصصة</h3>
+          <p class="text-xs sm:text-sm muted-text">أضف أوراداً شخصية (تلاوة، صدقة، استغفار، أو صلة رحم) وتابع عدّها وإتمامها</p>
+        </div>
+
+        <!-- نموذج إضافة ورد مخصص -->
+        <form id="customWirdForm" onsubmit="addCustomWird(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 rounded-2xl border subtle-border paper-canvas">
+          <div class="sm:col-span-6">
+            <label for="wirdTitleInput" class="block text-xs font-semibold mb-1">عنوان الورد أو العمل</label>
+            <input id="wirdTitleInput" type="text" required placeholder="مثال: قراءة جزء من القرآن أو صدقة يومية" class="w-full px-3 py-2 rounded-xl border subtle-border surface-card text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="wirdTargetInput" class="block text-xs font-semibold mb-1">الهدف (اختياري)</label>
+            <input id="wirdTargetInput" type="number" min="1" max="100000" value="1" class="w-full px-3 py-2 rounded-xl border subtle-border surface-card text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div class="sm:col-span-3 flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white shadow-sm transition active:scale-95" style="background-color: var(--accent-primary);">
+              + إضافة ورد
+            </button>
+          </div>
+        </form>
+
+        <!-- قائمة الأوراد المخصصة -->
+        <div id="customAwradList" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- تبويب المفكرة -->
-    <section id="tab-notes" class="tab-panel hidden">
-      <div class="card">
-        <h2>مفكرة اليوم</h2>
-        <p class="muted">اكتب خواطرك وأعمالك اليومية وتُحفظ تلقائياً على جهازك.</p>
-        <textarea id="dailyNoteInput" placeholder="اكتب ملاحظاتك أو أعمالك لهذا اليوم..."></textarea>
-        <div class="row-actions">
-          <button id="saveNoteBtn" class="btn primary" type="button">حفظ الملاحظة</button>
+    <!-- ============================================================
+         3. قسم المسبحة (Smart Tasbih & Monthly Targets)
+         ============================================================ -->
+    <section id="view-tasbih" class="tab-view hidden space-y-4">
+      <!-- مبدّل الأهداف السريع -->
+      <div class="rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold">المسبحة والأهداف الشعبانية</h2>
+            <p class="text-xs sm:text-sm muted-text">عدّ باللمس في أي مكان داخل لوحة العدّ مع اهتزاز خفيف ومتابعة الأهداف</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+              <input id="vibrationToggle" type="checkbox" onchange="toggleVibration(this.checked)" class="rounded accent-emerald-700 w-4 h-4" />
+              <span>اهتزاز لمسي</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="tasbihPresetsBar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- منطقة العدّ الكبيرة باللمس -->
+      <div class="rounded-3xl border subtle-border surface-card p-5 sm:p-8 shadow-sm text-center space-y-5">
+        <div>
+          <span id="tasbihCategoryBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold" style="background-color: color-mix(in srgb, var(--accent-primary) 14%, transparent); color: var(--accent-primary);">
+            هدف شعباني
+          </span>
+          <h3 id="tasbihActiveTitle" class="text-lg sm:text-xl font-bold mt-2">الاستغفار اليومي في شعبان</h3>
+          <p id="tasbihActiveDhikr" class="text-base sm:text-lg mt-2 leading-relaxed reader-font-amiri font-bold" style="color: var(--accent-primary);"></p>
+          <p id="tasbihActiveMerit" class="text-xs sm:text-sm muted-text mt-1.5 max-w-xl mx-auto leading-relaxed"></p>
+        </div>
+
+        <!-- زر العدّ الكبير التفاعلي -->
+        <button id="tasbihTapArea" type="button" onclick="incrementTasbih()" class="mx-auto w-52 h-52 sm:w-60 sm:h-60 rounded-full flex flex-col items-center justify-center border-4 shadow-md transition active:scale-95 select-none cursor-pointer relative overflow-hidden" style="background-color: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-paper)); border-color: var(--accent-primary);">
+          <span class="text-xs font-semibold muted-text mb-1">اضغط للعدّ</span>
+          <span id="tasbihCountDisplay" class="text-5xl sm:text-6xl font-bold tabular-nums" style="color: var(--accent-primary);">0</span>
+          <span id="tasbihTargetDisplay" class="text-xs sm:text-sm font-bold mt-2 px-3 py-0.5 rounded-full" style="background-color: color-mix(in srgb, var(--accent-gold) 18%, transparent); color: var(--accent-gold);">
+            الهدف: 70
+          </span>
+          <span id="tasbihCompletedBadge" class="hidden mt-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">
+            تم بلوغ الهدف ✓
+          </span>
+        </button>
+
+        <!-- شريط تقدم الهدف -->
+        <div class="max-w-md mx-auto">
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <span class="muted-text">نسبة الإنجاز</span>
+            <span id="tasbihPercentText">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full overflow-hidden" style="background-color: color-mix(in srgb, var(--border-subtle) 75%, transparent);">
+            <div id="tasbihProgressBar" class="h-full rounded-full transition-all duration-200" style="width: 0%; background-color: var(--accent-primary);"></div>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم بالعداد والهدف -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <button type="button" onclick="incrementTasbih()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-sm transition active:scale-95" style="background-color: var(--accent-primary);">
+            +1 تسبيح
+          </button>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border subtle-border surface-card">
+            <label for="customTargetInput" class="text-xs font-semibold muted-text">هدف مخصص:</label>
+            <input id="customTargetInput" type="number" min="1" max="100000" onchange="updateCurrentTasbihTarget(this.value)" class="w-20 bg-transparent text-sm font-bold text-center focus:outline-none" />
+          </div>
+          <button type="button" onclick="resetCurrentTasbih()" class="px-4 py-2.5 rounded-xl border subtle-border text-sm font-semibold hover:bg-rose-500/10 hover:text-rose-600 transition active:scale-95">
+            تصفير العداد
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- تبويب المسبحة -->
-    <section id="tab-tasbih" class="tab-panel hidden">
-      <div class="card tasbih-box">
-        <h2>المسبحة الإلكترونية</h2>
-        <p class="muted">سبّح واذكر الله بهدوء مع حفظ العداد تلقائياً.</p>
-        <div id="tasbihCount" class="tasbih-count">0</div>
-        <div class="row-actions" style="justify-content: center;">
-          <button id="tasbihAddBtn" class="btn primary" type="button">تسبيح (+1)</button>
-          <button id="tasbihResetBtn" class="btn" type="button">تصفير العداد</button>
+    <!-- ============================================================
+         4. قسم القارئ الورقي (Full-Screen Paper Reader)
+         ============================================================ -->
+    <section id="view-reader" class="tab-view hidden space-y-4">
+      <!-- شريط أدوات القارئ الورقي -->
+      <div class="rounded-3xl border subtle-border surface-card p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex-1 min-w-[220px]">
+            <label for="readerTextSelect" class="block text-xs font-semibold muted-text mb-1">اختر النص أو الدعاء أو المناجاة:</label>
+            <select id="readerTextSelect" onchange="loadReaderText(this.value)" class="w-full px-3 py-2.5 rounded-xl border subtle-border surface-card text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+          </div>
+          <div class="flex items-center gap-2 pt-4 sm:pt-5">
+            <button type="button" onclick="toggleFocusMode()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white transition active:scale-95" style="background-color: var(--accent-primary);">
+              <span id="focusModeBtnLabel">ملء الشاشة</span>
+            </button>
+          </div>
         </div>
+
+        <!-- اختيار الخط العربي وحجم الخط وخلفية الورق والعدّاد المدمج -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t subtle-border">
+          <div>
+            <label for="readerFontSelect" class="block text-xs font-semibold muted-text mb-1">نوع الخط العربي</label>
+            <select id="readerFontSelect" onchange="changeReaderFont(this.value)" class="w-full px-3 py-2 rounded-xl border subtle-border surface-card text-xs sm:text-sm font-semibold">
+              <option value="amiri">أميري (Amiri)</option>
+              <option value="scheherazade">شهرزاد (Scheherazade New)</option>
+              <option value="ruqaa">عارف رقعة (Aref Ruqaa)</option>
+              <option value="naskh">نوتو نسخ (Noto Naskh Arabic)</option>
+              <option value="plex">آي بي إم بلكس (IBM Plex Sans Arabic)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="readerSizeRange" class="block text-xs font-semibold muted-text mb-1">
+              حجم الخط: <span id="readerSizeValue">24</span> px
+            </label>
+            <input id="readerSizeRange" type="range" min="18" max="38" step="1" value="24" oninput="changeReaderFontSize(this.value)" class="w-full accent-emerald-700 mt-2" />
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold muted-text mb-1">لون الورق</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="setThemeMode('warm')" class="flex-1 py-2 px-2 rounded-xl border subtle-border text-xs font-semibold bg-[#fbf7ef] text-[#1d2622]">قطني دافئ</button>
+              <button type="button" onclick="setThemeMode('sepia')" class="flex-1 py-2 px-2 rounded-xl border subtle-border text-xs font-semibold bg-[#f3e8d2] text-[#2b2116]">ورق قديم</button>
+              <button type="button" onclick="setThemeMode('night')" class="flex-1 py-2 px-2 rounded-xl border subtle-border text-xs font-semibold bg-[#141916] text-[#e8ece9]">فحمي ليلي</button>
+            </div>
+          </div>
+
+          <div class="flex items-end justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer py-2">
+              <input id="readerInlineCounterToggle" type="checkbox" onchange="toggleInlineCounter(this.checked)" class="rounded accent-emerald-700 w-4 h-4" />
+              <span>عدّاد مدمج أثناء القراءة</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- العداد المدمج الاختياري داخل القارئ الورقي -->
+      <div id="readerInlineCounterBox" class="hidden rounded-2xl border subtle-border surface-card p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold muted-text">عدّاد القراءة:</span>
+          <span id="readerCounterCount" class="text-2xl font-bold tabular-nums" style="color: var(--accent-primary);">0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="incrementReaderCounter()" class="px-4 py-2 rounded-xl text-xs font-bold text-white transition active:scale-95" style="background-color: var(--accent-primary);">
+            +1 عدّ
+          </button>
+          <button type="button" onclick="resetReaderCounter()" class="px-3 py-2 rounded-xl border subtle-border text-xs font-semibold hover:opacity-80">
+            تصفير
+          </button>
+        </div>
+      </div>
+
+      <!-- صفحة القارئ الورقي مع حفظ موضع التمرير تلقائياً -->
+      <article id="readerScrollBox" onscroll="handleReaderScroll()" class="rounded-3xl border subtle-border paper-canvas shadow-sm p-5 sm:p-8 max-h-[68vh] overflow-y-auto leading-[2.15]">
+        <div class="max-w-3xl mx-auto">
+          <div class="border-b subtle-border pb-4 mb-6 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="readerSourceTag" class="text-xs font-bold" style="color: var(--accent-gold);"></span>
+              <h3 id="readerTitleHeading" class="text-xl sm:text-2xl font-bold mt-1"></h3>
+            </div>
+            <button type="button" onclick="resetCurrentScrollPosition()" class="text-xs px-3 py-1.5 rounded-xl border subtle-border surface-card hover:opacity-80">
+              العودة للأعلى
+            </button>
+          </div>
+
+          <div id="readerContentBody" class="reader-font-amiri whitespace-pre-line text-right" style="font-size: 24px;"></div>
+        </div>
+      </article>
+
+      <!-- زر خروج سريع يظهر عند تفعيل وضع ملء الشاشة -->
+      <div id="exitFocusFloatingBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl shadow-xl border subtle-border surface-card">
+        <button type="button" onclick="incrementReaderCounter()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent-primary);">
+          عدّ (<span id="focusCounterNum">0</span>)
+        </button>
+        <button type="button" onclick="toggleFocusMode()" class="px-3.5 py-1.5 rounded-xl border subtle-border text-xs font-bold">
+          إنهاء ملء الشاشة
+        </button>
       </div>
     </section>
 
-    <!-- تبويب الإعدادات -->
-    <section id="tab-settings" class="tab-panel hidden">
-      <div class="card">
-        <h2>الإعدادات والتخصيص</h2>
-        <p class="muted">جميع التفضيلات والأعمال المنجزة تُحفظ محلياً على جهازك دون إرسال بيانات خارجية.</p>
+    <!-- ============================================================
+         5. قسم الإعدادات والنسخ الاحتياطي والتثبيت (Settings)
+         ============================================================ -->
+    <section id="view-settings" class="tab-view hidden space-y-4">
+      <!-- إعدادات المظهر والخط الافتراضي -->
+      <div class="rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold">الإعدادات والتخصيص</h2>
+        <p class="text-xs sm:text-sm muted-text">جميع التفضيلات والأعمال المنجزة تُحفظ محلياً على جهازك دون إرسال أي بيانات خارجية.</p>
 
-        <p style="font-weight: 700; margin: 12px 0 6px;">نمط الإضاءة والورق</p>
-        <div class="row-actions">
-          <button id="themeWarmBtn" class="btn" type="button">قطني دافئ</button>
-          <button id="themeOldPaperBtn" class="btn" type="button">ورق قديم</button>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div>
+            <label class="block text-xs font-bold mb-2">نمط الإضاءة والورق</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setThemeMode('warm')" class="py-2.5 px-3 rounded-xl border subtle-border text-xs font-bold bg-[#fbf7ef] text-[#1d2622]">قطني دافئ</button>
+              <button type="button" onclick="setThemeMode('sepia')" class="py-2.5 px-3 rounded-xl border subtle-border text-xs font-bold bg-[#f3e8d2] text-[#2b2116]">ورق قديم</button>
+              <button type="button" onclick="setThemeMode('night')" class="py-2.5 px-3 rounded-xl border subtle-border text-xs font-bold bg-[#141916] text-[#e8ece9]">فحمي ليلي</button>
+            </div>
+          </div>
 
-        <p style="font-weight: 700; margin: 16px 0 6px;">الخط العربي الافتراضي للقارئ</p>
-        <div class="row-actions">
-          <button id="fontAmiriBtn" class="btn" type="button">أميري (Amiri)</button>
-          <button id="fontSystemBtn" class="btn" type="button">خط النظام الواضح</button>
+          <div>
+            <label for="settingsDefaultFont" class="block text-xs font-bold mb-2">الخط العربي الافتراضي للقارئ</label>
+            <select id="settingsDefaultFont" onchange="changeReaderFont(this.value)" class="w-full px-3 py-2.5 rounded-xl border subtle-border surface-card text-sm font-semibold">
+              <option value="amiri">أميري (Amiri)</option>
+              <option value="scheherazade">شهرزاد (Scheherazade New)</option>
+              <option value="ruqaa">عارف رقعة (Aref Ruqaa)</option>
+              <option value="naskh">نوتو نسخ (Noto Naskh Arabic)</option>
+              <option value="plex">آي بي إم بلكس (IBM Plex Sans Arabic)</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>النسخ الاحتياطي وإدارة البيانات</h2>
-        <p class="muted">صدّر نسخة احتياطية بصيغة JSON أو أعد ضبط البيانات المحلية.</p>
-        <div class="row-actions">
-          <button id="exportJsonBtn" class="btn primary" type="button">تصدير نسخة احتياطية (JSON)</button>
-          <button id="resetDataBtn" class="btn" type="button">إعادة ضبط البيانات</button>
+      <!-- النسخ الاحتياطي والاستعادة بصيغة JSON -->
+      <div class="rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">النسخ الاحتياطي والاستعادة (JSON)</h3>
+          <p class="text-xs sm:text-sm muted-text">صدّر نسخة احتياطية من سجل الأيام، المسبحة، والأوراد المخصصة، أو استعدها في أي وقت.</p>
         </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition active:scale-95" style="background-color: var(--accent-primary);">
+            تصدير نسخة احتياطية (JSON)
+          </button>
+          <label class="px-4 py-2.5 rounded-xl border subtle-border surface-card text-xs sm:text-sm font-bold cursor-pointer hover:opacity-85 transition">
+            <span>استيراد ملف JSON</span>
+            <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="resetAllProgressPrompt()" class="px-4 py-2.5 rounded-xl border border-rose-500/40 text-rose-600 text-xs sm:text-sm font-bold hover:bg-rose-500/10 transition">
+            إعادة ضبط البيانات
+          </button>
+        </div>
+      </div>
+
+      <!-- دليل التثبيت على أندرويد / المتصفح والنشر على GitHub Pages -->
+      <div class="rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-base sm:text-lg font-bold">التثبيت على الهاتف والعمل دون إنترنت</h3>
+          <button id="installPwaBtn" type="button" onclick="triggerInstallPrompt()" class="hidden px-4 py-2 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent-gold);">
+            تثبيت التطبيق على الجهاز
+          </button>
+        </div>
+        <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm muted-text leading-relaxed">
+          <li><strong>على أندرويد (متصفح Chrome):</strong> افتح الصفحة عبر رابط HTTPS (مثل GitHub Pages)، ثم اضغط على القائمة العلوية (⋮) واختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> أو <strong>«تثبيت التطبيق»</strong> ليظهر كأيقونة مستقلة.</li>
+          <li><strong>العمل 100% دون إنترنت:</strong> بعد فتح التطبيق مرة واحدة عبر رابط ويب، يقوم العامل المدمج بحفظ الصفحة والخطوط قدر الإمكان، وتُحفظ جميع بياناتك محلياً في المتصفح دون إعلانات أو تتبّع.</li>
+          <li><strong>النشر على GitHub Pages:</strong> ارفع هذا الملف باسم <code class="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10">index.html</code> داخل مستودع GitHub وفعّل GitHub Pages من إعدادات المستودع (Settings ← Pages).</li>
+        </ol>
       </div>
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="التنقل السفلي">
-    <button class="nav-tab active" type="button" data-tab="today">
-      <span>📅</span>
-      <span>اليوم</span>
-    </button>
-    <button class="nav-tab" type="button" data-tab="notes">
-      <span>≡</span>
-      <span>المفكرة</span>
-    </button>
-    <button class="nav-tab" type="button" data-tab="tasbih">
-      <span>◎</span>
-      <span>المسبحة</span>
-    </button>
-    <button class="nav-tab" type="button" data-tab="settings">
-      <span>⚙</span>
-      <span>الإعدادات</span>
-    </button>
+  <!-- شريط التنقل السفلي للجوال والأجهزة اللوحية -->
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t subtle-border backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent); padding-bottom: env(safe-area-inset-bottom);">
+    <div class="grid grid-cols-5 px-1 py-1.5 text-center">
+      <button type="button" data-tab="today" onclick="switchTab('today')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>اليوم</span>
+      </button>
+      <button type="button" data-tab="planner" onclick="switchTab('planner')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+        <span>المفكرة</span>
+      </button>
+      <button type="button" data-tab="tasbih" onclick="switchTab('tasbih')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>المسبحة</span>
+      </button>
+      <button type="button" data-tab="reader" onclick="switchTab('reader')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span>القارئ</span>
+      </button>
+      <button type="button" data-tab="settings" onclick="switchTab('settings')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>الإعدادات</span>
+      </button>
+    </div>
   </nav>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
   <script>
-    (function () {
-      const STORAGE_KEY = "shaaban_diary_state_v1";
+    /* ========================================================================
+       1. قاعدة البيانات المستمدة من كتاب "أعمال شهر شعبان" (جمعية المعارف)
+       ======================================================================== */
 
-      const defaultState = {
-        day: 1,
-        tab: "today",
-        theme: "warm",
-        font: "amiri",
-        tasbih: 0,
-        note: ""
+    // ثواب صيام الأيام من 1 إلى 30 في شهر شعبان كما ورد في الكتاب
+    const FASTING_MERITS = {
+      1: "من صام أول يوم من شعبان كتب الله له سبعين حسنة، الحسنة تعدل عبادة سنة.",
+      2: "ومن صام يومين من شعبان حُطّت عنه السيئة الموبقة.",
+      3: "ومن صام ثلاثة أيام من شعبان رفع له سبعون درجة في الجنان من در وياقوت. (ويصادف مولد الإمام الحسين عليه السلام)",
+      4: "من صام أربعة أيام من شعبان وُسّع عليه في الرزق. (ويصادف مولد أبي الفضل العباس عليه السلام)",
+      5: "ومن صام خمسة أيام من شعبان حُبّب إلى العباد. (ويصادف مولد الإمام السجاد عليه السلام)",
+      6: "ومن صام ستة أيام من شعبان صُرِف عنه سبعون لوناً من البلاء.",
+      7: "ومن صام سبعة أيام من شعبان عُصِم من إبليس وجنوده دهره وعمره.",
+      8: "ومن صام ثمانية أيام من شعبان لم يخرج من الدنيا حتى يُسقى من حياض القدس.",
+      9: "ومن صام تسعة أيام من شعبان عَطَف عليه منكر ونكير عندما يسائلانه.",
+      10: "ومن صام عشرة أيام من شعبان وَسّع الله عليه قبره سبعين ذراعاً.",
+      11: "ومن صام أحد عشر يوماً من شعبان ضُرب على قبره إحدى عشرة منارة من نور.",
+      12: "ومن صام اثني عشر يوماً من شعبان زاره في قبره كل يوم تسعون ألف ملك إلى النفخ في الصور.",
+      13: "ومن صام ثلاثة عشر يوماً من شعبان استغفرت له ملائكة سبع سماوات.",
+      14: "ومن صام أربعة عشر يوماً من شعبان ألهمت الدواب والسباع حتى الحيتان في البحور أن يستغفروا له.",
+      15: "ومن صام خمسة عشر يوماً من شعبان ناداه رب العزة: وعزتي وجلالي لا أُحرِقُكَ بالنار. (يوم النصف ومولد الإمام المهدي عجل الله فرجه)",
+      16: "ومن صام ستة عشر يوماً من شعبان أطفئ عنه سبعون بحراً من النيران.",
+      17: "ومن صام سبعة عشر يوماً من شعبان غُلّقت عنه أبواب النيران كلها.",
+      18: "ومن صام ثمانية عشر يوماً من شعبان فتحت له أبواب الجنان كلها.",
+      19: "ومن صام تسعة عشر يوماً من شعبان أُعطِي سبعين ألف قصر من الجنان من در وياقوت.",
+      20: "ومن صام عشرين يوماً من شعبان زُوّج سبعين ألفاً من الحور العين.",
+      21: "ومن صام أحداً وعشرين يوماً من شعبان رَحّبت به الملائكة ومسحته بأجنحتها.",
+      22: "ومن صام اثنين وعشرين يوماً من شعبان كُسِي سبعين حُلّة من سندس واستبرق.",
+      23: "ومن صام ثلاثة وعشرين يوماً من شعبان أتِي بدابة من نور عند خروجه من قبره طياراً إلى الجنة.",
+      24: "ومن صام أربعة وعشرين يوماً من شعبان شُفّع في سبعين ألفاً من أهل التوحيد.",
+      25: "ومن صام خمسة وعشرين يوماً من شعبان أُعطِي براءة من النفاق.",
+      26: "ومن صام ستة وعشرين يوماً من شعبان كَتَب له عزّ وجلّ جوازاً على الصراط.",
+      27: "ومن صام سبعة وعشرين يوماً من شعبان كَتَب الله له براءة من النار.",
+      28: "ومن صام ثمانية وعشرين يوماً من شعبان تهلل وجهه يوم القيامة.",
+      29: "ومن صام تسعة وعشرين يوماً من شعبان نال رضوان الله الأكبر.",
+      30: "ومن صام ثلاثين يوماً من شعبان ناداه جبرئيل من قدام العرش: يا هذا استأنف العمل عملاً جديداً فقد غفر لك ما مضى وما تقدم من ذنوبك..."
+    };
+
+    // النصوص الكاملة للأدعية والمناجاة والخطب والزيارات والفضائل للقارئ الورقي
+    const READER_TEXTS = {
+      munajat_shaabaniyya: {
+        id: "munajat_shaabaniyya",
+        title: "المناجاة الشعبانية — لأمير المؤمنين علي بن أبي طالب عليه السلام",
+        source: "مفاتيح الجنان • أعمال شهر شعبان",
+        body: `اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاسْمَعْ دُعَائِي إِذا دَعَوْتُكَ وَاسْمَعْ نِدَائِي إِذا نَادَيْتُكَ وَاقْبِلْ عَلَيَّ إِذا ناجَيْتُكَ، فَقَدْ هَرَبْتُ إِلَيْكَ وَوَقَفْتُ بَيْنَ يَدَيْكَ مُسْتَكِيناً لَكَ مُتَضَرِّعاً إِلَيْكَ رَاجِياً لِما لَدَيْكَ ثَوابي وَتَعْلَمُ مَا فِي نَفْسِي وَتَخْبُرُ حَاجَتِي وَتَعْرِفُ ضَمِيرِي، وَلَا يَخْفَى عَلَيْكَ أَمْرُ مُنْقَلَبِي وَمَثْوَايَ وَمَا أُرِيدُ أَنْ أُبْدِيَ بِهِ مِنْ مَنْطِقِي وَأَتَفَوَّهُ بِهِ مِنْ طَلِبَتِي وَأَرْجُوهُ لِعَاقِبَتِي، وَقَدْ جَرَتْ مَقَادِيرُكَ عَلَيَّ يَا سَيِّدِي فِيما يَكُونُ مِنِّي إلى آخر عُمري مِنْ سَرِيرَتِي وَعَلَانِيَّتِي وَبِيَدِكَ لَا بِيَدِ غَيْرِكَ زِيادَتِي وَنَقْصِي وَنَفْعِي وَضَرِّي.
+
+إِلهِي إِنْ حَرَمْتَنِي فَمَنْ ذا الَّذِي يَرْزُقُنِي وَإِنْ خَذَلْتَنِي فَمَنْ ذَا الَّذِي يَنْصُرُنِي، إِلهِي أَعُوذُ بِكَ مِنْ غَضَبِكَ وَحُلُولِ سَخَطِكَ، إِلهِي إِنْ كُنْتُ غَيْرَ مُسْتَأْهَل لِرَحْمَتِكَ فَأَنْتَ أَهْلُ أَنْ تَجُودَ عَلَيَّ بِفَضْل سَعَتِكَ، إِلهِي كَأَنِّي بِنَفْسِي وَاقِفَةٌ بَيْنَ يَدَيْكَ وَقَدْ أَظَلَّها حُسْنُ تَوَكَّلِي عَلَيْكَ فَقُلتَ مَا أَنْتَ أَهْلُهُ وَتَغَمَّدْتَنِي بِعَفْوِكَ.
+
+إِلهِي إِنْ عَفَوْتَ فَمَنْ أَوْلى مِنْكَ بِذلِكَ وَإِنْ كَانَ قَدْ دَنَا أَجَلِي وَلَمْ يُدْنِنِي مِنْكَ عَمَلِي فَقَدْ جَعَلْتُ الإِقْرَارَ بِالذَّنْبِ إِلَيْكَ وَسِيلَتِي، إِلهِي قَدْ جُرْتُ عَلَى نَفْسِي فِي النَّظَرِ لَهَا فَلَهَا الوَيْلُ إِنْ لَمْ تَغْفِرْ لَها، إِلهِي لَمْ يَزَلْ بِرُّكَ عَلَيَّ أَيَّامَ حَياتِي فَلا تَقْطَعْ بِرِّكَ عَنِّي فِي مَمَاتِي، إِلهِي كَيْفَ أَيَسُ مِنْ حُسْنِ نَظَرِكَ لِي بَعْدَ مَمَاتِي وَأَنْتَ لَمْ تُوَلِّنِي إِلَّا الجَمِيلَ فِي حَياتِي، إِلهِي تَوَلَّ مِنْ أَمْرِي مَا أَنْتَ أَهْلُهُ وَعُدْ عَلَيَّ بِفَضْلِكَ عَلَى مُذْنِبٍ قَدْ غَمَرَهُ جَهْلُهُ.
+
+إِلهِي قَدْ سَتَرْتَ عَلَيَّ ذُنُوباً فِي الدُّنْيَا وَأَنَا أَحْوَجُ إِلَى سَتْرِها عَلَيَّ مِنْكَ فِي الآخرة إِذْ لَمْ تُظْهِرْهَا لَأَحَدٍ مِنْ عِبَادِكَ الصَّالِحِينَ فَلا تَفْضَحْنِي يَوْمَ القِيامَةِ عَلَى رؤوس الأشهاد، إلهِي جُودُكَ بَسَطَ أَمَلِي وَعَفْوُكَ أَفْضَلُ مِنْ عَمَلِي، إلهِي فَسُرَّنِي بلقائِكَ يَوْمَ تَقْضِي فِيهِ بَيْنَ عبادك، إلهي اعتذاري إِلَيْكَ اعتذارُ مَنْ لَمْ يَسْتَغْنِ عَنْ قَبُولِ عُذْرِهِ فَاقْبَلْ عُذْرِي يَا أَكْرَمَ مَنْ اعْتَذَرَ إِلَيْهِ المُسِيئُونَ.
+
+إِلهِي لا تَرُدَّ حَاجَتِي وَلَا تُخَيِّبُ طَمَعِي وَلَا تَقْطَعْ مِنْكَ رَجَائِي وَأَمَلِي، إِلهِي لَوْ أَرَدْتَ هَوَانِي لَمْ تَهْدِنِي وَلَوْ أَرَدْتَ فَضِيحَتِي لَمْ تُعَافِنِي، إِلهِي ما أَظُنُّكَ تَرُدُّنِي فِي حَاجَةٍ قَدْ أَفْنَيْتُ عُمْرِي فِي طَلَبِها مِنْكَ، إِلهِي فَلَكَ الحَمْدُ أَبَداً أَبَداً دَائِماً سَرْمَداً يَزِيدُ وَلَا يَبِيدُ كَمَا تُحِبُّ وَتَرْضَى.
+
+إِلهِي إِنْ أَخَذْتَنِي بِجُرْمِي أَخَذْتُكَ بِعَفْوِكَ وَإِنْ أَخَذْتَنِي بِذُنُوبِي أَخَذْتُكَ بِمَغْفِرَتِكَ وَإِنْ أَدْخَلْتَنِي النَّارَ أَعْلَمْتُ أَهْلَهَا أَنِّي أُحِبُّكَ، إِلهِي إِنْ كَانَ صَغُرَ فِي جَنْبِ طَاعَتِكَ عَمَلِي فَقَدْ كَبُرَ فِي جَنْبِ رَجَائِكَ أَمَلِي، إِلهِي كَيْفَ أَنْقَلِبُ مِنْ عِنْدِكَ بِالخَيْبَةِ مَحْرُوما وَقَدْ كَانَ حُسْنُ ظَنِّي بِجُودِكَ أَنْ تَقْلِبَنِي بالنَّجاةِ مَرْحُوماً.
+
+إِلهِي وَقَدْ أَفْنَيْتُ عُمْرِي فِي شِرَّةِ السَّهْوِ عَنْكَ وَأَبْلَيْتُ شَبَابِي فِي سَكْرَةِ التَّباعُدِ مِنْكَ فَلَمْ أَسْتَيْقِظُ أَيَّامَ اغْتِرَارِي بِكَ وَرُكُونِي إِلَى سَبِيلِ سَخَطِكَ، إِلهِي وَأَنا عَبْدُكَ وَابْنُ عَبْدِكَ قَائِمٌ بَيْنَ يَدَيْكَ مُتَوَسِّلٌ بِكَرَمِكَ إِلَيْكَ، إِلهِي أَنا عَبْدٌ أَتَنَصَّلُ إِلَيْكَ مِمَّا كُنْتُ أَواجِهَكَ بِهِ مِنْ قِلَّةِ اسْتِحيائِي مِنْ نَظَرِكَ وَأَطْلُبُ العَفْوَ مِنْكَ إِذِ العَفْوُ نَعْتٌ لِكَرَمِكَ، إِلهِي لَمْ يَكُنْ لِي حَوْلٌ فَأَنْتَقِل بِهِ عَنْ مَعْصِيَتِكَ إِلَّا فِي وَقْتِ أَيْقَظْتَنِي لِمَحَبَّتِكَ وَكَما أَرَدْتَ أَنْ أَكُونَ كُنْتُ فَشَكَرْتُكَ بِإِدْخالِي فِي كَرَمِكَ وَلِتَطْهِير قَلْبِي مِنْ أَوْساخ الغَفْلَةِ عَنْكَ.
+
+إلهي انْظُرْ إِلَيَّ نَظَرَ مَنْ نَادَيْتَهُ فَأَجَابَكَ وَاسْتَعْمَلْتَهُ بِمَعُونَتِكَ فَأَطاعَكَ يا قريباً لا يَبْعُدُ عَنْ المُغْتَر بِهِ يا جَواداً لا يَبْخَلُ عَمَّنْ رَجا ثَوَابَهُ، إِلهِي هَبْ لِي قَلْبَا يُدْنِيهِ مِنْكَ شَوْقُهُ وَلِساناً يُرْفَعُ إِلَيْكَ صِدْقُهُ وَنَظَراً يُقَرِّبُهُ مِنْكَ حَقَّهُ.
+
+إِلهِي إِنَّ مَنْ تَعَرَّفَ بِكَ غَيْرُ مَجْهُولٍ وَمِنْ لاذَ بِكَ غَيْرُ مَخْذُولِ وَمَنْ أَقْبَلْتَ عَلَيْهِ غَيْرُ مَمْلُوكٍ، إِلهِي إِنَّ مَنْ انْتَهَجَ بِكَ لَمُسْتَنِيرٌ وَإِنَّ مَنِ اعْتَصَمَ بِكَ لَمُسْتَجِيرٌ وَقَدْ لُذْتُ بِكَ يَا إِلهِي فَلَا تُخَيِّبُ ظَنِّي مِنْ رَحْمَتِكَ وَلَا تَحْجُبْنِي عَنْ رَأَفَتِكَ، إِلهِي أَقِمْنِي فِي أَهْلِ وِلايَتِكَ مُقامَ مَنْ رَجا الزِّيَادَةَ مِنْ مَحَبَّتِكَ، إِلهِي وَأَلْهِمْنِي وَلَهَا بِذِكْرِكَ إِلَى ذِكْرِكَ وَهِمَّتِي فِي رَوْح نجاح أسْمَائِكَ وَمَحَلَّ قُدْسِكَ.
+
+إِلهِي بِكَ عَلَيْكَ إِلَّا أَلْحَقْتَنِي بِمَحَلِّ أَهْل طَاعَتِكَ وَالمَثْوَى الصَّالِحِ مِنْ مَرْضَاتِكَ فَإِنِّي لَا أَقْدِرُ لِنَفْسِي دَفْعاً وَلَا أَمْلِكُ لَهَا نَفْعاً، إِلهِي أَنَا عَبْدُكَ الضَّعِيفُ المُذْنِبُ وَمَمْلُوكُكَ المُنِيبُ فَلَا تَجْعَلْنِي مِمَّنْ صَرَفْتَ عَنْهُ وَجْهَكَ وَحَجَبَهُ سَهْوُهُ عَنْ عَفْوِكَ، إِلهِي هَبْ لِي كمال الانقطاع إِلَيْكَ وَأَنِرْ أَبْصارَ قُلُوبنَا بِضِياءِ نَظَرِها إِلَيْكَ حَتّى تَخْرِقَ أَبْصَارُ القُلُوبِ حُجُبَ النُّورِ فَتَصِلَ إلى مَعْدِنِ العَظَمَةِ وَتَصِيرَ أَرْواحُنا مُعَلَّقَةً بِعِزَّ قُدْسِكَ.
+
+إِلهِي وَاجْعَلْنِي مِمَّنْ نَادَيْتَهُ فَأَجَابَكَ وَلا حَظْتَهُ فَصَعِقَ لِجَلالِكَ فَنَاجَيْتَهُ سِرًّا وَعَمِلَ لَكَ جَهْراً، إِلهِي لَمْ أُسَلِّطْ عَلَى حُسْنِ ظَنِّي قُنُوطَ الْآيَاسِ وَلَا انْقَطَعَ رَجَائِي مِنْ جَمِيلِ كَرَمِكَ، إِلهِي إِنْ كَانَتِ الخَطايا قَدْ أَسْقَطَتْنِي لَدَيْكَ فَاصْفَحْ عَنِّي بِحُسْنِ تَوَكَّلِي عَلَيْكَ، إِلهِي إِنْ حَطَّتْنِي الذُّنُوبُ مِنْ مَكَارِم لُطْفِكَ فَقَدْ نَبَّهَنِي اليَقِينُ إِلَى كَرَمِ عَطْفِكَ، إِلهِي إِنَّ أَنَامَتْنِي الغَفْلَةُ عَنِ الْاسْتِعْدادِ لِلقَائِكَ فَقَدْ نَبَّهَتْنِي المَعْرِفَةُ بِكَرَمِ آلَائِكَ، إِلهِي إِنْ دَعَانِي إِلَى النَّارِ عَظِيمُ عِقابِكَ فَقَدْ دَعَانِي إِلَى الجَنَّةِ جَزِيلُ ثَوابِكَ.
+
+إلهي فَلَكَ أَسْأَلُ وَإِلَيْكَ أَبْتَهِلُ وَأَرْغَبُ وَأَسْأَلُكَ أَنْ تُصَلِّيَ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَأَنْ تَجْعَلَنِي مِمَّنْ يُدِيمُ ذِكْرَكَ وَلَا يَنْقُضُ عَهْدَكَ وَلَا يَغْفَلُ عَنْ شُكْرِكَ وَلَا يَسْتَخِفَّ بِأَمْرِكَ، إِلهِي وَالْحِقْنِي بِنُورِ عِزِّكَ الْأَبْهَجِ فَأَكُونَ لَكَ عَارِفاً وَعَنْ سِواكَ مُنْحَرِفاً وَمِنْكَ خَائِفاً مُراقِباً يا ذا الجلالِ وَالإِكْرَامِ وَصَلَّى اللَّهُ عَلَى مُحَمَّدٍ رَسُولِهِ وَآلِهِ الطَّاهِرِينَ وَسَلَّمَ تَسْلِيماً كَثِيراً.`
+      },
+      zawal_salawat: {
+        id: "zawal_salawat",
+        title: "صلوات كل يوم من أيام شعبان وفي ليلة النصف عند الزوال",
+        source: "إقبال الأعمال • الشيخ الطوسي ومفاتيح الجنان",
+        body: `اللّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ وَمَوْضِعِ الرِّسالَةِ وَمُخْتَلَفِ المَلَائِكَةِ وَمَعْدِنِ العِلْمِ وَأَهْلِ بَيْتِ الوَحْيِ، اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الفُلْكِ الجَارِيَةِ فِي اللُّجَحِ العَامِرَةِ يَأْمَنُ مَنْ رَكَبَها وَيَغْرَقُ مَنْ تَرَكَهَا، المُتَقَدِّمُ لَهُمْ مارِقٌ وَالمُتَأْخِرُ عَنْهُمْ زَاهِقٌ وَاللَّازِمُ لَهُمْ لاحِقٌ، اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الكَهْفِ الحَصِينِ وَغِياثِ المُضْطَرِّ المُسْتَكِينِ وَمَلْجَأِ الهَارِبِينَ وَعِصْمَةِ المُعْتَصِمِينَ.
+
+اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ صَلَاةً كَثِيرَةً تَكُونُ لَهُمْ رِضاً وَلِحَقِّ مُحَمَّدٍ وَآلِ مُحَمَّدٍ أَدَاءً وَقَضَاءً بِحَوْلٍ مِنْكَ وَقُوَّةٍ يا رب العالمين، اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الطَّيِّبِينَ الأَبْرَارِ الْأَخْيَارِ الَّذِينَ أَوْجَبْتَ حُقُوقَهُمْ وَفَرَضْتَ طَاعَتَهُمْ وَوِلَايَتَهُمْ.
+
+اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاعْمُرْ قَلْبِي بِطَاعَتِكَ وَلَا تُخْزِنِي بِمَعْصِيَتِكَ وَارْزُقْنِي مُواسَاةَ مَنْ قَتَّرْتَ عَلَيْهِ مِنْ رِزْقِكَ بِمَا وَسَّعْتَ عَلَيَّ مِنْ فَضْلِكَ وَنَشَرْتَ عَلَيَّ مِنْ عَدْلِكَ وَأَحْيَيْتَنِي تَحْتَ ظِلِّكَ، وَهَذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبَانُ الَّذِي حَفَفْتَهُ مِنْكَ بِالرَّحْمَةِ وَالرَّضْوانِ الَّذِي كَانَ رَسُولُ الله صَلَّى الله عَلَيْهِ وَآلِهِ يَدْأَبُ فِي صِيَامِهِ وَقِيامِهِ فِي لَيَالِيهِ وَأَيَّامِهِ بُخُوعاً لَكَ فِي إِكْرَامِهِ وَإِعْظَامِهِ إِلَى مَحَلَّ حِمامِهِ.
+
+اللَّهُمَّ فَأَعِنَّا عَلى الاستنان بسنته فيه وَنَيْلِ الشَّفاعة لَدَيْهِ، اللَّهُمَّ وَاجْعَلْهُ لِي شَفِيعاً مُشَفَّعاً وَطَرِيقاً إِلَيْكَ مَهْيَعاً وَاجْعَلْنِي لَهُ مُتَّبِعاً حَتى أَلْقَاكَ يَوْمَ القِيامَةِ عَنِّي راضياً وَعَنْ ذُنُوبِي غَاضِياً قَدْ أَوْجَبْتَ لِي مِنْكَ الرَّحْمَةَ وَالرِّضْوَانَ وَأَنْزَلْتَنِي دَارَ القَرارِ وَمَحَلَّ الأخيار.`
+      },
+      third_shaban_dua: {
+        id: "third_shaban_dua",
+        title: "دعاء الثالث من شعبان (مولد الإمام الحسين ع) ودعاء يوم كوثر",
+        source: "مصباح المتهجد • إقبال الأعمال",
+        body: `أللهم إني أسألك بحق المولود في هذا اليوم الموعود بشهادته قبل استهلاله وولادته، بكته السماء ومن فيها والأرض ومن عليها، ولما يطأ لابتيها قتيل العبرة وسيد الأسرة، الممدود بالنصرة يوم الكرة، المعوض من قتله أن الأئمة من نسله، والشفاء في تربته، والفوز معه في أوبته، والأوصياء من عترته، بعد قائمهم وغيبته حتى يدركوا الأوتار ويثأروا الثار ويرضوا الجبار ويكونوا خير أنصار صلى الله عليهم مع اختلاف الليل والنهار.
+
+أللهم فبحقهم إليك أتوسل وأسأل سؤال مقترف معترف مسيء إلى نفسه مما فرط في يومه وأمسه، يسألك العصمة إلى محل رمسه، اللهم فصل على محمد وعترته واحشرنا في زمرته، وبوئنا معه دار الكرامة ومحل الإقامة. أللهم وكما أكرمتنا بمعرفته فأكرمنا بزلفته وارزقنا مرافقته وسابقته واجعلنا ممن يسلم لأمره ويكثر الصلاة عليه عند ذكره وعلى جميع أوصيائه وأهل أصفيائه الممدودين منك بالعدد الاثني عشر، النجوم الزهر والحجج على جميع البشر، اللهم وهب لنا في هذا اليوم خير موهبة وأنجح لنا فيه كل طلبة كما وهبت الحسين لمحمد جده وعاذ فطرس بمهده فنحن عائذون بقبره من بعده نشهد تربته وننتظر أوبته آمين رب العالمين.
+
+ثم تدعو بعد ذلك بدعاء الإمام الحسين عليه السلام (دعاء يوم كوثر):
+«أللهم متعالي المكان، عظيم الجبروت، شديد المحال، غني عن الخلائق، عريض الكبرياء، قادر على ما تشاء، قريب الرحمة، صادق الوعد، سابغ النعمة، حسن البلاء، قريب إذا دعيت، محيط بما خلقت، قابل التوبة لمن تاب إليك، قادر على ما أردت، ومدرك ما طلبت، وشكور إذا شكرت، وذكور إذا ذكرت، أدعوك محتاجاً، وأرغب إليك فقيراً، وأفزع إليك خائفاً، وأبكي إليك مكروباً، وأستعين بك ضعيفاً، وأتوكل عليك كافياً، احكم بيننا وبين قومنا فإنهم غرونا وخدعونا وخذلونا وغدروا بنا وقتلونا، ونحن عترة نبيك الذي اصطفيته بالرسالة وائتمنته على وحيك، فاجعل لنا من أمرنا فرجاً ومخرجاً، برحمتك يا أرحم الراحمين» (ثم يذكر حاجته).`
+      },
+      night15_duas: {
+        id: "night15_duas",
+        title: "أدعية ليلة النصف من شعبان (مولد الحجة ع، الصادق ع، النبي ص، والملجأ)",
+        source: "مصباح المتهجد • إقبال الأعمال",
+        body: `أولاً — دعاء مولد الحجة عليه السلام:
+«أللهم بحق ليلتنا ومولودها، وحجتك وموعودها التي قرنت إلى فضلها فضلك فتمت كلمتك صدقاً وعدلاً، لا مبدل لكلماتك، ولا معقب لآياتك، نورك المتألق وضياؤك المشرق، والعلم النور في طخياء الديجور، الغائب المستور جل مولده وكرم محتده والملائكة شهده، والله ناصره ومؤيده إذا آن ميعاده، والملائكة أمداده، سيف الله الذي لا ينبو ونوره الذي لا يخبو وذو الحلم الذي لا يصبو مدار الدهر ونواميس العصر وولاة الأمر والمنزل عليهم ما يتنزل في ليلة القدر وأصحاب الحشر والنشر تراجمة وحيه وولاة أمره ونهيه، اللهم فصل على خاتمهم وقائمهم المستور عن عوالمهم وأدرك بنا أيامه وظهوره وقيامه واجعلنا من أنصاره واقرن ثارنا بثاره، واكتبنا في أعوانه وخلصائه وأحينا في دولته ناعمين وبصحبته غانمين وبحقه قائمين ومن السوء سالمين يا أرحم الراحمين...».
+
+ثانياً — دعاء علمه الإمام الصادق عليه السلام لليلة النصف:
+«أللهم أنت الحي القيوم العلي العظيم الخالق الرازق المحيي المميت البدئ البديع لك الجلال ولك الفضل، ولك الحمد ولك المن ولك الجود ولك الكرم، ولك الأمر ولك المجد ولك الشكر، وحدك لا شريك لك، يا واحد، يا أحد، يا صمد، يا من لم يلد ولم يولد ولم يكن له كفواً أحد، صلّ على محمد وآل محمد واغفر لي وارحمني واكفني ما أهمني واقض ديني ووسّع عليّ في رزقي فإنّك في هذه الليلة كل أمر حكيم تفرق، ومن تشاء من خلقك ترزق فارزقني وأنت خير الرازقين، فإنك قلت وأنت خير القائلين الناطقين: واسألوا الله من فضله، فمن فضلك أسأل وإياك قصدت وابن نبيك اعتمدت، ولك رجوت فارحمني يا أرحم الراحمين».
+
+ثالثاً — دعاء رسول الله صلى الله عليه وآله في ليلة النصف:
+«أللهم اقسم لنا من خشيتك ما يحول بيننا وبين معصيتك، ومن طاعتك ما تبلغنا به رضوانك، ومن اليقين ما يهون علينا به مصيبات الدنيا، اللهم متعنا بأسماعنا وأبصارنا وقوّتنا ما أحييتنا، واجعله الوارث منا. واجعل ثارنا على من ظلمنا، وانصرنا على من عادانا، ولا تجعل مصيبتنا في ديننا، ولا تجعل الدنيا أكبر همنا، ولا مبلغ علمنا، ولا تسلّط علينا من لا يرحمنا، برحمتك يا أرحم الراحمين».
+
+رابعاً — دعاء «يا من إليه ملجأ العباد» بعد ركعتي ليلة النصف:
+«يا من إليه ملجأ العباد في المهمات وإليه يفزع الخلق في الملمات يا عالم الجهر والخفيات يا من لا تخفى عليه خواطر الأوهام وتصرف الخطرات يا رب الخلائق والبريّات يا من بيده ملكوت الأرضين والسماوات، أنت الله لا إله إلا أنت أمت إليك بلا إله إلا أنت فيا لا إله إلا أنت اجعلني في هذه الليلة ممن نظرت إليه فرحمته وسمعت دعاءه فأجبته وعلمت استقالته فأقلته وتجاوزت عن سالف خطيئته وعظيم جريرته فقد استجرت بك من ذنوبي ولجأت إليك في ستر عيوبي، اللهم فجد عليّ بكرمك وفضلك واحطط خطاياي بحلمك وعفوك وتغمدني في هذه الليلة بسابغ كرامتك واجعلني فيها من أوليائك الذين اجتبيتهم لطاعتك واخترتهم لعبادتك وجعلتهم خالصتك وصفوتك...».
+
+خامساً — دعاء «إلهي تعرض لك في هذا الليل المتعرضون»:
+«إلهي تعرض لك في هذا الليل المتعرضون وقصدك فيه القاصدون وأمل فضلك ومعروفك الطالبون، ولك في هذا الليل نفحات وجوائز وعطايا ومواهب تمن بها على من تشاء من عبادك وتمنعها من لم تسبق له العناية منك، وها أنا ذا عبيدك الفقير إليك المؤمل فضلك ومعروفك، فإن كنت يا مولاي تفضلت في هذه الليلة على أحد من خلقك وعدت عليه بعائدة من عطفك، فصل على محمد وآل محمد الطيبين الطاهرين الخيرين الفاضلين وجد علي بطولك ومعروفك يا رب العالمين...».
+
+سادساً — دعاء السجود ليلة النصف:
+«سجد لك سوادي وخيالي، وآمن بك فؤادي، هذه يداي وما جنيته على نفسي، يا عظيم ترجى لكل عظيم اغفر لي العظيم فإنه لا يغفر الذنب العظيم إلا الرب العظيم» (ثم يرفع رأسه ويعود ساجداً): «أعوذ بنور وجهك الذي أضاءت له السموات والأرضون، وانكشفت له الظلمات وصلح عليه أمر الأولين والآخرين من فجاءة نقمتك ومن تحويل عافيتك ومن زوال نعمتك، اللهم ارزقني قلباً تقياً نقياً ومن الشرك بريئاً لا كافرا ولا شقيا».`
+      },
+      khutba_ramadan: {
+        id: "khutba_ramadan",
+        title: "خطبة رسول الله صلى الله عليه وآله في استقبال شهر رمضان (في شعبان)",
+        source: "إقبال الأعمال • أعمال أواخر شعبان",
+        body: `إن رسول الله صلى الله عليه وآله خطبنا في آخر شعبان فقال:
+«أيّها الناس، إنه قد أقبل إليكم شهر الله بالبركة والرحمة والمغفرة، شهر هو عند الله أفضل الشهور، وأيامه أفضل الأيام، ولياليه أفضل الليالي، وساعاته أفضل الساعات، وهو شهر دعيتم فيه إلى ضيافة الله، وجعلتم فيه من أهل كرامة الله، أنفاسكم فيه تسبيح، ونومكم فيه عبادة، وعملكم فيه مقبول، ودعاؤكم فيه مستجاب، فاسألوا الله ربكم بنيات صادقة وقلوب طاهرة، أن يوفقكم لصيامه وتلاوة كتابه، فإنّ الشقي من حرم غفران الله في هذا الشهر العظيم.
+
+واذكروا بجوعكم وعطشكم فيه جوع يوم القيامة وعطشه، وتصدقوا على فقرائكم ومساكينكم، ووقّروا كباركم، وارحموا صغاركم، وصلوا أرحامكم، واحفظوا ألسنتكم، وغضّوا عما لا يحل النظر إليه أبصاركم، وعما لا يحل الاستماع إليه أسماعكم، وتحننوا على أيتام الناس يُتحنّن على أيتامكم، وتوبوا إلى الله من ذنوبكم، وارفعوا إليه أيديكم بالدعاء في أوقات صلواتكم، فإنّها أفضل الساعات، ينظر الله عز وجل فيها بالرحمة إلى عباده، ويجيبهم إذا ناجوه، ويلبّيهم إذا نادوه ويستجيب لهم إذا دعوه.
+
+أيها الناس، إن أنفسكم مرهونة بأعمالكم، ففكّوها باستغفاركم، وظهوركم ثقيلة من أوزاركم، فخفّفوا عنها بطول سجودكم، واعلموا أن الله عز وجل ذكره أقسم بعزّته أن لا يعذب المصلين والساجدين، وأن لا يروعهم بالنار، يوم يقوم الناس لرب العالمين.
+
+أيها الناس، من فطّر منكم صائماً مؤمناً في هذا الشهر كان له بذلك عند الله عتق رقبة، ومغفرة لما مضى من ذنوبه. فقيل: يا رسول الله وليس كلنا نقدر على ذلك؟ فقال: اتّقوا النار ولو بشق تمرة، اتّقوا النار ولو بشربة من ماء.
+
+أيّها الناس، من حسّن منكم في هذا الشهر خلقه كان له جواز على الصراط يوم تزل فيه الأقدام، ومن خفّف منكم في هذا الشهر عمّا ملكت يمينه خفّف الله عليه حسابه، ومن كفّ فيه شره كفّ الله عنه غضبه يوم يلقاه، ومن أكرم فيه يتيماً أكرمه الله يوم يلقاه، ومن وصل فيه رحمه وصله الله برحمته يوم يلقاه، ومن قطع فيه رحمه قطع الله عنه رحمته يوم يلقاه، ومن تطوّع فيه بصلاة كتب الله له براءة من النار، ومن أدى فيه فرضاً كان له ثواب من أدى سبعين فريضة فيما سواه من الشهور، ومن أكثر فيه من الصلاة عليّ ثقل الله ميزانه يوم تخفّ الموازين، ومن تلا فيه آية من القرآن كان له مثل أجر من ختم القرآن في غيره من الشهور.
+
+أيها الناس، إن أبواب الجنان في هذا الشهر مفتّحة فاسألوا ربكم أن لا يغلقها عليكم، وأبواب النيران مغلّقة فاسألوا ربكم أن لا يفتحها عليكم، والشياطين مغلولة فاسألوا ربكم ألا يسلّطها عليكم».`
+      },
+      wada_shaaban: {
+        id: "wada_shaaban",
+        title: "وداع شهر شعبان ودعاء الإمام زين العابدين عليه السلام في الصحيفة السجادية",
+        source: "الصحيفة السجادية • أعمال أواخر شعبان",
+        body: `فوداعاً يا شهر رسول الله، وداعاً يا شعبان... والقلب يلهج في استقبال ربيع العبادة:
+
+«الحمد لله الذي حبانا بدينه، واختصنا بملته، وسبّلنا في سُبل إحسانه لنسلكها بمنّه إلى رضوانه. والحمد لله الذي جعل من تلك السبل شهره، شهر رمضان شهر الصيام، وشهر الإسلام، وشهر الطهور، وشهر التمحيص وشهر القيام.
+
+اللهم صل على محمد وآله، وألهمنا معرفة فضله، وإجلال حرمته، والتحفّظ مما حظرت فيه، وأعنّا على صيامه بكفّ الجوارح عن معاصيك، واستعمالها فيه بما يرضيك، حتى لا نُصغي بأسماعنا إلى لغو، ولا تسرع بأبصارنا إلى لهو، وحتى لا نبسط أيدينا إلى محظور، ولا نخطو بأقدامنا إلى محجور، وحتى لا تعي بطوننا إلا ما أحللت، ولا تنطق ألسنتنا إلا بما مثّلت ولا نتكلّف إلا ما يدني من ثوابك، ولا نتعاطى إلا الذي يقي من عقابك، ثم خلّص ذلك كلّه من رياء المرائين، وسمعة المسمعين، لا نشرك فيه أحداً دونك، ولا نبتغي به مراداً سواك».`
+      },
+      fasting_merits: {
+        id: "fasting_merits",
+        title: "سجل ثواب صيام أيام شهر شعبان (من اليوم الأول إلى الثلاثين)",
+        source: "بحار الأنوار • ثواب الأعمال • إقبال الأعمال",
+        body: Object.entries(FASTING_MERITS)
+          .map(([day, text]) => `• اليوم ${day} من شعبان: ${text}`)
+          .join("\n\n")
+      }
+    };
+
+    // أهداف المسبحة الشعبانية الأساسية
+    const TASBIH_PRESETS = [
+      {
+        id: "istighfar_daily",
+        category: "استغفار يومي",
+        title: "الاستغفار اليومي (70 مرة)",
+        dhikr: "أستغفر الله وأسأله التوبة  —  أستغفر الله الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه",
+        merit: "من استغفر في شعبان كل يوم سبعين مرة غفر الله ذنوبه ولو كانت مثل عدد النجوم، وكتب له براءة من النار وجوازاً على الصراط.",
+        defaultTarget: 70
+      },
+      {
+        id: "tahlil_monthly",
+        category: "هدف شهري تراكمي",
+        title: "ذكر التهليل الشهري (1000 مرة)",
+        dhikr: "لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون",
+        merit: "من قال في شعبان ألف مرة «لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون» كتب الله له عبادة ألف سنة ومحا عنه ذنب ألف سنة.",
+        defaultTarget: 1000
+      },
+      {
+        id: "baqiyat_night15",
+        category: "ليلة النصف من شعبان",
+        title: "الباقيات الصالحات (100 مرة)",
+        dhikr: "سبحان الله • الحمد لله • الله أكبر",
+        merit: "من سبّح الله في ليلة النصف مائة مرة وحمده مائة مرة وكبّره مائة مرة غفر الله له ما سلف من معاصيه وقضى له حوائج الدنيا والآخرة.",
+        defaultTarget: 100
+      },
+      {
+        id: "thursday_prayer_tasbih",
+        category: "يوم الخميس وصلاة جعفر ع",
+        title: "التسبيح والصلوات (100 مرة)",
+        dhikr: "اللهم صلّ على محمد وآل محمد  —  سبحان الله والحمد لله ولا إله إلا الله والله أكبر",
+        merit: "الإكثار من الصلاة على النبي وآله في شعبان وفي يوم الخميس ليلة ونهاراً.",
+        defaultTarget: 100
+      }
+    ];
+
+    /* ========================================================================
+       2. حالة التطبيق وحفظ البيانات في localStorage
+       ======================================================================== */
+
+    const STORAGE_KEY = "shaaban_khair_state_v1";
+
+    function createDefaultState() {
+      const dayCompletions = {};
+      for (let d = 1; d <= 30; d++) {
+        dayCompletions[d] = {};
+      }
+      return {
+        selectedDay: 1,
+        activeTab: "today",
+        theme: "warm", // warm | sepia | night
+        readerFont: "amiri",
+        readerFontSize: 24,
+        readerTextId: "munajat_shaabaniyya",
+        readerInlineCounterEnabled: false,
+        readerInlineCounter: 0,
+        scrollPositions: {},
+        vibrationEnabled: true,
+        dayCompletions,
+        dayItemCounts: {},
+        tasbih: {
+          activePresetId: "istighfar_daily",
+          counts: {
+            istighfar_daily: 0,
+            tahlil_monthly: 0,
+            baqiyat_night15: 0,
+            thursday_prayer_tasbih: 0
+          },
+          targets: {
+            istighfar_daily: 70,
+            tahlil_monthly: 1000,
+            baqiyat_night15: 100,
+            thursday_prayer_tasbih: 100
+          }
+        },
+        customAwrad: [
+          {
+            id: "wird_default_1",
+            title: "الورع عن محارم الله ومراعاة الصلاة أول الوقت",
+            target: 1,
+            current: 0,
+            done: false
+          },
+          {
+            id: "wird_default_2",
+            title: "صدقة أو مواساة محتاج في شعبان",
+            target: 1,
+            current: 0,
+            done: false
+          }
+        ]
       };
+    }
 
-      let state = loadState();
+    let state = loadState();
+    let deferredInstallPrompt = null;
+    let isFocusMode = false;
 
-      const sideDrawer = document.getElementById("sideDrawer");
-      const drawerBackdrop = document.getElementById("drawerBackdrop");
-      const openDrawerBtn = document.getElementById("openDrawerBtn");
-      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
-      const drawerCloseActionBtn = document.getElementById("drawerCloseActionBtn");
-      const shareAppBtn = document.getElementById("shareAppBtn");
-      const toastEl = document.getElementById("toast");
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          tasbih: {
+            ...def.tasbih,
+            ...(parsed.tasbih || {}),
+            counts: { ...def.tasbih.counts, ...((parsed.tasbih && parsed.tasbih.counts) || {}) },
+            targets: { ...def.tasbih.targets, ...((parsed.tasbih && parsed.tasbih.targets) || {}) }
+          },
+          customAwrad: Array.isArray(parsed.customAwrad) ? parsed.customAwrad : def.customAwrad,
+          dayCompletions: parsed.dayCompletions || def.dayCompletions,
+          dayItemCounts: parsed.dayItemCounts || {},
+          scrollPositions: parsed.scrollPositions || {}
+        };
+      } catch (err) {
+        console.error("خطأ في قراءة البيانات المحفوظة:", err);
+        return createDefaultState();
+      }
+    }
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState);
-        } catch (e) {
-          return Object.assign({}, defaultState);
-        }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error("تعذّر حفظ البيانات في localStorage:", err);
+        showToast("تنبيه: تعذّر حفظ التغييرات محلياً.");
+      }
+    }
+
+    /* ========================================================================
+       3. رسائل التنبيه الداخلية (بديلة عن alert/confirm)
+       ======================================================================== */
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      const textEl = document.getElementById("toastMessage");
+      textEl.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 3400);
+    }
+
+    function hideToast() {
+      document.getElementById("toastBanner").classList.add("hidden");
+    }
+
+    /* ========================================================================
+       4. التنقل بين الأقسام والمظهر والخطوط
+       ======================================================================== */
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.add("hidden"));
+      const targetView = document.getElementById(`view-${tabName}`);
+      if (targetView) targetView.classList.remove("hidden");
+
+      // تحديث حالة أزرار التنقل العلوية والسفلية
+      document.querySelectorAll(".nav-btn-desktop, .nav-btn-mobile").forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.style.backgroundColor = isActive ? "color-mix(in srgb, var(--accent-primary) 14%, transparent)" : "transparent";
+        btn.style.color = isActive ? "var(--accent-primary)" : "var(--text-muted)";
+      });
+
+      if (tabName === "today") renderTodayView();
+      if (tabName === "planner") renderPlannerView();
+      if (tabName === "tasbih") renderTasbihView();
+      if (tabName === "reader") {
+        renderReaderSelectOptions();
+        loadReaderText(state.readerTextId, true);
+      }
+      if (tabName === "settings") {
+        document.getElementById("settingsDefaultFont").value = state.readerFont;
       }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+      if (tabName !== "reader" && isFocusMode) {
+        toggleFocusMode(false);
+      }
+    }
+
+    function setThemeMode(mode) {
+      state.theme = mode;
+      saveState();
+
+      const root = document.documentElement;
+      root.classList.remove("theme-night", "theme-sepia", "dark");
+      if (mode === "night") {
+        root.classList.add("theme-night", "dark");
+      } else if (mode === "sepia") {
+        root.classList.add("theme-sepia");
       }
 
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", mode === "night" ? "#101412" : mode === "sepia" ? "#efe5d1" : "#1e4d3b");
       }
+    }
 
-      // تحكم صريح ومباشر بالقائمة الجانبية
-      function setDrawerOpen(isOpen) {
-        if (isOpen) {
-          sideDrawer.classList.add("is-open");
-          drawerBackdrop.classList.add("is-open");
-          sideDrawer.setAttribute("aria-hidden", "false");
-          drawerBackdrop.setAttribute("aria-hidden", "false");
-        } else {
-          sideDrawer.classList.remove("is-open");
-          drawerBackdrop.classList.remove("is-open");
-          sideDrawer.setAttribute("aria-hidden", "true");
-          drawerBackdrop.setAttribute("aria-hidden", "true");
-        }
+    function cycleThemeQuick() {
+      const order = ["warm", "sepia", "night"];
+      const next = order[(order.indexOf(state.theme) + 1) % order.length];
+      setThemeMode(next);
+      const labels = { warm: "ورق قطني دافئ", sepia: "ورق قديم هادئ", night: "فحمي ليلي" };
+      showToast(`تم التبديل إلى نمط: ${labels[next]}`);
+    }
+
+    /* ========================================================================
+       5. بناء أعمال اليوم حسب رقم اليوم (1..30) والمناسبات والوقت
+       ======================================================================== */
+
+    function getOccasionInfo(day) {
+      // أيام الخميس الشائعة في الشهر (7، 14، 21، 28) مع إمكانية القفز لأي خميس
+      const isThursday = day % 7 === 0 || [3, 10, 17, 24].includes(day);
+      if (day === 1) {
+        return {
+          tag: "غُرّة شعبان",
+          title: "اليوم الأول من شعبان — غُرّة الشهر الكريم",
+          subtitle: "«هذا يوم غرة شعبان الكريم، سماه ربنا شعبان لتشعب الخيرات فيه» (أمير المؤمنين ع).",
+          isThursday
+        };
       }
-
-      function closeDrawer() {
-        setDrawerOpen(false);
+      if (day === 3) {
+        return {
+          tag: "مولد الإمام الحسين ع",
+          title: "3 شعبان — ذكرى مولد سيد الشهداء الإمام الحسين عليه السلام",
+          subtitle: "يستحب فيه الصيام، زيارة الحسين عليه السلام، ودعاء «بحق المولود في هذا اليوم» ودعاء يوم كوثر.",
+          isThursday
+        };
       }
-
-      openDrawerBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const currentlyOpen = sideDrawer.classList.contains("is-open");
-        setDrawerOpen(!currentlyOpen);
-      });
-
-      closeDrawerBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        closeDrawer();
-      });
-
-      drawerCloseActionBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        closeDrawer();
-      });
-
-      drawerBackdrop.addEventListener("click", function (e) {
-        e.preventDefault();
-        closeDrawer();
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          closeDrawer();
-        }
-      });
-
-      // التنقل بين التبويبات
-      function switchTab(tabName) {
-        state.tab = tabName;
-        saveState();
-
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
-        });
-
-        document.querySelectorAll(".nav-tab").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-        });
+      if (day === 4) {
+        return {
+          tag: "مولد أبي الفضل العباس ع",
+          title: "4 شعبان — ذكرى مولد قمر بني هاشم أبي الفضل العباس عليه السلام",
+          subtitle: "من مهمات هذا اليوم زيارته عليه السلام بالمأثور واستحضار وفائه وتضحيته.",
+          isThursday
+        };
       }
-
-      document.querySelectorAll(".nav-tab").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          switchTab(btn.getAttribute("data-tab"));
-          closeDrawer();
-        });
-      });
-
-      document.querySelectorAll("[data-goto-tab]").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          const targetTab = btn.getAttribute("data-goto-tab");
-          switchTab(targetTab);
-          closeDrawer();
-        });
-      });
-
-      shareAppBtn.addEventListener("click", function () {
-        closeDrawer();
-        const url = window.location.href;
-        if (navigator.share) {
-          navigator.share({ title: "مفكرة شعبان الخير", url: url }).catch(() => {});
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(url).then(() => showToast("تم نسخ رابط التطبيق")).catch(() => showToast(url));
-        } else {
-          showToast(url);
-        }
-      });
-
-      // أيام شهر شعبان
-      const specialDays = {
-        1: "بداية شهر شعبان المبارك؛ اغتنم أيامه بالذكر والاستغفار وتلاوة القرآن والأعمال الصالحة.",
-        3: "3 شعبان — ذكرى مولد الإمام الحسين عليه السلام؛ يوم فرح ومودة وصلة رحم.",
-        4: "4 شعبان — ذكرى مولد أبي الفضل العباس عليه السلام؛ من مهمات هذا اليوم زيارته عليه السلام بالمأثور.",
-        5: "5 شعبان — ذكرى مولد الإمام زين العابدين السجاد عليه السلام؛ إكثار الدعاء والمناجاة.",
-        15: "ليلة ويوم النصف من شعبان المبارك؛ الإحياء والمناجاة والدعاء والصدقة."
+      if (day === 5) {
+        return {
+          tag: "مولد الإمام السجاد ع",
+          title: "5 شعبان — ذكرى مولد الإمام علي بن الحسين زين العابدين عليه السلام",
+          subtitle: "إحياء ذكراه بتلاوة أدعية الصحيفة السجادية ومراقبة النفس والتهجد.",
+          isThursday
+        };
+      }
+      if (day === 14) {
+        return {
+          tag: "عشيّة النصف من شعبان",
+          title: "14 شعبان — الاستعداد لليلة النصف المباركة",
+          subtitle: "تتهيأ النفوس لليلة النصف من شعبان التي يفرّق فيها كل أمر حكيم وتُفتح فيها أبواب الرحمة.",
+          isThursday
+        };
+      }
+      if (day === 15) {
+        return {
+          tag: "يوم النصف • مولد الإمام المهدي عج",
+          title: "15 شعبان — يوم النصف المبارك وذكرى ولادة الإمام الحجة عجل الله فرجه",
+          subtitle: "«إذا صار النصف من شعبان فاقضوا ليلته بالعبادة ويومه بالصيام» — زيارة الإمام الحسين ع والإمام الحجة ع.",
+          isThursday
+        };
+      }
+      if (day >= 24) {
+        return {
+          tag: "أواخر شعبان ووداعه",
+          title: `اليوم ${day} من شعبان — أسبوع المسجد والاستعداد لرمضان`,
+          subtitle: "تدارك ما فات، الإكثار من الدعاء والاستغفار، تلاوة القرآن، ووداع شعبان باستقبال شهر الله.",
+          isThursday
+        };
+      }
+      return {
+        tag: isThursday ? "يوم الخميس المبارك" : "أيام شعبان المباركة",
+        title: `اليوم ${day} من شعبان المبارك`,
+        subtitle: "شهر رسول الله صلى الله عليه وآله؛ العمل فيه مضاعف والصيام والذكر والاستغفار والصدقة من أبرز أعماله.",
+        isThursday
       };
+    }
 
-      function renderDays() {
-        const grid = document.getElementById("daysGrid");
-        grid.innerHTML = "";
-        for (let d = 1; d <= 30; d++) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "day-btn" + (d === state.day ? " active" : "");
-          btn.textContent = d;
-          btn.addEventListener("click", function () {
-            state.day = d;
-            saveState();
-            renderDayDetails();
-            renderDays();
-          });
-          grid.appendChild(btn);
+    function buildActsForDay(day) {
+      const occ = getOccasionInfo(day);
+      const acts = [
+        {
+          id: "fasting_day",
+          timeSlot: "الفجر إلى المغرب",
+          title: "صيام اليوم المستحب من شهر شعبان",
+          description: FASTING_MERITS[day] || "يستحب صوم شعبان لما فيه من عظيم الأجر والذخر يوم القيامة.",
+          targetCount: 1,
+          readerId: "fasting_merits",
+          readerLabel: "سجل الصيام"
+        },
+        {
+          id: "istighfar_70",
+          timeSlot: "في كل يوم",
+          title: "الاستغفار اليومي (70 مرة)",
+          description: "«أستغفر الله وأسأله التوبة» أو «أستغفر الله الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه».",
+          targetCount: 70,
+          tasbihId: "istighfar_daily"
+        },
+        {
+          id: "zawal_salawat",
+          timeSlot: "عند الزوال",
+          title: "صلوات كل يوم من أيام شعبان وفي ليلة النصف",
+          description: "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ وَمَوْضِعِ الرِّسالَةِ...».",
+          targetCount: 1,
+          readerId: "zawal_salawat",
+          readerLabel: "قراءة الصلوات"
+        },
+        {
+          id: "munajat_shaabaniyya",
+          timeSlot: "في كل يوم ومطلقاً",
+          title: "قراءة المناجاة الشعبانية لأمير المؤمنين عليه السلام",
+          description: "مناجاة عظيمة كان الأئمة جميعاً عليهم السلام يناجون الله تعالى بها في شهر شعبان.",
+          targetCount: 1,
+          readerId: "munajat_shaabaniyya",
+          readerLabel: "فتح المناجاة"
+        },
+        {
+          id: "tahlil_target",
+          timeSlot: "في أي وقت من الشهر",
+          title: "ذكر «لا إله إلا الله» (هدف 1000 مرة في الشهر)",
+          description: "«لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون».",
+          targetCount: 1000,
+          tasbihId: "tahlil_monthly"
+        },
+        {
+          id: "sadaqa_salawat_wara",
+          timeSlot: "أعمال عامة يومية",
+          title: "الصدقة، الإكثار من الصلاة على النبي وآله، والورع عن المحارم",
+          description: "الصدقة يربيها الله كالفصيل حتى تصير مثل جبل أحد، وأفضل الأعمال الورع عن محارم الله.",
+          targetCount: 1
         }
-        renderDayDetails();
+      ];
+
+      // أعمال يوم الخميس
+      if (occ.isThursday) {
+        acts.splice(3, 0, {
+          id: "thursday_prayer",
+          timeSlot: "يوم الخميس",
+          title: "صلاة ركعتين في الخميس من شعبان وصيامه",
+          description: "ركعتان: في كل ركعة الحمد مرة و«قل هو الله أحد» مائة مرة، فإذا سلّم صلّى على النبي مائة مرة.",
+          targetCount: 1,
+          tasbihId: "thursday_prayer_tasbih"
+        });
       }
 
-      function renderDayDetails() {
-        document.getElementById("selectedDayHeading").textContent = "اليوم " + state.day + " من شعبان";
-        document.getElementById("selectedDayDesc").textContent =
-          specialDays[state.day] ||
-          "اليوم " + state.day + " من شهر شعبان؛ واظب على أورادك اليومية وذكر الله وتلاوة القرآن.";
+      // أعمال 3 شعبان (مولد الإمام الحسين ع)
+      if (day === 3) {
+        acts.push({
+          id: "day3_hussain_ziyara_dua",
+          timeSlot: "3 شعبان • مولد الإمام الحسين ع",
+          title: "زيارة الإمام الحسين ع ودعاء «بحق المولود» ودعاء يوم كوثر",
+          description: "يستحب الصيام، زيارة الحسين عليه السلام، ودعاء «أللهم إني أسألك بحق المولود في هذا اليوم...» ثم دعاء يوم كوثر.",
+          targetCount: 1,
+          readerId: "third_shaban_dua",
+          readerLabel: "قراءة الدعاء"
+        });
       }
 
-      document.getElementById("prevDayBtn").addEventListener("click", function () {
-        state.day = state.day > 1 ? state.day - 1 : 30;
-        saveState();
-        renderDays();
-      });
-
-      document.getElementById("nextDayBtn").addEventListener("click", function () {
-        state.day = state.day < 30 ? state.day + 1 : 1;
-        saveState();
-        renderDays();
-      });
-
-      // المفكرة والمسبحة والإعدادات
-      const noteInput = document.getElementById("dailyNoteInput");
-      noteInput.value = state.note || "";
-      document.getElementById("saveNoteBtn").addEventListener("click", function () {
-        state.note = noteInput.value;
-        saveState();
-        showToast("تم حفظ الملاحظة");
-      });
-
-      const tasbihCountEl = document.getElementById("tasbihCount");
-      function renderTasbih() {
-        tasbihCountEl.textContent = state.tasbih;
+      // أعمال 4 شعبان (مولد أبي الفضل العباس ع)
+      if (day === 4) {
+        acts.push({
+          id: "day4_abbas_ziyara",
+          timeSlot: "4 شعبان • مولد أبي الفضل العباس ع",
+          title: "زيارة مولانا أبي الفضل العباس عليه السلام بالمأثور",
+          description: "إحياء ذكرى ولادة أبي الفضل العباس بن أمير المؤمنين عليه السلام وزيارته بالمأثور.",
+          targetCount: 1
+        });
       }
 
-      document.getElementById("tasbihAddBtn").addEventListener("click", function () {
-        state.tasbih += 1;
-        saveState();
-        renderTasbih();
-      });
-
-      document.getElementById("tasbihResetBtn").addEventListener("click", function () {
-        state.tasbih = 0;
-        saveState();
-        renderTasbih();
-        showToast("تم تصفير العداد");
-      });
-
-      function applyAppearance() {
-        document.body.classList.toggle("theme-old-paper", state.theme === "old-paper");
-        document.body.classList.toggle("font-amiri", state.font === "amiri");
-
-        document.getElementById("themeWarmBtn").classList.toggle("active-option", state.theme === "warm");
-        document.getElementById("themeOldPaperBtn").classList.toggle("active-option", state.theme === "old-paper");
-        document.getElementById("fontAmiriBtn").classList.toggle("active-option", state.font === "amiri");
-        document.getElementById("fontSystemBtn").classList.toggle("active-option", state.font === "system");
+      // أعمال 5 شعبان (مولد الإمام السجاد ع)
+      if (day === 5) {
+        acts.push({
+          id: "day5_sajjad_sahifa",
+          timeSlot: "5 شعبان • مولد الإمام السجاد ع",
+          title: "إحياء ذكرى مولد الإمام السجاد ع وتلاوة أدعية الصحيفة السجادية",
+          description: "التأمل في أدعية زبور آل محمد والصحيفة السجادية والتهجد والخشوع.",
+          targetCount: 1,
+          readerId: "wada_shaaban",
+          readerLabel: "مقتطف سجادِي"
+        });
       }
 
-      document.getElementById("themeWarmBtn").addEventListener("click", function () {
-        state.theme = "warm";
-        saveState();
-        applyAppearance();
+      // أعمال ليلة النصف (تُعرض في ليلة 14/15 وتُبرز بوضوح في يوم 15 وليلة النصف)
+      if (day === 14 || day === 15) {
+        acts.push({
+          id: "night15_complete_program",
+          timeSlot: "ليلة النصف من شعبان",
+          title: "برنامج إحياء ليلة النصف من شعبان الكامل",
+          description: "الغسل، إحياء الليلة، زيارة الإمام الحسين ع، أدعية مولد الحجة ع والإمام الصادق ع والنبي ص، ركعتان بعد العشاء مع «يا من إليه ملجأ العباد»، الباقيات الصالحات (100)، دعاء «إلهي تعرض لك...»، دعاء السجود، صلاة 100 ركعة، دعاء كميل، صلاة جعفر الطيار ع، صلاة 4 ركعات، وصلاة الليلة الخامسة عشر بين العشاءين وصلاة الليل.",
+          targetCount: 1,
+          readerId: "night15_duas",
+          readerLabel: "أدعية ليلة النصف",
+          tasbihId: "baqiyat_night15"
+        });
+      }
+
+      // أعمال يوم 15 شعبان
+      if (day === 15) {
+        acts.push({
+          id: "day15_ziyara_mahdi",
+          timeSlot: "يوم 15 شعبان • المولد المبارك",
+          title: "الصيام وزيارة الإمام الحسين ع والإمام الحجة عجل الله فرجه",
+          description: "«إذا صار النصف من شعبان فاقضوا ليلته بالعبادة ويومه بالصيام» مع إظهار الفرحة بولادة الإمام المهدي عجل الله فرجه.",
+          targetCount: 1,
+          readerId: "night15_duas",
+          readerLabel: "فتح الأدعية"
+        });
+      }
+
+      // أعمال أواخر شعبان والجمعة الأخيرة ووداع شعبان
+      if (day >= 24) {
+        acts.push({
+          id: "late_shaban_rida_advice",
+          timeSlot: "أواخر شعبان والجمعة الأخيرة",
+          title: "وصية الإمام الرضا ع لأبي الصلت وأسبوع المسجد",
+          description: "الإكثار من قول: «اللهم إن لم تكن غفرت لنا فيما مضى من شعبان، فاغفر لنا فيما بقي منه»، والتوبة، وأداء الأمانات، وحضور المسجد.",
+          targetCount: 1,
+          readerId: "khutba_ramadan",
+          readerLabel: "خطبة استقبال رمضان"
+        });
+        acts.push({
+          id: "wada_shaaban_dua",
+          timeSlot: "وداع شهر شعبان",
+          title: "وداع شعبان ودعاء الصحيفة السجادية لاستقبال شهر رمضان",
+          description: "«الحمد لله الذي حبانا بدينه، واختصنا بملته...» استعداداً لضيافة شهر الله الأعظم.",
+          targetCount: 1,
+          readerId: "wada_shaaban",
+          readerLabel: "قراءة الوداع"
+        });
+      }
+
+      return acts;
+    }
+
+    function openNight15ModalOrJump() {
+      selectDay(15);
+      openReaderWithText("night15_duas");
+    }
+
+    function jumpToNearestThursday() {
+      const current = state.selectedDay;
+      const thursdays = [3, 7, 10, 14, 17, 21, 24, 28];
+      const next = thursdays.find(d => d >= current) || thursdays[0];
+      selectDay(next);
+      showToast(`تم الانتقال إلى يوم الخميس (اليوم ${next} من شعبان)`);
+    }
+
+    function selectDay(day) {
+      const clamped = Math.max(1, Math.min(30, Number(day) || 1));
+      state.selectedDay = clamped;
+      saveState();
+      renderTodayView();
+    }
+
+    function stepDay(delta) {
+      let next = state.selectedDay + delta;
+      if (next < 1) next = 30;
+      if (next > 30) next = 1;
+      selectDay(next);
+    }
+
+    function toggleDayAct(day, actId) {
+      if (!state.dayCompletions[day]) state.dayCompletions[day] = {};
+      state.dayCompletions[day][actId] = !state.dayCompletions[day][actId];
+      saveState();
+      renderTodayView();
+    }
+
+    function stepDayActCount(day, actId, targetCount, delta) {
+      const key = `${day}_${actId}`;
+      const current = Number(state.dayItemCounts[key] || 0);
+      const next = Math.max(0, current + delta);
+      state.dayItemCounts[key] = next;
+
+      if (targetCount > 1 && next >= targetCount) {
+        if (!state.dayCompletions[day]) state.dayCompletions[day] = {};
+        state.dayCompletions[day][actId] = true;
+      }
+
+      if (state.vibrationEnabled && navigator.vibrate) {
+        try { navigator.vibrate(18); } catch (_) {}
+      }
+
+      saveState();
+      renderTodayView();
+    }
+
+    function renderTodayView() {
+      const day = state.selectedDay;
+      const occ = getOccasionInfo(day);
+      const acts = buildActsForDay(day);
+
+      // شريط الأرقام 1..30
+      const strip = document.getElementById("daySelectorStrip");
+      strip.innerHTML = "";
+      for (let d = 1; d <= 30; d++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = d === day;
+        const isSpecial = [3, 4, 5, 15].includes(d);
+        btn.className = `shrink-0 w-10 h-10 rounded-xl text-xs font-bold border transition active:scale-95 ${
+          active ? "text-white shadow-sm" : "surface-card subtle-border hover:opacity-85"
+        }`;
+        if (active) {
+          btn.style.backgroundColor = "var(--accent-primary)";
+          btn.style.borderColor = "var(--accent-primary)";
+        } else if (isSpecial) {
+          btn.style.color = "var(--accent-gold)";
+        }
+        btn.textContent = d;
+        btn.onclick = () => selectDay(d);
+        strip.appendChild(btn);
+      }
+
+      // معلومات اليوم والمناسبة
+      document.getElementById("selectedDayBadge").textContent = `اليوم ${day} من شعبان`;
+      const occBadge = document.getElementById("selectedDayOccasionBadge");
+      if (occ.tag) {
+        occBadge.textContent = occ.tag;
+        occBadge.classList.remove("hidden");
+      } else {
+        occBadge.classList.add("hidden");
+      }
+      document.getElementById("selectedDayTitle").textContent = occ.title;
+      document.getElementById("selectedDaySubtitle").textContent = occ.subtitle;
+
+      // بطاقة فضل الصيام لليوم المختار
+      document.getElementById("fastingMeritTitle").textContent = `ثواب صيام اليوم ${day} من شعبان`;
+      document.getElementById("fastingMeritText").textContent = FASTING_MERITS[day] || "";
+
+      // قائمة الأعمال
+      const container = document.getElementById("dailyActsContainer");
+      container.innerHTML = "";
+      const dayMap = state.dayCompletions[day] || {};
+      let completedCount = 0;
+
+      acts.forEach(act => {
+        const done = Boolean(dayMap[act.id]);
+        if (done) completedCount++;
+
+        const countKey = `${day}_${act.id}`;
+        const itemCount = Number(state.dayItemCounts[countKey] || 0);
+
+        const card = document.createElement("div");
+        card.className = `rounded-3xl border subtle-border surface-card p-4 sm:p-5 shadow-sm transition ${done ? "opacity-85" : ""}`;
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <button type="button" onclick="toggleDayAct(${day}, '${act.id}')" aria-label="إتمام العمل" class="mt-0.5 w-6 h-6 rounded-xl border-2 flex items-center justify-center shrink-0 transition" style="border-color: var(--accent-primary); background-color: ${done ? "var(--accent-primary)" : "transparent"}; color: #fff;">
+              ${done ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+            </button>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: color-mix(in srgb, var(--accent-primary) 11%, transparent); color: var(--accent-primary);">
+                  ${act.timeSlot}
+                </span>
+                ${act.targetCount > 1 ? `<span class="text-xs font-bold muted-text tabular-nums">العدّ: ${itemCount} / ${act.targetCount}</span>` : ""}
+              </div>
+
+              <h4 class="text-base sm:text-lg font-bold mt-1.5 ${done ? "line-through opacity-75" : ""}">${act.title}</h4>
+              <p class="text-xs sm:text-sm muted-text mt-1 leading-relaxed">${act.description}</p>
+
+              <div class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t subtle-border">
+                ${act.targetCount > 1 ? `
+                  <button type="button" onclick="stepDayActCount(${day}, '${act.id}', ${act.targetCount}, 1)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white transition active:scale-95" style="background-color: var(--accent-primary);">
+                    +1 عدّ
+                  </button>
+                  <button type="button" onclick="stepDayActCount(${day}, '${act.id}', ${act.targetCount}, 10)" class="px-2.5 py-1.5 rounded-xl border subtle-border text-xs font-semibold hover:opacity-80">
+                    +10
+                  </button>
+                ` : ""}
+
+                ${act.readerId ? `
+                  <button type="button" onclick="openReaderWithText('${act.readerId}')" class="px-3 py-1.5 rounded-xl border subtle-border text-xs font-bold hover:opacity-85 transition" style="color: var(--accent-primary);">
+                    ${act.readerLabel || "فتح في القارئ"}
+                  </button>
+                ` : ""}
+
+                ${act.tasbihId ? `
+                  <button type="button" onclick="jumpToTasbihPreset('${act.tasbihId}')" class="px-3 py-1.5 rounded-xl border subtle-border text-xs font-bold hover:opacity-85 transition" style="color: var(--accent-gold);">
+                    فتح في المسبحة
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
       });
 
-      document.getElementById("themeOldPaperBtn").addEventListener("click", function () {
-        state.theme = "old-paper";
-        saveState();
-        applyAppearance();
+      // تحديث شريط إنجاز اليوم
+      const totalActs = acts.length;
+      const pct = totalActs > 0 ? Math.round((completedCount / totalActs) * 100) : 0;
+      document.getElementById("dayProgressLabel").textContent = `${completedCount} / ${totalActs} (${pct}%)`;
+      document.getElementById("dayProgressBar").style.width = `${pct}%`;
+    }
+
+    /* ========================================================================
+       6. قسم المفكرة الثلاثينية والأوراد المخصصة
+       ======================================================================== */
+
+    function renderPlannerView() {
+      const grid = document.getElementById("thirtyDayGrid");
+      grid.innerHTML = "";
+
+      let totalDone = 0;
+      let totalPossible = 0;
+
+      for (let d = 1; d <= 30; d++) {
+        const acts = buildActsForDay(d);
+        const map = state.dayCompletions[d] || {};
+        const doneCount = acts.filter(a => Boolean(map[a.id])).length;
+        totalDone += doneCount;
+        totalPossible += acts.length;
+
+        const pct = acts.length > 0 ? Math.round((doneCount / acts.length) * 100) : 0;
+        const occ = getOccasionInfo(d);
+        const isCurrent = d === state.selectedDay;
+
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.onclick = () => {
+          selectDay(d);
+          switchTab("today");
+        };
+        tile.className = `text-right p-3 rounded-2xl border transition hover:opacity-90 active:scale-95 ${
+          isCurrent ? "ring-2 ring-emerald-600" : "subtle-border"
+        } paper-canvas`;
+
+        tile.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold" style="color: var(--accent-primary);">يوم ${d}</span>
+            <span class="text-[11px] font-bold tabular-nums muted-text">${pct}%</span>
+          </div>
+          <p class="text-[11px] truncate mt-1 muted-text">${occ.tag}</p>
+          <div class="w-full h-1.5 rounded-full overflow-hidden mt-2" style="background-color: color-mix(in srgb, var(--border-subtle) 80%, transparent);">
+            <div class="h-full rounded-full" style="width: ${pct}%; background-color: var(--accent-primary);"></div>
+          </div>
+        `;
+        grid.appendChild(tile);
+      }
+
+      const monthPct = totalPossible > 0 ? Math.round((totalDone / totalPossible) * 100) : 0;
+      document.getElementById("monthCompletionSummary").textContent = `${monthPct}% مكتمل (${totalDone}/${totalPossible})`;
+
+      renderCustomAwrad();
+    }
+
+    function addCustomWird(event) {
+      event.preventDefault();
+      const titleEl = document.getElementById("wirdTitleInput");
+      const targetEl = document.getElementById("wirdTargetInput");
+
+      const title = (titleEl.value || "").trim();
+      const target = Math.max(1, Number(targetEl.value) || 1);
+      if (!title) return;
+
+      state.customAwrad.unshift({
+        id: "wird_" + Date.now(),
+        title,
+        target,
+        current: 0,
+        done: false
       });
 
-      document.getElementById("fontAmiriBtn").addEventListener("click", function () {
-        state.font = "amiri";
-        saveState();
-        applyAppearance();
+      saveState();
+      titleEl.value = "";
+      targetEl.value = "1";
+      renderCustomAwrad();
+      showToast("تمت إضافة الورد المخصص");
+    }
+
+    function stepCustomWird(id, delta) {
+      const item = state.customAwrad.find(w => w.id === id);
+      if (!item) return;
+      item.current = Math.max(0, (Number(item.current) || 0) + delta);
+      if (item.current >= item.target) {
+        item.done = true;
+      }
+      saveState();
+      renderCustomAwrad();
+    }
+
+    function toggleCustomWirdDone(id) {
+      const item = state.customAwrad.find(w => w.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      if (item.done && item.current < item.target) {
+        item.current = item.target;
+      }
+      saveState();
+      renderCustomAwrad();
+    }
+
+    function deleteCustomWird(id) {
+      state.customAwrad = state.customAwrad.filter(w => w.id !== id);
+      saveState();
+      renderCustomAwrad();
+      showToast("تم حذف الورد المخصص");
+    }
+
+    function renderCustomAwrad() {
+      const list = document.getElementById("customAwradList");
+      list.innerHTML = "";
+
+      if (!state.customAwrad.length) {
+        list.innerHTML = `<p class="text-xs muted-text text-center py-4">لا توجد أوراد مخصصة بعد. يمكنك إضافة ورد جديد من النموذج أعلاه.</p>`;
+        return;
+      }
+
+      state.customAwrad.forEach(wird => {
+        const row = document.createElement("div");
+        row.className = "flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl border subtle-border paper-canvas";
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <button type="button" onclick="toggleCustomWirdDone('${wird.id}')" class="w-6 h-6 rounded-xl border-2 flex items-center justify-center shrink-0" style="border-color: var(--accent-primary); background-color: ${wird.done ? "var(--accent-primary)" : "transparent"}; color: #fff;">
+              ${wird.done ? "✓" : ""}
+            </button>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate ${wird.done ? "line-through opacity-70" : ""}">${wird.title}</p>
+              <span class="text-xs muted-text tabular-nums">التقدم: ${wird.current} / ${wird.target}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="stepCustomWird('${wird.id}', 1)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white active:scale-95" style="background-color: var(--accent-primary);">+1</button>
+            <button type="button" onclick="deleteCustomWird('${wird.id}')" class="px-2.5 py-1.5 rounded-xl border subtle-border text-xs font-semibold text-rose-600 hover:bg-rose-500/10">حذف</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    /* ========================================================================
+       7. قسم المسبحة والأهداف الشعبانية
+       ======================================================================== */
+
+    function jumpToTasbihPreset(presetId) {
+      state.tasbih.activePresetId = presetId;
+      saveState();
+      switchTab("tasbih");
+    }
+
+    function selectTasbihPreset(presetId) {
+      state.tasbih.activePresetId = presetId;
+      saveState();
+      renderTasbihView();
+    }
+
+    function incrementTasbih() {
+      const id = state.tasbih.activePresetId;
+      state.tasbih.counts[id] = (Number(state.tasbih.counts[id]) || 0) + 1;
+      saveState();
+
+      if (state.vibrationEnabled && navigator.vibrate) {
+        try { navigator.vibrate(22); } catch (_) {}
+      }
+
+      const tapBtn = document.getElementById("tasbihTapArea");
+      tapBtn.classList.remove("tasbih-pop");
+      void tapBtn.offsetWidth;
+      tapBtn.classList.add("tasbih-pop");
+
+      renderTasbihView();
+    }
+
+    function resetCurrentTasbih() {
+      const id = state.tasbih.activePresetId;
+      state.tasbih.counts[id] = 0;
+      saveState();
+      renderTasbihView();
+      showToast("تم تصفير العداد الحالي");
+    }
+
+    function updateCurrentTasbihTarget(val) {
+      const num = Math.max(1, Math.min(100000, Number(val) || 1));
+      const id = state.tasbih.activePresetId;
+      state.tasbih.targets[id] = num;
+      saveState();
+      renderTasbihView();
+    }
+
+    function toggleVibration(enabled) {
+      state.vibrationEnabled = Boolean(enabled);
+      saveState();
+    }
+
+    function renderTasbihView() {
+      document.getElementById("vibrationToggle").checked = Boolean(state.vibrationEnabled);
+
+      const presetsBar = document.getElementById("tasbihPresetsBar");
+      presetsBar.innerHTML = "";
+
+      const activeId = state.tasbih.activePresetId;
+      let activePreset = TASBIH_PRESETS.find(p => p.id === activeId) || TASBIH_PRESETS[0];
+
+      TASBIH_PRESETS.forEach(p => {
+        const isSel = p.id === activePreset.id;
+        const cnt = Number(state.tasbih.counts[p.id] || 0);
+        const tgt = Number(state.tasbih.targets[p.id] || p.defaultTarget);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectTasbihPreset(p.id);
+        btn.className = `text-right p-3 rounded-2xl border transition ${
+          isSel ? "ring-2 ring-emerald-600" : "subtle-border"
+        } paper-canvas`;
+        btn.innerHTML = `
+          <div class="text-xs font-bold truncate" style="color: var(--accent-primary);">${p.title}</div>
+          <div class="text-xs muted-text mt-1 tabular-nums">${cnt} / ${tgt}</div>
+        `;
+        presetsBar.appendChild(btn);
       });
 
-      document.getElementById("fontSystemBtn").addEventListener("click", function () {
-        state.font = "system";
-        saveState();
-        applyAppearance();
-      });
+      const currentCount = Number(state.tasbih.counts[activePreset.id] || 0);
+      const currentTarget = Number(state.tasbih.targets[activePreset.id] || activePreset.defaultTarget);
+      const pct = Math.min(100, Math.round((currentCount / Math.max(1, currentTarget)) * 100));
 
-      document.getElementById("exportJsonBtn").addEventListener("click", function () {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      document.getElementById("tasbihCategoryBadge").textContent = activePreset.category;
+      document.getElementById("tasbihActiveTitle").textContent = activePreset.title;
+      document.getElementById("tasbihActiveDhikr").textContent = activePreset.dhikr;
+      document.getElementById("tasbihActiveMerit").textContent = activePreset.merit;
+      document.getElementById("tasbihCountDisplay").textContent = currentCount;
+      document.getElementById("tasbihTargetDisplay").textContent = `الهدف: ${currentTarget}`;
+      document.getElementById("customTargetInput").value = currentTarget;
+      document.getElementById("tasbihPercentText").textContent = `${pct}%`;
+      document.getElementById("tasbihProgressBar").style.width = `${pct}%`;
+
+      const doneBadge = document.getElementById("tasbihCompletedBadge");
+      if (currentCount >= currentTarget) {
+        doneBadge.classList.remove("hidden");
+      } else {
+        doneBadge.classList.add("hidden");
+      }
+    }
+
+    /* ========================================================================
+       8. قسم القارئ الورقي وحفظ موضع التمرير والخطوط والعدّاد المدمج
+       ======================================================================== */
+
+    function renderReaderSelectOptions() {
+      const select = document.getElementById("readerTextSelect");
+      select.innerHTML = "";
+      Object.values(READER_TEXTS).forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.title;
+        if (item.id === state.readerTextId) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function openReaderWithText(textId) {
+      if (!READER_TEXTS[textId]) return;
+      state.readerTextId = textId;
+      saveState();
+      switchTab("reader");
+    }
+
+    function loadReaderText(textId, restoreScroll = false) {
+      const item = READER_TEXTS[textId] || READER_TEXTS.munajat_shaabaniyya;
+      state.readerTextId = item.id;
+      saveState();
+
+      document.getElementById("readerTextSelect").value = item.id;
+      document.getElementById("readerSourceTag").textContent = item.source;
+      document.getElementById("readerTitleHeading").textContent = item.title;
+
+      const bodyEl = document.getElementById("readerContentBody");
+      bodyEl.textContent = item.body;
+      applyReaderFontClasses();
+
+      // العداد المدمج
+      const toggleEl = document.getElementById("readerInlineCounterToggle");
+      const boxEl = document.getElementById("readerInlineCounterBox");
+      toggleEl.checked = Boolean(state.readerInlineCounterEnabled);
+      boxEl.classList.toggle("hidden", !state.readerInlineCounterEnabled);
+      updateReaderCounterUI();
+
+      // استعادة موضع التمرير المحفوظ لهذا النص
+      const scrollBox = document.getElementById("readerScrollBox");
+      const savedTop = restoreScroll ? Number(state.scrollPositions[item.id] || 0) : 0;
+      requestAnimationFrame(() => {
+        scrollBox.scrollTop = savedTop;
+      });
+    }
+
+    function applyReaderFontClasses() {
+      const bodyEl = document.getElementById("readerContentBody");
+      const font = state.readerFont || "amiri";
+      const size = Number(state.readerFontSize) || 24;
+
+      bodyEl.className = `reader-font-${font} whitespace-pre-line text-right`;
+      bodyEl.style.fontSize = `${size}px`;
+
+      document.getElementById("readerFontSelect").value = font;
+      document.getElementById("readerSizeRange").value = size;
+      document.getElementById("readerSizeValue").textContent = size;
+    }
+
+    function changeReaderFont(font) {
+      state.readerFont = font;
+      saveState();
+      applyReaderFontClasses();
+    }
+
+    function changeReaderFontSize(size) {
+      state.readerFontSize = Number(size) || 24;
+      saveState();
+      applyReaderFontClasses();
+    }
+
+    function handleReaderScroll() {
+      const scrollBox = document.getElementById("readerScrollBox");
+      if (!state.readerTextId) return;
+      state.scrollPositions[state.readerTextId] = scrollBox.scrollTop;
+      saveState();
+    }
+
+    function resetCurrentScrollPosition() {
+      const scrollBox = document.getElementById("readerScrollBox");
+      scrollBox.scrollTo({ top: 0, behavior: "smooth" });
+      state.scrollPositions[state.readerTextId] = 0;
+      saveState();
+    }
+
+    function toggleInlineCounter(enabled) {
+      state.readerInlineCounterEnabled = Boolean(enabled);
+      saveState();
+      document.getElementById("readerInlineCounterBox").classList.toggle("hidden", !state.readerInlineCounterEnabled);
+    }
+
+    function incrementReaderCounter() {
+      state.readerInlineCounter = (Number(state.readerInlineCounter) || 0) + 1;
+      saveState();
+      if (state.vibrationEnabled && navigator.vibrate) {
+        try { navigator.vibrate(18); } catch (_) {}
+      }
+      updateReaderCounterUI();
+    }
+
+    function resetReaderCounter() {
+      state.readerInlineCounter = 0;
+      saveState();
+      updateReaderCounterUI();
+    }
+
+    function updateReaderCounterUI() {
+      const val = Number(state.readerInlineCounter || 0);
+      document.getElementById("readerCounterCount").textContent = val;
+      document.getElementById("focusCounterNum").textContent = val;
+    }
+
+    function toggleFocusMode(forceState) {
+      isFocusMode = typeof forceState === "boolean" ? forceState : !isFocusMode;
+      document.getElementById("mainHeader").classList.toggle("hidden", isFocusMode);
+      document.getElementById("mobileBottomNav").classList.toggle("hidden", isFocusMode);
+      document.getElementById("exitFocusFloatingBar").classList.toggle("hidden", !isFocusMode);
+      document.getElementById("focusModeBtnLabel").textContent = isFocusMode ? "إنهاء ملء الشاشة" : "ملء الشاشة";
+
+      const scrollBox = document.getElementById("readerScrollBox");
+      if (isFocusMode) {
+        scrollBox.classList.remove("max-h-[68vh]");
+        scrollBox.classList.add("min-h-[82vh]");
+      } else {
+        scrollBox.classList.add("max-h-[68vh]");
+        scrollBox.classList.remove("min-h-[82vh]");
+      }
+    }
+
+    /* ========================================================================
+       9. النسخ الاحتياطي والاستعادة بصيغة JSON والتثبيت (PWA / Service Worker)
+       ======================================================================== */
+
+    function exportBackupJSON() {
+      try {
+        const payload = {
+          app: "مفكّرة شعبان الخير",
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "shaaban-backup.json";
+        a.download = `shaaban-khair-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast("تم تصدير النسخة الاحتياطية");
-      });
+        showToast("تم تصدير النسخة الاحتياطية بصيغة JSON");
+      } catch (err) {
+        console.error(err);
+        showToast("تعذّر تصدير النسخة الاحتياطية");
+      }
+    }
 
-      document.getElementById("resetDataBtn").addEventListener("click", function () {
-        state = Object.assign({}, defaultState);
-        saveState();
-        noteInput.value = "";
-        renderDays();
-        renderTasbih();
-        applyAppearance();
-        switchTab("today");
-        showToast("تمت إعادة ضبط البيانات");
-      });
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
 
-      // تهيئة أولية مع ضمان إغلاق القائمة عند البدء
-      closeDrawer();
-      renderDays();
-      renderTasbih();
-      applyAppearance();
-      switchTab(state.tab || "today");
-    })();
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(String(e.target.result || "{}"));
+          const importedData = parsed.data || parsed;
+          if (!importedData || typeof importedData !== "object") {
+            showToast("ملف JSON غير صالح");
+            return;
+          }
+          const def = createDefaultState();
+          state = {
+            ...def,
+            ...importedData,
+            tasbih: {
+              ...def.tasbih,
+              ...(importedData.tasbih || {}),
+              counts: { ...def.tasbih.counts, ...((importedData.tasbih && importedData.tasbih.counts) || {}) },
+              targets: { ...def.tasbih.targets, ...((importedData.tasbih && importedData.tasbih.targets) || {}) }
+            },
+            customAwrad: Array.isArray(importedData.customAwrad) ? importedData.customAwrad : def.customAwrad,
+            dayCompletions: importedData.dayCompletions || def.dayCompletions,
+            dayItemCounts: importedData.dayItemCounts || {},
+            scrollPositions: importedData.scrollPositions || {}
+          };
+          saveState();
+          setThemeMode(state.theme);
+          switchTab(state.activeTab || "today");
+          showToast("تمت استعادة البيانات بنجاح");
+        } catch (err) {
+          console.error(err);
+          showToast("تعذّر قراءة ملف JSON");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    let resetConfirmArmed = false;
+    function resetAllProgressPrompt() {
+      if (!resetConfirmArmed) {
+        resetConfirmArmed = true;
+        showToast("اضغط «إعادة ضبط البيانات» مرة أخرى خلال 4 ثوانٍ لتأكيد المسح الكامل");
+        setTimeout(() => { resetConfirmArmed = false; }, 4000);
+        return;
+      }
+      resetConfirmArmed = false;
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      saveState();
+      setThemeMode(state.theme);
+      switchTab("today");
+      showToast("تمت إعادة ضبط جميع البيانات");
+    }
+
+    // تسجيل Manifest و Service Worker بشكل آمن عند العمل عبر HTTP/HTTPS
+    function setupPWAFeatures() {
+      try {
+        const manifestObj = {
+          name: "مفكّرة شعبان الخير — برنامج عبادي يومي هادئ",
+          short_name: "شعبان الخير",
+          lang: "ar",
+          dir: "rtl",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#fbf7ef",
+          theme_color: "#1e4d3b",
+          icons: [
+            {
+              src: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#1e5641"/><path d="M148 114A62 62 0 1 1 78 44a48 48 0 0 0 70 70z" fill="#fbf7ef"/></svg>'),
+              sizes: "192x192",
+              type: "image/svg+xml"
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = manifestURL;
+        document.head.appendChild(link);
+      } catch (err) {
+        console.warn("تعذّر إنشاء manifest مضمّن:", err);
+      }
+
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+        try {
+          const swCode = `
+            const CACHE_NAME = "shaaban-khair-cache-v1";
+            self.addEventListener("install", event => {
+              event.waitUntil(
+                caches.open(CACHE_NAME).then(cache => cache.addAll(["./"]).catch(() => {}))
+              );
+              self.skipWaiting();
+            });
+            self.addEventListener("activate", event => {
+              event.waitUntil(
+                caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+              );
+              self.clients.claim();
+            });
+            self.addEventListener("fetch", event => {
+              if (event.request.method !== "GET") return;
+              event.respondWith(
+                caches.match(event.request).then(cached => {
+                  const fetched = fetch(event.request).then(response => {
+                    if (response && response.status === 200 && response.type === "basic") {
+                      const copy = response.clone();
+                      caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+                    }
+                    return response;
+                  }).catch(() => cached);
+                  return cached || fetched;
+                })
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(err => {
+            console.warn("تسجيل Service Worker غير متاح في هذا السياق:", err);
+          });
+        } catch (err) {
+          console.warn("تخطي تسجيل Service Worker:", err);
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById("installPwaBtn");
+        if (btn) btn.classList.remove("hidden");
+      });
+    }
+
+    function triggerInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(() => {
+        deferredInstallPrompt = null;
+        document.getElementById("installPwaBtn").classList.add("hidden");
+      });
+    }
+
+    /* ========================================================================
+       10. تهيئة التطبيق عند التحميل
+       ======================================================================== */
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setThemeMode(state.theme || "warm");
+      setupPWAFeatures();
+      renderReaderSelectOptions();
+      switchTab(state.activeTab || "today");
+    });
   </script>
 </body>
-</html>
+
+```
