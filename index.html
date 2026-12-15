@@ -1912,65 +1912,74 @@
       renderReaderSelectOptions();
       switchTab(state.activeTab || "today");
     });
-  </script>
-  <script>
+  </script>>
+<script>
 (function () {
-  function closeShaabanDrawer() {
-    var panels = document.querySelectorAll(
-      ".sidebar, .drawer, .side-menu, .nav-drawer, .offcanvas, #sidebar, #drawer, #sideMenu, #navDrawer"
-    );
-    var backdrops = document.querySelectorAll(
-      ".backdrop, .overlay, .drawer-backdrop, .sidebar-backdrop, #backdrop, #overlay"
-    );
+  function forceCloseSideUI(clickedEl) {
+    var all = document.querySelectorAll("div, aside, nav, section");
+    all.forEach(function (el) {
+      var rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      var style = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      var cls = (el.className || "").toString().toLowerCase();
+      var id = (el.id || "").toLowerCase();
+      var isNamedDrawer =
+        cls.indexOf("drawer") !== -1 ||
+        cls.indexOf("sidebar") !== -1 ||
+        cls.indexOf("menu") !== -1 ||
+        cls.indexOf("backdrop") !== -1 ||
+        cls.indexOf("overlay") !== -1 ||
+        id.indexOf("drawer") !== -1 ||
+        id.indexOf("sidebar") !== -1 ||
+        id.indexOf("menu") !== -1 ||
+        id.indexOf("backdrop") !== -1 ||
+        id.indexOf("overlay") !== -1;
 
-    panels.forEach(function (el) {
-      el.classList.remove("open", "active", "show", "is-open", "visible", "drawer-open");
-      el.setAttribute("aria-hidden", "true");
-      el.style.transform = "translateX(100%)";
-      el.style.visibility = "hidden";
-      el.style.opacity = "0";
-      el.style.pointerEvents = "none";
+      var isSidePanel =
+        rect &&
+        style &&
+        parseInt(style.zIndex || "0", 10) >= 20 &&
+        rect.width > 120 &&
+        rect.width < window.innerWidth &&
+        rect.height > window.innerHeight * 0.5;
+
+      var isFullOverlay =
+        rect &&
+        style &&
+        parseInt(style.zIndex || "0", 10) >= 10 &&
+        rect.width >= window.innerWidth - 2 &&
+        rect.height >= window.innerHeight - 2 &&
+        style.backgroundColor &&
+        style.backgroundColor !== "rgba(0, 0, 0, 0)" &&
+        style.backgroundColor !== "transparent";
+
+      if ((isNamedDrawer || isSidePanel) && (!clickedEl || !el.contains(clickedEl))) {
+        el.classList.remove("open", "active", "show", "is-open", "visible", "drawer-open");
+        el.style.transform = "translateX(100%)";
+        el.style.right = "-100%";
+        el.style.display = "none";
+      } else if (isNamedDrawer && clickedEl && el.contains(clickedEl) && clickedEl.closest("a, button")) {
+        setTimeout(function () {
+          el.classList.remove("open", "active", "show", "is-open", "visible", "drawer-open");
+          el.style.transform = "translateX(100%)";
+          el.style.right = "-100%";
+          el.style.display = "none";
+        }, 80);
+      }
+
+      if (isFullOverlay && (cls.indexOf("backdrop") !== -1 || cls.indexOf("overlay") !== -1 || id.indexOf("backdrop") !== -1 || id.indexOf("overlay") !== -1)) {
+        el.style.display = "none";
+      }
     });
-
-    backdrops.forEach(function (bg) {
-      bg.classList.remove("open", "active", "show", "is-open", "visible");
-      bg.style.display = "none";
-      bg.style.opacity = "0";
-      bg.style.pointerEvents = "none";
-    });
-
-    document.body.classList.remove("sidebar-open", "drawer-open", "menu-open", "overflow-hidden", "no-scroll");
-    document.documentElement.classList.remove("sidebar-open", "drawer-open", "menu-open");
     document.body.style.overflow = "";
   }
 
-  function handleTrigger(event) {
-    var target = event.target;
-    if (!target || !target.closest) return;
+  document.addEventListener("click", function (e) {
+    forceCloseSideUI(e.target);
+  }, true);
 
-    var closeAction = target.closest(
-      ".close-btn, .close-drawer, .close-sidebar, .drawer-close, .sidebar-close, [data-close-drawer], [data-dismiss='drawer']"
-    );
-    var navLink = target.closest(
-      ".sidebar a, .sidebar button, .drawer a, .drawer button, .side-menu a, .side-menu button, #sidebar a, #sidebar button, #drawer a, #drawer button"
-    );
-    var backdropHit = target.closest(
-      ".backdrop, .overlay, .drawer-backdrop, .sidebar-backdrop, #backdrop, #overlay"
-    );
-
-    if (closeAction || backdropHit) {
-      event.preventDefault();
-      closeShaabanDrawer();
-      return;
-    }
-
-    if (navLink) {
-      setTimeout(closeShaabanDrawer, 60);
-    }
-  }
-
-  document.addEventListener("click", handleTrigger, true);
-  document.addEventListener("touchend", handleTrigger, true);
+  document.addEventListener("touchend", function (e) {
+    forceCloseSideUI(e.target);
+  }, true);
 })();
 </script>
 
