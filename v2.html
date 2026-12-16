@@ -2,843 +2,1124 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4338ca" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="مفكرة شعبان الخير" />
-  <title>مفكرة شعبان الخير — برنامج عبادي يومي هادئ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>شعبان المعظّم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8f4e8;
-      --paper: #fffdf8;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --primary: #4f46e5;
-      --primary-deep: #3730a3;
-      --accent: #0f766e;
-      --border: #e5dec9;
-      --chip-bg: #eef2ff;
-      --chip-ink: #3730a3;
+      --bg: #f4f5f0;
+      --surface: #ffffff;
+      --surface-soft: #ebede6;
+      --primary: #214e3a;
+      --primary-light: #e3ece7;
+      --accent: #b8863b;
+      --text: #1c2420;
+      --text-muted: #64706a;
+      --border: #dfe3dc;
+      --shadow: 0 4px 14px rgba(24, 42, 34, 0.05);
+      --font-size-base: 16px;
     }
 
-    body.theme-old-paper {
-      --bg: #efe3c8;
-      --paper: #faf3e3;
-      --ink: #2c2014;
-      --muted: #6e5a44;
-      --border: #d8c49e;
-      --chip-bg: #f3e5c4;
-      --chip-ink: #5c3d1e;
-    }
-
-    body.font-amiri {
-      font-family: "Amiri", Georgia, "Times New Roman", serif;
-    }
-
-    body:not(.font-amiri) {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    body.dark {
+      --bg: #121715;
+      --surface: #1b221f;
+      --surface-soft: #252e2a;
+      --primary: #3b8263;
+      --primary-light: #22382e;
+      --accent: #d9a452;
+      --text: #eef2ef;
+      --text-muted: #9aa7a0;
+      --border: #2c3631;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      padding-bottom: 82px;
-      transition: background 0.2s ease, color 0.2s ease;
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      padding-bottom: 92px;
+      transition: background-color 0.25s, color 0.25s;
     }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* البطاقة العلوية (الهيدر) */
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    .menu-btn {
-      width: 42px;
-      height: 42px;
-      border: 0;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      font-size: 21px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    /* القائمة الجانبية */
-    .scrim {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.52);
-      z-index: 40;
-      display: none;
-    }
-
-    .scrim.open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(84vw, 320px);
-      background: linear-gradient(180deg, #5b52f0 0%, #3730a3 100%);
-      color: #ffffff;
-      z-index: 50;
-      padding: 18px 16px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
-      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.28);
-    }
-
-    .drawer.open {
-      display: flex;
-    }
-
-    .drawer-head {
+    .progress-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) calc(var(--pct, 0) * 1%), var(--surface-soft) 0);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .drawer-close {
-      width: 36px;
-      height: 36px;
-      border: 0;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .drawer-label {
-      font-size: 12px;
-      opacity: 0.85;
-      margin: 6px 4px 2px;
-    }
-
-    .drawer-link {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: right;
-      cursor: pointer;
+    .progress-ring-inner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text);
     }
 
-    .drawer-link:active {
-      background: rgba(255, 255, 255, 0.26);
-    }
-
-    .drawer-foot {
-      margin-top: auto;
-      padding-top: 12px;
-      font-size: 12px;
-      opacity: 0.85;
+    .header-title-box {
+      flex: 1;
       text-align: center;
     }
 
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .header-title-box h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
     }
 
-    .card {
-      background: var(--paper);
+    .header-title-box p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* شريط الأيام الأفقي */
+    .days-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+      margin-bottom: 8px;
+    }
+
+    .days-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      min-width: 52px;
+      height: 62px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 18px;
-    }
-
-    .subtext {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .pill {
-      display: inline-block;
-      background: var(--chip-bg);
-      color: var(--chip-ink);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin: 0 0 8px 6px;
-    }
-
-    .btn-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.2s;
+      position: relative;
     }
 
-    .btn.primary {
+    .day-pill .num {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .day-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 4px;
+      background: transparent;
+    }
+
+    .day-pill.special .dot {
       background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
     }
 
-    .btn.selected {
+    .day-pill.done .dot {
+      background: #2e8b57;
+    }
+
+    .day-pill.active {
       background: var(--primary);
-      color: #ffffff;
+      border-color: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .day-pill.active .dot {
+      background: #fff;
+    }
+
+    /* شريط المناسبة اليومية إن وجدت */
+    .occasion-banner {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(33, 78, 58, 0.15);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.dark .occasion-banner {
+      color: #9be0be;
+    }
+
+    /* فلاتر الأوقات */
+    .filters-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filters-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    body.dark .filter-chip.active {
+      color: #a9e8c9;
+    }
+
+    /* عنوان القسم */
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 14px 0 10px;
+      padding-right: 10px;
+      border-right: 3px solid var(--primary);
+      color: var(--text);
+    }
+
+    /* بطاقات الأعمال */
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      transition: 0.2s;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #b5beb8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.2s;
+      background: transparent;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .task-card.completed .check-circle {
+      background: var(--primary);
       border-color: var(--primary);
     }
 
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .day-chip {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 10px 0;
-      border-radius: 10px;
-      font-weight: 700;
+    .task-info {
+      flex: 1;
       cursor: pointer;
     }
 
-    .day-chip.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+    .task-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
     }
 
-    .task-item {
+    .task-card.completed .task-title {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .task-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .task-action {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .counter-pill {
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
-
-    .task-item input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 130px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 15px;
-      font-family: inherit;
-      resize: vertical;
-    }
-
-    .counter-box {
-      text-align: center;
-      padding: 10px 0;
-    }
-
-    .counter-num {
-      font-size: 46px;
+      padding: 6px 12px;
       font-weight: 800;
-      color: var(--primary);
-      margin: 10px 0 14px;
-    }
-
-    .bottombar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 25;
-      background: var(--paper);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
-    }
-
-    .tab-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 4px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text);
       cursor: pointer;
+      user-select: none;
+    }
+
+    .counter-pill:active {
+      transform: scale(0.95);
+    }
+
+    .read-btn {
+      background: var(--surface-soft);
+      border: none;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    body.dark .read-btn {
+      color: #9be0be;
+    }
+
+    .mini-bar {
+      height: 4px;
+      background: var(--surface-soft);
+      border-radius: 99px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+
+    /* التبويبات الأخرى (المفكرة / المسبحة / الإعدادات) */
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* المسبحة */
+    .tasbih-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .tasbih-select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .tasbih-circle {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      margin: 10px auto 18px;
+      background: radial-gradient(circle at top, #2c664c, var(--primary));
+      color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(33, 78, 58, 0.25);
+      user-select: none;
+      transition: transform 0.1s;
     }
 
-    .tab-btn.active {
-      color: var(--primary);
-      background: rgba(79, 70, 229, 0.1);
+    .tasbih-circle:active {
+      transform: scale(0.96);
     }
 
-    .hidden {
-      display: none !important;
+    .tasbih-count {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.1;
     }
 
-    .notice {
+    .tasbih-target {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* المفكرة */
+    .note-input-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 85px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* نافذة قراءة الدعاء الكاملة */
+    .modal-overlay {
       position: fixed;
-      bottom: 86px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
     }
 
-    .notice.show {
-      opacity: 1;
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 600px;
+      max-height: 86vh;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 28px;
+      overflow-y: auto;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    body.dark .modal-header h3 {
+      color: #9be0be;
+    }
+
+    .close-modal {
+      background: var(--surface-soft);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .dua-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 2.15;
+      color: var(--text);
+      white-space: pre-line;
+      text-align: justify;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 12px;
+      z-index: 50;
+      max-width: 600px;
+      margin: 0 auto;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    body.dark .nav-item.active {
+      color: #9be0be;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">☾</div>
-      <div>
-        <h1>مفكرة شعبان الخير</h1>
-        <p>برنامج عبادي يومي هادئ • يعمل محلياً</p>
+
+  <div class="container">
+    <!-- تبويب اليوم -->
+    <div id="view-today" class="view-panel active">
+      <div class="header-card">
+        <div class="progress-ring" id="progressRing">
+          <div class="progress-ring-inner" id="progressText">0%</div>
+        </div>
+        <div class="header-title-box">
+          <h1 id="dayTitle">1 شعبان المعظّم</h1>
+          <p id="daySubtitle">أعمال وأدعية شهر شعبان المبارك</p>
+        </div>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modeBasic" onclick="setMode('basic')">أساسي</button>
+          <button class="mode-btn" id="modeAll" onclick="setMode('all')">شامل</button>
+        </div>
+      </div>
+
+      <div class="days-strip" id="daysStrip"></div>
+
+      <div class="occasion-banner" id="occasionBanner" style="display:none;"></div>
+
+      <div class="filters-strip" id="filtersStrip">
+        <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
+        <button class="filter-chip" data-filter="morning" onclick="setFilter('morning', this)">الصباح والنهار</button>
+        <button class="filter-chip" data-filter="munajat" onclick="setFilter('munajat', this)">المناجاة والصلوات</button>
+        <button class="filter-chip" data-filter="night" onclick="setFilter('night', this)">الليل والزيارات</button>
+      </div>
+
+      <div id="tasksContainer"></div>
+    </div>
+
+    <!-- تبويب المفكرة -->
+    <div id="view-notes" class="view-panel">
+      <div class="section-heading">مفكرة شعبان ومحاسبة النفس</div>
+      <div class="note-input-card">
+        <textarea class="note-textarea" id="noteInput" placeholder="اكتب خاطرة، حاجة، أو متابعة لأعمالك في شهر شعبان..."></textarea>
+        <button class="btn-primary" onclick="addNote()">حفظ في المفكرة</button>
+      </div>
+      <div id="notesList"></div>
+    </div>
+
+    <!-- تبويب المسبحة -->
+    <div id="view-tasbih" class="view-panel">
+      <div class="section-heading">مسبحة الأذكار الشعبانية</div>
+      <div class="tasbih-box">
+        <select class="tasbih-select" id="tasbihSelect" onchange="changeTasbihPreset()">
+          <option value="70|أستغفرُ اللهَ وأسألُهُ التوبة (70 مرة)">أستغفرُ اللهَ وأسألُهُ التوبة (70 مرة)</option>
+          <option value="70|أستغفرُ اللهَ الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه (70 مرة)">أستغفرُ اللهَ الذي لا إله إلا هو... (70 مرة)</option>
+          <option value="1000|لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون (1000 مرة)">تهليل شهر شعبان (1000 مرة في الشهر)</option>
+          <option value="100|اللهم صلِّ على محمد وآل محمد وعجِّل فرجهم (100 مرة)">الصلوات الشعبانية (100 مرة)</option>
+          <option value="34|الله أكبر (تسبيح الزهراء عليها السلام)">تسبيح الزهراء عليها السلام</option>
+        </select>
+
+        <div class="tasbih-circle" onclick="incrementTasbih()">
+          <div class="tasbih-count" id="tasbihCount">0</div>
+          <div class="tasbih-target" id="tasbihTarget">الهدف: 70</div>
+        </div>
+
+        <button class="btn-secondary" onclick="resetTasbih()">تصفير العدّاد</button>
       </div>
     </div>
-    <button id="openMenuBtn" class="menu-btn" type="button" aria-label="فتح القائمة الجانبية">☰</button>
-  </header>
 
-  <div id="scrim" class="scrim"></div>
-
-  <aside id="drawer" class="drawer" aria-label="القائمة الجانبية">
-    <div class="drawer-head">
-      <strong>عناصر التحكم السريعة</strong>
-      <button id="closeMenuBtn" class="drawer-close" type="button" aria-label="إغلاق القائمة">✕</button>
+    <!-- تبويب الإعدادات -->
+    <div id="view-settings" class="view-panel">
+      <div class="section-heading">إعدادات التطبيق</div>
+      <div class="setting-row">
+        <span>الوضع الليلي (الداكن)</span>
+        <button class="btn-secondary" onclick="toggleDarkMode()" id="darkBtn">تفعيل</button>
+      </div>
+      <div class="setting-row">
+        <span>حجم خط الأدعية</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" onclick="changeFontSize(-1)">أ-</button>
+          <button class="btn-secondary" onclick="changeFontSize(1)">أ+</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span>إعادة ضبط تقدم اليوم الحالي</span>
+        <button class="btn-secondary" onclick="resetCurrentDay()">إعادة ضبط</button>
+      </div>
     </div>
+  </div>
 
-    <div class="drawer-label">إجراءات سريعة</div>
-    <button class="drawer-link" type="button" data-nav="today">
-      <span>الرئيسية (اليوم)</span>
-      <span>⌂</span>
-    </button>
-    <button class="drawer-link" type="button" data-nav="notes">
-      <span>المفكرة اليومية</span>
-      <span>✎</span>
-    </button>
-    <button class="drawer-link" type="button" data-nav="tasbih">
-      <span>المسبحة الإلكترونية</span>
-      <span>◎</span>
-    </button>
-    <button class="drawer-link" type="button" data-nav="settings">
-      <span>الإعدادات والتخصيص</span>
-      <span>⚙</span>
-    </button>
-
-    <div class="drawer-label">أدوات</div>
-    <button id="shareBtn" class="drawer-link" type="button">
-      <span>مشاركة التطبيق</span>
-      <span>⤴</span>
-    </button>
-    <button id="closeFromListBtn" class="drawer-link" type="button">
-      <span>إغلاق القائمة</span>
-      <span>×</span>
-    </button>
-
-    <div class="drawer-foot">الإصدار 1.0 • مفكرة شعبان الخير</div>
-  </aside>
-
-  <main class="wrap">
-    <!-- اليوم -->
-    <section id="view-today" class="view">
-      <div class="card">
-        <span id="dayPill" class="pill">اليوم 1 من شعبان</span>
-        <h2 id="dayTitle">اليوم 1 من شعبان</h2>
-        <p id="dayText" class="subtext"></p>
-        <div class="btn-row">
-          <button id="prevDayBtn" class="btn" type="button">← اليوم السابق</button>
-          <button id="nextDayBtn" class="btn" type="button">اليوم التالي →</button>
-        </div>
+  <!-- نافذة قراءة النص الكامل -->
+  <div class="modal-overlay" id="duaModal" onclick="closeModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalTitle">عنوان الدعاء</h3>
+        <button class="close-modal" onclick="closeModal()">✕</button>
       </div>
+      <div class="dua-text" id="modalBody"></div>
+    </div>
+  </div>
 
-      <div class="card">
-        <h2>محطات ومناسبات شعبان الخاصة</h2>
-        <p class="subtext">اضغط للانتقال السريع إلى يوم المناسبة:</p>
-        <div class="btn-row">
-          <button class="btn" type="button" data-jump-day="3">3 شعبان • مولد الإمام الحسين ع</button>
-          <button class="btn" type="button" data-jump-day="4">4 شعبان • مولد أبي الفضل العباس ع</button>
-          <button class="btn" type="button" data-jump-day="5">5 شعبان • مولد الإمام السجاد ع</button>
-          <button class="btn" type="button" data-jump-day="15">ليلة ويوم 15 شعبان</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>اختر يوم الشهر (1 – 30 شعبان)</h2>
-        <div id="daysGrid" class="days-grid"></div>
-      </div>
-
-      <div class="card">
-        <h2>أعمال اليوم المقترحة</h2>
-        <div id="tasksList"></div>
-      </div>
-    </section>
-
-    <!-- المفكرة -->
-    <section id="view-notes" class="view hidden">
-      <div class="card">
-        <h2>مفكرة اليوم</h2>
-        <p class="subtext">دوّن خواطرك وأعمالك اليومية وتُحفظ تلقائياً في جهازك.</p>
-        <textarea id="noteArea" placeholder="اكتب ما تود حفظه لليوم..."></textarea>
-        <div class="btn-row">
-          <button id="saveNoteBtn" class="btn primary" type="button">حفظ الملاحظة</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- المسبحة -->
-    <section id="view-tasbih" class="view hidden">
-      <div class="card counter-box">
-        <h2>المسبحة الإلكترونية</h2>
-        <p class="subtext">اذكر الله وسبّح مع حفظ العداد تلقائياً.</p>
-        <div id="counterValue" class="counter-num">0</div>
-        <div class="btn-row" style="justify-content: center;">
-          <button id="addCountBtn" class="btn primary" type="button">تسبيح (+1)</button>
-          <button id="resetCountBtn" class="btn" type="button">تصفير العداد</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- الإعدادات -->
-    <section id="view-settings" class="view hidden">
-      <div class="card">
-        <h2>الإعدادات والتخصيص</h2>
-        <p class="subtext">جميع التفضيلات والأعمال المنجزة تُحفظ محلياً على جهازك.</p>
-
-        <p style="font-weight: 700; margin: 10px 0 6px;">نمط الإضاءة والورق</p>
-        <div class="btn-row">
-          <button id="warmThemeBtn" class="btn" type="button">قطني دافئ</button>
-          <button id="oldPaperThemeBtn" class="btn" type="button">ورق قديم</button>
-        </div>
-
-        <p style="font-weight: 700; margin: 14px 0 6px;">الخط العربي الافتراضي</p>
-        <div class="btn-row">
-          <button id="amiriFontBtn" class="btn" type="button">أميري (Amiri)</button>
-          <button id="systemFontBtn" class="btn" type="button">خط النظام الواضح</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>النسخ الاحتياطي وإدارة البيانات</h2>
-        <p class="subtext">صدّر نسخة احتياطية بصيغة JSON أو أعد ضبط البيانات المحلية.</p>
-        <div class="btn-row">
-          <button id="exportBtn" class="btn primary" type="button">تصدير نسخة احتياطية (JSON)</button>
-          <button id="resetAllBtn" class="btn" type="button">إعادة ضبط البيانات</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottombar" aria-label="التنقل السفلي">
-    <button class="tab-btn active" type="button" data-nav="today">
-      <span>📅</span>
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('today', this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
       <span>اليوم</span>
     </button>
-    <button class="tab-btn" type="button" data-nav="notes">
-      <span>≡</span>
+    <button class="nav-item" onclick="switchTab('notes', this)">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
       <span>المفكرة</span>
     </button>
-    <button class="tab-btn" type="button" data-nav="tasbih">
-      <span>◎</span>
+    <button class="nav-item" onclick="switchTab('tasbih', this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
       <span>المسبحة</span>
     </button>
-    <button class="tab-btn" type="button" data-nav="settings">
-      <span>⚙</span>
+    <button class="nav-item" onclick="switchTab('settings', this)">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
       <span>الإعدادات</span>
     </button>
   </nav>
 
-  <div id="notice" class="notice" role="status" aria-live="polite"></div>
-
   <script>
-    (function () {
-      const STORAGE_KEY = "shaaban_khair_v2";
-      const SAMPLE_TASKS = [
-        "تلاوة جزء أو صفحات من القرآن الكريم",
-        "الاستغفار والذكر في الصباح والمساء",
-        "صلة الرحم أو إدخال السرور على أهل البيت",
-        "الصدقة ولو بالقليل والدعاء"
-      ];
+    const OCCASIONS = {
+      1: "اليوم الأول من شهر شعبان المعظّم — استحباب الصيام والاستغفار",
+      3: "3 شعبان — ذكرى ولادة الإمام الحسين بن علي (عليه السلام)",
+      4: "4 شعبان — ذكرى ولادة أبي الفضل العباس بن أمير المؤمنين (عليه السلام)",
+      5: "5 شعبان — ذكرى ولادة الإمام علي بن الحسين زين العابدين (عليه السلام)",
+      11: "11 شعبان — ذكرى ولادة علي الأكبر بن الإمام الحسين (عليه السلام)",
+      13: "13 شعبان — أول الأيام البيض (يُستحب صيامه)",
+      14: "14 شعبان — ثاني الأيام البيض وليلة النصف المباركة",
+      15: "15 شعبان — ذكرى ولادة الإمام المهدي المنتظر (عجّل الله فرجه الشريف)"
+    };
 
-      const DAY_NOTES = {
-        1: "بداية شهر شعبان المبارك؛ اغتنم أيامه بالذكر والاستغفار وتلاوة القرآن والأعمال الصالحة.",
-        3: "3 شعبان — ذكرى مولد الإمام الحسين عليه السلام؛ يوم فرح ومودة وصلة رحم.",
-        4: "4 شعبان — ذكرى مولد أبي الفضل العباس عليه السلام؛ من مهمات هذا اليوم زيارته عليه السلام بالمأثور.",
-        5: "5 شعبان — ذكرى مولد الإمام زين العابدين السجاد عليه السلام؛ إكثار الدعاء والمناجاة.",
-        15: "ليلة ويوم النصف من شعبان المبارك؛ الإحياء والمناجاة والدعاء والصدقة."
-      };
+    const BASE_TASKS = [
+      {
+        id: "istighfar70_1",
+        section: "أعمال الصباح والنهار",
+        category: "morning",
+        level: "basic",
+        title: "الاستغفار اليومي (70 مرة)",
+        sub: "أستغفرُ اللهَ وأسألُهُ التوبة",
+        target: 70
+      },
+      {
+        id: "istighfar70_2",
+        section: "أعمال الصباح والنهار",
+        category: "morning",
+        level: "all",
+        title: "الاستغفار الكبير (70 مرة)",
+        sub: "أستغفرُ اللهَ الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه",
+        target: 70
+      },
+      {
+        id: "sadaqah",
+        section: "أعمال الصباح والنهار",
+        category: "morning",
+        level: "basic",
+        title: "الصدقة اليومية ولو بشقّ تمرة",
+        sub: "تُربّي كما يُربّى الفلوّ حتى تُوافي يوم القيامة مثل أُحد"
+      },
+      {
+        id: "salawat",
+        section: "المناجاة والصلوات الشعبانية",
+        category: "munajat",
+        level: "basic",
+        title: "الصلوات الشعبانية عند الزوال",
+        sub: "مروية عن الإمام زين العابدين (عليه السلام)",
+        text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ، وَمَوْضِعِ الرِّسالَةِ، وَمُخْتَلَفِ الْمَلائِكَةِ، وَمَعْدِنِ الْعِلْمِ، وَأَهْلِ بَيْتِ الْوَحْيِ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الْفُلْكِ الْجارِيَةِ فِي اللُّجَجِ الْغامِرَةِ، يَأْمَنُ مَنْ رَكِبَها، وَيَغْرَقُ مَنْ تَرَكَها، الْمُتَقَدِّمُ لَهُمْ مارِقٌ، وَالْمُتَأَخِّرُ عَنْهُمْ زاهِقٌ، وَاللاّزِمُ لَهُمْ لاحِقٌ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الْكَهْفِ الْحَصِينِ، وَغِياثِ الْمُضْطَرِّ الْمُسْتَكِينِ، وَمَلْجَإِ الْهارِبِينَ، وَعِصْمَةِ الْمُعْتَصِمِينَ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ صَلاةً كَثِيرَةً تَكُونُ لَهُمْ رِضاً وَلِحَقِّ مُحَمَّدٍ وَآلِ مُحَمَّدٍ أَداءً وَقَضاءً بِحَوْلٍ مِنْكَ وَقُوَّةٍ يا رَبَّ الْعالَمِينَ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الطَّيِّبِينَ الأَبْرارِ الأَخْيارِ، الَّذِينَ أَوْجَبْتَ حُقُوقَهُمْ، وَفَرَضْتَ طاعَتَهُمْ وَوِلايَتَهُمْ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاعْمُرْ قَلْبِي بِطاعَتِكَ، وَلا تُخْزِنِي بِمَعْصِيَتِكَ، وَارْزُقْنِي مُواساةَ مَنْ قَتَّرْتَ عَلَيْهِ مِنْ رِزْقِكَ بِما وَسَّعْتَ عَلَيَّ مِنْ فَضْلِكَ، وَنَشَرْتَ عَلَيَّ مِنْ عَدْلِكَ، وَأَحْيَيْتَنِي تَحْتَ ظِلِّكَ.\nوَهذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبانُ الَّذِي حَفَفْتَهُ مِنْكَ بِالرَّحْمَةِ وَالرِّضْوانِ، الَّذِي كانَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَآلِهِ يَدْأَبُ فِي صِيامِهِ وَقِيامِهِ فِي لَيالِيهِ وَأَيّامِهِ بُخُوعاً لَكَ فِي إِكْرامِهِ وَإِعْظامِهِ إِلى مَحَلِّ حِمامِهِ.\nاللّهُمَّ فَأَعِنّا عَلَى الاسْتِنانِ بِسُنَّتِهِ فِيهِ، وَنَيْلِ الشَّفاعَةِ لَدَيْهِ، اللّهُمَّ وَاجْعَلْهُ لِي شَفِيعاً مُشَفَّعاً، وَطَرِيقاً إِلَيْكَ مَهْيَعاً، وَاجْعَلْنِي لَهُ مُتَّبِعاً حَتّى أَلْقاكَ يَوْمَ الْقِيامَةِ عَنِّي راضِياً، وَعَنْ ذُنُوبِي غاضِياً، قَدْ أَوْجَبْتَ لِي مِنْكَ الرَّحْمَةَ وَالرِّضْوانَ، وَأَنْزَلْتَنِي دارَ الْقَرارِ وَمَحَلَّ الأَخْيارِ."
+      },
+      {
+        id: "munajat_shaabaniyah",
+        section: "المناجاة والصلوات الشعبانية",
+        category: "munajat",
+        level: "basic",
+        title: "المناجاة الشعبانية",
+        sub: "مناجاة أمير المؤمنين والأئمة (عليهم السلام)",
+        text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاسْمَعْ دُعائِي إِذا دَعَوْتُكَ، وَاسْمَعْ نِدائِي إِذا نادَيْتُكَ، وَأَقْبِلْ عَلَيَّ إِذا ناجَيْتُكَ، فَقَدْ هَرَبْتُ إِلَيْكَ، وَوَقَفْتُ بَيْنَ يَدَيْكَ مُسْتَكِيناً لَكَ، مُتَضَرِّعاً إِلَيْكَ، راجِياً لِما لَدَيْكَ ثَوابِي، وَتَعْلَمُ ما فِي نَفْسِي، وَتَخْبُرُ حاجَتِي، وَتَعْرِفُ ضَمِيرِي، وَلا يَخْفى عَلَيْكَ أَمْرُ مُنْقَلَبِي وَمَثْوايَ، وَما أُرِيدُ أَنْ أُبْدِئَ بِهِ مِنْ مَنْطِقِي، وَأَتَفَوَّهُ بِهِ مِنْ طَلِبَتِي، وَأَرْجُوهُ لِعاقِبَتِي.\nوَقَدْ جَرَتْ مَقادِيرُكَ عَلَيَّ يا سَيِّدِي فِيما يَكُونُ مِنِّي إِلى آخِرِ عُمْرِي مِنْ سَرِيرَتِي وَعَلانِيَتِي، وَبِيَدِكَ لا بِيَدِ غَيْرِكَ زِيادَتِي وَنَقْصِي وَنَفْعِي وَضَرِّي.\nإِلهِي إِنْ حَرَمْتَنِي فَمَنْ ذَا الَّذِي يَرْزُقُنِي، وَإِنْ خَذَلْتَنِي فَمَنْ ذَا الَّذِي يَنْصُرُنِي.\nإِلهِي أَعُوذُ بِكَ مِنْ غَضَبِكَ وَحُلُولِ سَخَطِكَ.\nإِلهِي إِنْ كُنْتُ غَيْرَ مُسْتَأْهِلٍ لِرَحْمَتِكَ فَأَنْتَ أَهْلٌ أَنْ تَجُودَ عَلَيَّ بِفَضْلِ سَعَتِكَ.\nإِلهِي كَأَنِّي بِنَفْسِي واقِفَةٌ بَيْنَ يَدَيْكَ، وَقَدْ أَظَلَّها حُسْنُ تَوَكُّلِي عَلَيْكَ، فَقُلْتَ ما أَنْتَ أَهْلُهُ، وَتَغَمَّدْتَنِي بِعَفْوِكَ.\nإِلهِي إِنْ عَفَوْتَ فَمَنْ أَوْلى مِنْكَ بِذلِكَ، وَإِنْ كانَ قَدْ دَنا أَجَلِي وَلَمْ يُدْنِنِي مِنْكَ عَمَلِي فَقَدْ جَعَلْتُ الإِقْرارَ بِالذَّنْبِ إِلَيْكَ وَسِيلَتِي.\nإِلهِي قَدْ جُرْتُ عَلى نَفْسِي فِي النَّظَرِ لَها، فَلَهَا الْوَيْلُ إِنْ لَمْ تَغْفِرْ لَها.\nإِلهِي لَمْ يَزَلْ بِرُّكَ عَلَيَّ أَيّامَ حَياتِي فَلا تَقْطَعْ بِرَّكَ عَنِّي فِي مَماتِي.\nإِلهِي كَيْفَ آيَسُ مِنْ حُسْنِ نَظَرِكَ لِي بَعْدَ مَماتِي وَأَنْتَ لَمْ تُوَلِّنِي إِلاّ الْجَمِيلَ فِي حَياتِي.\nإِلهِي تَوَلَّ مِنْ أَمْرِي ما أَنْتَ أَهْلُهُ، وَعُدْ عَلَيَّ بِفَضْلِكَ عَلى مُذْنِبٍ قَدْ غَمَرَهُ جَهْلُهُ.\nإِلهِي هَبْ لِي كَمالَ الانْقِطاعِ إِلَيْكَ، وَأَنِرْ أَبْصارَ قُلُوبِنا بِضِياءِ نَظَرِها إِلَيْكَ، حَتّى تَخْرِقَ أَبْصارُ الْقُلُوبِ حُجُبَ النُّورِ فَتَصِلَ إِلى مَعْدِنِ الْعَظَمَةِ، وَتَصِيرَ أَرْواحُنا مُعَلَّقَةً بِعِزِّ قُدْسِكَ.\nإِلهِي وَاجْعَلْنِي مِمَّنْ نادَيْتَهُ فَأَجابَكَ، وَلاحَظْتَهُ فَصَعِقَ لِجَلالِكَ، فَناجَيْتَهُ سِرّاً وَعَمِلَ لَكَ جَهْراً."
+      },
+      {
+        id: "tahlil",
+        section: "أعمال الليل والزيارات",
+        category: "night",
+        level: "all",
+        title: "التهليل في شهر شعبان",
+        sub: "لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون",
+        target: 33
+      },
+      {
+        id: "ziyarat_amin",
+        section: "أعمال الليل والزيارات",
+        category: "night",
+        level: "all",
+        title: "زيارة الإمام الحسين (عليه السلام)",
+        sub: "تُستحب المواظبة عليها في ليالي وأيام شعبان",
+        text: "اَلسَّلامُ عَلَيْكَ يَا بْنَ رَسُولِ اللهِ، اَلسَّلامُ عَلَيْكَ يَا بْنَ أَمِيرِ الْمُؤْمِنِينَ، اَلسَّلامُ عَلَيْكَ يَا بْنَ فاطِمَةَ الزَّهْراءِ سَيِّدَةِ نِساءِ الْعالَمِينَ، اَلسَّلامُ عَلَيْكَ يا ثارَ اللهِ وَابْنَ ثارِهِ وَالْوِتْرَ الْمَوْتُورَ، أَشْهَدُ أَنَّكَ قَدْ أَقَمْتَ الصَّلاةَ وَآتَيْتَ الزَّكاةَ وَأَمَرْتَ بِالْمَعْرُوفِ وَنَهَيْتَ عَنِ الْمُنْكَرِ وَأَطَعْتَ اللهَ حَتّى أَتاكَ الْيَقِينُ، فَلَعَنَ اللهُ أُمَّةً قَتَلَتْكَ وَلَعَنَ اللهُ أُمَّةً ظَلَمَتْكَ وَلَعَنَ اللهُ أُمَّةً سَمِعَتْ بِذلِكَ فَرَضِيَتْ بِهِ."
+      }
+    ];
 
-      const defaultState = {
-        day: 1,
-        view: "today",
-        theme: "warm",
-        font: "amiri",
-        tasbih: 0,
-        note: "",
-        completedTasks: []
-      };
-
-      let state = loadState();
-
-      const drawer = document.getElementById("drawer");
-      const scrim = document.getElementById("scrim");
-      const openMenuBtn = document.getElementById("openMenuBtn");
-      const closeMenuBtn = document.getElementById("closeMenuBtn");
-      const closeFromListBtn = document.getElementById("closeFromListBtn");
-      const shareBtn = document.getElementById("shareBtn");
-      const notice = document.getElementById("notice");
-
-      function loadState() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          return saved ? Object.assign({}, defaultState, JSON.parse(saved)) : Object.assign({}, defaultState);
-        } catch (err) {
-          return Object.assign({}, defaultState);
+    const SPECIAL_DAY_TASKS = {
+      3: [
+        {
+          id: "dua_hussein_3",
+          section: "أعمال اليوم الخاص (3 شعبان)",
+          category: "morning",
+          level: "basic",
+          title: "دعاء يوم ولادة الإمام الحسين (ع)",
+          sub: "اللهم إني أسألك بحق المولود في هذا اليوم...",
+          text: "اَللّـهُمَّ اِنّي اَسْاَلُكَ بِحَقِّ الْمَوْلُودِ في هذَا الْيَوْمِ، الْمَوْعُودِ بِشَهادَتِهِ قَبْلَ اسْتِهْلالِهِ وَوِلادَتِهِ، بَكَتْهُ السَّماءُ وَمَنْ فيها، وَالأَرْضُ وَمَنْ عَلَيْها، وَلَمّا يَطَأْ لابَتَيْها، قَتيلِ الْعَبْرَةِ، وَسَيِّدِ الأُسْرَةِ، الْمَمْدُودِ بِالنُّصْرَةِ يَوْمَ الْكَرَّةِ، الْمُعَوَّضِ مِنْ قَتْلِهِ اَنَّ الأَئِمَّةَ مِنْ نَسْلِهِ، وَالشِّفاءَ في تُرْبَتِهِ، وَالْفَوْزَ مَعَهُ في اَوْبَتِهِ، وَالأَوْصِياءَ مِنْ عِتْرَتِهِ بَعْدَ قائِمِهِمْ وَغَيْبَتِهِ حَتّى يُدْرِكُوا الأَوْتارَ، وَيَثْأَرُوا الثّارَ، وَيُرْضُوا الْجَبّارَ، وَيَكُونُوا خَيْرَ اَنْصارٍ، صَلَّى اللهُ عَلَيْهِمْ مَعَ اخْتِلافِ اللَّيلِ وَالنَّهارِ."
         }
-      }
+      ],
+      15: [
+        {
+          id: "ziyarat_mahdi_15",
+          section: "أعمال النصف من شعبان (15 شعبان)",
+          category: "night",
+          level: "basic",
+          title: "زيارة الإمام الحجة المنتظر (عج)",
+          sub: "زيارة صاحب الزمان في ليلة ويوم النصف من شعبان",
+          text: "اَلسَّلامُ عَلَيْكَ يا حُجَّةَ اللهِ في اَرْضِهِ، اَلسَّلامُ عَلَيْكَ يا عَيْنَ اللهِ في خَلْقِهِ، اَلسَّلامُ عَلَيْكَ يا نُورَ اللهِ الَّذي يَهْتَدي بِهِ الْمُهْتَدُونَ وَيُفَرَّجُ بِهِ عَنِ الْمُؤْمِنينَ، اَلسَّلامُ عَلَيْكَ اَيُّهَا الْمُهَذَّبُ الْخائِفُ، اَلسَّلامُ عَلَيْكَ اَيُّهَا الْوَلِيُّ النّاصِحُ، اَلسَّلامُ عَلَيْكَ يا سَفينَةَ النَّجاةِ، اَلسَّلامُ عَلَيْكَ يا عَيْنَ الْحَياةِ، اَلسَّلامُ عَلَيْكَ صَلَّى اللهُ عَلَيْكَ وَعَلى آلِ بَيْتِكَ الطَّيِّبينَ الطّاهِرينَ، اَلسَّلامُ عَلَيْكَ عَجَّلَ اللهُ لَكَ ما وَعَدَكَ مِنَ النَّصْرِ وَظُهُورِ الأَمْرِ."
+        },
+        {
+          id: "tasbih_15",
+          section: "أعمال النصف من شعبان (15 شعبان)",
+          category: "night",
+          level: "basic",
+          title: "التسبيحات الأربع (100 مرة)",
+          sub: "سبحان الله والحمد لله ولا إله إلا الله والله أكبر",
+          target: 100
+        }
+      ]
+    };
 
-      function persist() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {}
-      }
+    let state = {
+      day: 1,
+      mode: 'basic',
+      filter: 'all',
+      progress: JSON.parse(localStorage.getItem('shaaban_progress_v2') || '{}'),
+      notes: JSON.parse(localStorage.getItem('shaaban_notes_v2') || '[]'),
+      tasbih: { count: 0, target: 70 },
+      fontSize: parseInt(localStorage.getItem('shaaban_font_v2') || '16', 10),
+      dark: localStorage.getItem('shaaban_dark_v2') === '1'
+    };
 
-      function notify(text) {
-        notice.textContent = text;
-        notice.classList.add("show");
-        clearTimeout(notify._t);
-        notify._t = setTimeout(() => notice.classList.remove("show"), 1800);
-      }
+    function saveProgress() {
+      localStorage.setItem('shaaban_progress_v2', JSON.stringify(state.progress));
+    }
 
-      function openDrawer() {
-        drawer.classList.add("open");
-        scrim.classList.add("open");
-      }
+    function getDayTasks(day) {
+      const specials = SPECIAL_DAY_TASKS[day] || [];
+      return [...specials, ...BASE_TASKS];
+    }
 
-      function closeDrawer() {
-        drawer.classList.remove("open");
-        scrim.classList.remove("open");
+    function renderDays() {
+      const strip = document.getElementById('daysStrip');
+      strip.innerHTML = '';
+      for (let d = 1; d <= 30; d++) {
+        const pill = document.createElement('button');
+        pill.className = 'day-pill' +
+          (d === state.day ? ' active' : '') +
+          (OCCASIONS[d] ? ' special' : '');
+        pill.innerHTML = `<span class="num">${d}</span><span class="dot"></span>`;
+        pill.onclick = () => {
+          state.day = d;
+          renderAll();
+        };
+        strip.appendChild(pill);
       }
+      const activePill = strip.children[state.day - 1];
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
 
-      openMenuBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (drawer.classList.contains("open")) {
-          closeDrawer();
-        } else {
-          openDrawer();
+    function renderTasks() {
+      const container = document.getElementById('tasksContainer');
+      const allTasks = getDayTasks(state.day);
+      const dayKey = `d_${state.day}`;
+      if (!state.progress[dayKey]) state.progress[dayKey] = {};
+
+      // حساب نسبة الإنجاز حسب النمط الحالي
+      const modeTasks = allTasks.filter(t => state.mode === 'all' || t.level === 'basic');
+      let completedCount = 0;
+      modeTasks.forEach(t => {
+        const val = state.progress[dayKey][t.id];
+        if (t.target) {
+          if ((val || 0) >= t.target) completedCount++;
+        } else if (val === true) {
+          completedCount++;
         }
       });
 
-      closeMenuBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        closeDrawer();
-      });
+      const pct = modeTasks.length ? Math.round((completedCount / modeTasks.length) * 100) : 0;
+      document.getElementById('progressRing').style.setProperty('--pct', pct);
+      document.getElementById('progressText').textContent = `${pct}%`;
 
-      closeFromListBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        closeDrawer();
-      });
-
-      scrim.addEventListener("click", function () {
-        closeDrawer();
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeDrawer();
-      });
-
-      function setView(viewName) {
-        state.view = viewName;
-        persist();
-
-        document.querySelectorAll(".view").forEach((el) => {
-          el.classList.toggle("hidden", el.id !== "view-" + viewName);
-        });
-
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-nav") === viewName);
-        });
+      // عنوان اليوم والمناسبة
+      document.getElementById('dayTitle').textContent = `${state.day} شعبان المعظّم`;
+      const banner = document.getElementById('occasionBanner');
+      if (OCCASIONS[state.day]) {
+        banner.style.display = 'flex';
+        banner.textContent = `✨ ${OCCASIONS[state.day]}`;
+      } else {
+        banner.style.display = 'none';
       }
 
-      document.querySelectorAll("[data-nav]").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          setView(btn.getAttribute("data-nav"));
-          closeDrawer();
+      // تصفية البطاقات للعرض
+      const visibleTasks = modeTasks.filter(t => state.filter === 'all' || t.category === state.filter);
+
+      // تجميع حسب القسم
+      const grouped = {};
+      visibleTasks.forEach(t => {
+        if (!grouped[t.section]) grouped[t.section] = [];
+        grouped[t.section].push(t);
+      });
+
+      container.innerHTML = '';
+      Object.keys(grouped).forEach(sec => {
+        const h = document.createElement('div');
+        h.className = 'section-heading';
+        h.textContent = sec;
+        container.appendChild(h);
+
+        grouped[sec].forEach(task => {
+          const val = state.progress[dayKey][task.id];
+          const isDone = task.target ? (val || 0) >= task.target : val === true;
+          const card = document.createElement('div');
+          card.className = 'task-card' + (isDone ? ' completed' : '');
+
+          let actionHtml = '';
+          if (task.target) {
+            const current = val || 0;
+            actionHtml = `<button class="counter-pill" onclick="stepTaskCounter('${task.id}', ${task.target})">${task.target} / ${current}</button>`;
+          } else if (task.text) {
+            actionHtml = `<button class="read-btn" onclick="openDua('${task.id}')">قراءة النص ❮</button>`;
+          }
+
+          let barHtml = '';
+          if (task.target) {
+            const fillPct = Math.min(100, Math.round(((val || 0) / task.target) * 100));
+            barHtml = `<div class="mini-bar"><div class="mini-bar-fill" style="width:${fillPct}%"></div></div>`;
+          }
+
+          card.innerHTML = `
+            <div class="task-row">
+              <button class="check-circle" onclick="toggleTask('${task.id}', ${task.target || 0})">${isDone ? '✓' : ''}</button>
+              <div class="task-info" onclick="${task.text ? `openDua('${task.id}')` : `toggleTask('${task.id}', ${task.target || 0})`}">
+                <div class="task-title">${task.title}</div>
+                <div class="task-sub">${task.sub}</div>
+              </div>
+              <div class="task-action">${actionHtml}</div>
+            </div>
+            ${barHtml}
+          `;
+          container.appendChild(card);
         });
       });
+    }
 
-      shareBtn.addEventListener("click", function () {
-        closeDrawer();
-        const link = window.location.href;
-        if (navigator.share) {
-          navigator.share({ title: "مفكرة شعبان الخير", url: link }).catch(() => {});
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(link).then(() => notify("تم نسخ الرابط")).catch(() => notify(link));
-        } else {
-          notify(link);
-        }
-      });
-
-      function renderDay() {
-        document.getElementById("dayPill").textContent = "اليوم " + state.day + " من شعبان";
-        document.getElementById("dayTitle").textContent = "اليوم " + state.day + " من شعبان";
-        document.getElementById("dayText").textContent =
-          DAY_NOTES[state.day] ||
-          "اليوم " + state.day + " من شهر شعبان المبارك؛ واظب على أعمالك اليومية وذكر الله وتلاوة القرآن.";
-
-        const grid = document.getElementById("daysGrid");
-        grid.innerHTML = "";
-        for (let i = 1; i <= 30; i++) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "day-chip" + (i === state.day ? " active" : "");
-          b.textContent = i;
-          b.addEventListener("click", function () {
-            state.day = i;
-            persist();
-            renderDay();
-          });
-          grid.appendChild(b);
-        }
+    function toggleTask(id, target) {
+      const dayKey = `d_${state.day}`;
+      if (!state.progress[dayKey]) state.progress[dayKey] = {};
+      if (target > 0) {
+        const cur = state.progress[dayKey][id] || 0;
+        state.progress[dayKey][id] = cur >= target ? 0 : target;
+      } else {
+        state.progress[dayKey][id] = !state.progress[dayKey][id];
       }
-
-      document.getElementById("prevDayBtn").addEventListener("click", function () {
-        state.day = state.day > 1 ? state.day - 1 : 30;
-        persist();
-        renderDay();
-      });
-
-      document.getElementById("nextDayBtn").addEventListener("click", function () {
-        state.day = state.day < 30 ? state.day + 1 : 1;
-        persist();
-        renderDay();
-      });
-
-      document.querySelectorAll("[data-jump-day]").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          state.day = Number(btn.getAttribute("data-jump-day")) || 1;
-          persist();
-          renderDay();
-          setView("today");
-        });
-      });
-
-      function renderTasks() {
-        const list = document.getElementById("tasksList");
-        list.innerHTML = "";
-        SAMPLE_TASKS.forEach((taskText, idx) => {
-          const row = document.createElement("label");
-          row.className = "task-item";
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.checked = state.completedTasks.includes(idx);
-          cb.addEventListener("change", function () {
-            if (cb.checked) {
-              if (!state.completedTasks.includes(idx)) state.completedTasks.push(idx);
-            } else {
-              state.completedTasks = state.completedTasks.filter((x) => x !== idx);
-            }
-            persist();
-          });
-          const span = document.createElement("span");
-          span.textContent = taskText;
-          row.appendChild(cb);
-          row.appendChild(span);
-          list.appendChild(row);
-        });
-      }
-
-      const noteArea = document.getElementById("noteArea");
-      noteArea.value = state.note || "";
-      document.getElementById("saveNoteBtn").addEventListener("click", function () {
-        state.note = noteArea.value;
-        persist();
-        notify("تم حفظ الملاحظة");
-      });
-
-      const counterValue = document.getElementById("counterValue");
-      function renderCounter() {
-        counterValue.textContent = state.tasbih;
-      }
-
-      document.getElementById("addCountBtn").addEventListener("click", function () {
-        state.tasbih += 1;
-        persist();
-        renderCounter();
-      });
-
-      document.getElementById("resetCountBtn").addEventListener("click", function () {
-        state.tasbih = 0;
-        persist();
-        renderCounter();
-        notify("تم تصفير العداد");
-      });
-
-      function applySettings() {
-        document.body.classList.toggle("theme-old-paper", state.theme === "old-paper");
-        document.body.classList.toggle("font-amiri", state.font === "amiri");
-
-        document.getElementById("warmThemeBtn").classList.toggle("selected", state.theme === "warm");
-        document.getElementById("oldPaperThemeBtn").classList.toggle("selected", state.theme === "old-paper");
-        document.getElementById("amiriFontBtn").classList.toggle("selected", state.font === "amiri");
-        document.getElementById("systemFontBtn").classList.toggle("selected", state.font === "system");
-      }
-
-      document.getElementById("warmThemeBtn").addEventListener("click", function () {
-        state.theme = "warm";
-        persist();
-        applySettings();
-      });
-
-      document.getElementById("oldPaperThemeBtn").addEventListener("click", function () {
-        state.theme = "old-paper";
-        persist();
-        applySettings();
-      });
-
-      document.getElementById("amiriFontBtn").addEventListener("click", function () {
-        state.font = "amiri";
-        persist();
-        applySettings();
-      });
-
-      document.getElementById("systemFontBtn").addEventListener("click", function () {
-        state.font = "system";
-        persist();
-        applySettings();
-      });
-
-      document.getElementById("exportBtn").addEventListener("click", function () {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "shaaban-khair-backup.json";
-        a.click();
-        URL.revokeObjectURL(url);
-        notify("تم تصدير النسخة الاحتياطية");
-      });
-
-      document.getElementById("resetAllBtn").addEventListener("click", function () {
-        state = Object.assign({}, defaultState);
-        persist();
-        noteArea.value = "";
-        renderDay();
-        renderTasks();
-        renderCounter();
-        applySettings();
-        setView("today");
-        notify("تمت إعادة ضبط البيانات");
-      });
-
-      closeDrawer();
-      renderDay();
+      saveProgress();
       renderTasks();
-      renderCounter();
+    }
+
+    function stepTaskCounter(id, target) {
+      const dayKey = `d_${state.day}`;
+      if (!state.progress[dayKey]) state.progress[dayKey] = {};
+      const cur = state.progress[dayKey][id] || 0;
+      state.progress[dayKey][id] = cur >= target ? 0 : cur + 1;
+      saveProgress();
+      renderTasks();
+    }
+
+    function openDua(id) {
+      const task = getDayTasks(state.day).find(t => t.id === id);
+      if (!task || !task.text) return;
+      document.getElementById('modalTitle').textContent = task.title;
+      document.getElementById('modalBody').textContent = task.text;
+      document.getElementById('duaModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('duaModal').classList.remove('open');
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.getElementById('modeBasic').classList.toggle('active', mode === 'basic');
+      document.getElementById('modeAll').classList.toggle('active', mode === 'all');
+      renderTasks();
+    }
+
+    function setFilter(filter, btn) {
+      state.filter = filter;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderTasks();
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      btn.classList.add('active');
+      if (tab === 'notes') renderNotes();
+    }
+
+    // المسبحة
+    function changeTasbihPreset() {
+      const [target] = document.getElementById('tasbihSelect').value.split('|');
+      state.tasbih.target = parseInt(target, 10);
+      state.tasbih.count = 0;
+      updateTasbihUI();
+    }
+
+    function incrementTasbih() {
+      state.tasbih.count++;
+      if (navigator.vibrate) navigator.vibrate(20);
+      updateTasbihUI();
+    }
+
+    function resetTasbih() {
+      state.tasbih.count = 0;
+      updateTasbihUI();
+    }
+
+    function updateTasbihUI() {
+      document.getElementById('tasbihCount').textContent = state.tasbih.count;
+      document.getElementById('tasbihTarget').textContent = `الهدف: ${state.tasbih.target}`;
+    }
+
+    // المفكرة
+    function addNote() {
+      const input = document.getElementById('noteInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.notes.unshift({ id: Date.now(), day: state.day, text });
+      localStorage.setItem('shaaban_notes_v2', JSON.stringify(state.notes));
+      input.value = '';
+      renderNotes();
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      localStorage.setItem('shaaban_notes_v2', JSON.stringify(state.notes));
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('notesList');
+      if (!state.notes.length) {
+        list.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:16px;">لا توجد ملاحظات محفوظة بعد.</p>';
+        return;
+      }
+      list.innerHTML = state.notes.map(n => `
+        <div class="task-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.8rem; color:var(--primary); font-weight:700;">${n.day} شعبان</span>
+            <button class="btn-secondary" style="padding:3px 10px; font-size:0.78rem;" onclick="deleteNote(${n.id})">حذف</button>
+          </div>
+          <div style="white-space:pre-line;">${n.text}</div>
+        </div>
+      `).join('');
+    }
+
+    // الإعدادات
+    function applySettings() {
+      document.body.classList.toggle('dark', state.dark);
+      document.getElementById('darkBtn').textContent = state.dark ? 'إيقاف' : 'تفعيل';
+      document.documentElement.style.setProperty('--font-size-base', `${state.fontSize}px`);
+    }
+
+    function toggleDarkMode() {
+      state.dark = !state.dark;
+      localStorage.setItem('shaaban_dark_v2', state.dark ? '1' : '0');
       applySettings();
-      setView(state.view || "today");
-    })();
+    }
+
+    function changeFontSize(delta) {
+      state.fontSize = Math.min(22, Math.max(14, state.fontSize + delta));
+      localStorage.setItem('shaaban_font_v2', state.fontSize);
+      applySettings();
+    }
+
+    function resetCurrentDay() {
+      delete state.progress[`d_${state.day}`];
+      saveProgress();
+      renderTasks();
+    }
+
+    function renderAll() {
+      applySettings();
+      renderDays();
+      renderTasks();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
