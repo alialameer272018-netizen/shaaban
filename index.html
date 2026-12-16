@@ -8,6 +8,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
+    /* إخفاء أي قائمة جانبية أو طبقة خلفية قديمة بشكل قاطع */
+    .sidebar, #sidebar, .drawer, #drawer, .side-menu, .nav-drawer, .backdrop, .drawer-backdrop, [data-sidebar] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateX(100%) !important;
+    }
+
     :root {
       --bg: #f4f5f0;
       --surface: #ffffff;
@@ -43,7 +51,7 @@
       color: var(--text);
       font-size: var(--font-size-base);
       line-height: 1.65;
-      padding-bottom: 92px;
+      padding-bottom: 94px;
       transition: background-color 0.25s, color 0.25s;
     }
 
@@ -140,9 +148,10 @@
 
     .counter-pill {
       background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 12px; padding: 6px 12px; font-weight: 800; font-size: 0.85rem;
-      color: var(--text); cursor: pointer;
+      border-radius: 12px; padding: 6px 11px; font-weight: 800; font-size: 0.84rem;
+      color: var(--text); cursor: pointer; user-select: none;
     }
+    .counter-pill:active { transform: scale(0.95); }
 
     .read-btn {
       background: var(--surface-soft); border: none; border-radius: 12px;
@@ -164,17 +173,18 @@
       font-size: 0.92rem; font-weight: 700; margin-bottom: 18px;
     }
     .tasbih-circle {
-      width: 190px; height: 190px; border-radius: 50%; margin: 10px auto 18px;
+      width: 195px; height: 195px; border-radius: 50%; margin: 10px auto 18px;
       background: radial-gradient(circle at top, #2c664c, var(--primary)); color: #fff;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       cursor: pointer; user-select: none; box-shadow: 0 12px 26px rgba(33, 78, 58, 0.25);
     }
-    .tasbih-count { font-size: 2.8rem; font-weight: 800; line-height: 1.1; }
+    .tasbih-circle:active { transform: scale(0.96); }
+    .tasbih-count { font-size: 2.9rem; font-weight: 800; line-height: 1.1; }
     .tasbih-target { font-size: 0.88rem; opacity: 0.85; margin-top: 4px; }
 
     .btn-secondary {
       background: var(--surface-soft); border: 1px solid var(--border); color: var(--text);
-      font-family: inherit; font-weight: 700; padding: 9px 18px; border-radius: 12px; cursor: pointer;
+      font-family: inherit; font-weight: 700; padding: 9px 16px; border-radius: 12px; cursor: pointer;
     }
 
     .note-input-card {
@@ -217,11 +227,14 @@
       font-family: 'Amiri', serif; font-size: 1.32rem; line-height: 2.15;
       white-space: pre-line; text-align: justify; margin-bottom: 14px;
     }
-    .edit-box {
-      width: 100%; min-height: 140px; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px; background: var(--bg); color: var(--text);
-      font-family: 'Amiri', serif; font-size: 1.15rem; line-height: 1.9; display: none;
+
+    .modal-counter-bar {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; display: flex;
+      align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
     }
+    .modal-counter-val { font-weight: 800; font-size: 1rem; color: var(--primary); }
+    body.dark .modal-counter-val { color: #9be0be; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
@@ -255,7 +268,7 @@
         </div>
         <div class="header-title-box">
           <h1 id="dayTitle">1 شعبان المعظّم</h1>
-          <p>صلوات وأدعية الأيام والليالي في شعبان</p>
+          <p>صلوات وأدعية الأيام والليالي مع عدّاد التسبيح</p>
         </div>
       </div>
 
@@ -282,19 +295,27 @@
     </div>
 
     <div id="view-tasbih" class="view-panel">
-      <div class="section-heading">مسبحة شعبان</div>
+      <div class="section-heading">عداد التسبيح والأذكار الشعبانية</div>
       <div class="tasbih-box">
         <select class="tasbih-select" id="tasbihSelect" onchange="changeTasbihPreset()">
           <option value="70">أستغفرُ اللهَ وأسألُهُ التوبة (70 مرة)</option>
           <option value="70">أستغفرُ اللهَ الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه (70 مرة)</option>
+          <option value="33">لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون</option>
           <option value="100">اللهم صلِّ على محمد وآل محمد وعجِّل فرجهم (100 مرة)</option>
+          <option value="100">سبحان الله والحمد لله ولا إله إلا الله والله أكبر (100 مرة)</option>
           <option value="34">تسبيح الزهراء عليها السلام</option>
+          <option value="0">عدّاد مفتوح بلا حدّ</option>
         </select>
+
         <div class="tasbih-circle" onclick="incrementTasbih()">
           <div class="tasbih-count" id="tasbihCount">0</div>
           <div class="tasbih-target" id="tasbihTarget">الهدف: 70</div>
         </div>
-        <button class="btn-secondary" onclick="resetTasbih()">تصفير</button>
+
+        <div style="display:flex; gap:10px; justify-content:center;">
+          <button class="btn-secondary" onclick="incrementTasbih()">+1 تسبيح</button>
+          <button class="btn-secondary" onclick="resetTasbih()">تصفير العدّاد</button>
+        </div>
       </div>
     </div>
 
@@ -320,10 +341,16 @@
         <h3 id="modalTitle">النص</h3>
         <button class="close-modal" onclick="closeModal()">✕</button>
       </div>
+
+      <div class="modal-counter-bar">
+        <span class="modal-counter-val" id="modalCounterText">عدّاد التسبيح: 0</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-secondary" style="padding:6px 12px; font-size:0.82rem;" onclick="stepModalCounter()">+1</button>
+          <button class="btn-secondary" style="padding:6px 10px; font-size:0.82rem;" onclick="resetModalCounter()">تصفير</button>
+        </div>
+      </div>
+
       <div class="dua-text" id="modalBody"></div>
-      <button class="btn-secondary" style="width:100%; margin-bottom:8px;" onclick="toggleEditText()">تعديل / حفظ نص هذا البند</button>
-      <textarea class="edit-box" id="editBox"></textarea>
-      <button class="btn-primary" id="saveCustomBtn" style="display:none; margin-top:8px;" onclick="saveCustomText()">حفظ النص</button>
     </div>
   </div>
 
@@ -358,16 +385,44 @@
       15: "15 شعبان — ذكرى ولادة الإمام الحجة المهدي المنتظر (عجّل الله فرجه الشريف)"
     };
 
+    const FULL_SALAWAT_TEXT = `بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ
+اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ، وَمَوْضِعِ الرِّسالَةِ، وَمُخْتَلَفِ الْمَلائِكَةِ، وَمَعْدِنِ الْعِلْمِ، وَأَهْلِ بَيْتِ الْوَحْيِ.
+اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الْفُلْكِ الْجارِيَةِ فِي اللُّجَجِ الْغامِرَةِ، يَأْمَنُ مَنْ رَكِبَها، وَيَغْرَقُ مَنْ تَرَكَها، الْمُتَقَدِّمُ لَهُمْ مارِقٌ، وَالْمُتَأَخِّرُ عَنْهُمْ زاهِقٌ، وَاللاّزِمُ لَهُمْ لاحِقٌ.
+اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الْكَهْفِ الْحَصِينِ، وَغِياثِ الْمُضْطَرِّ الْمُسْتَكِينِ، وَمَلْجَإِ الْهارِبِينَ، وَعِصْمَةِ الْمُعْتَصِمِينَ.
+اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ صَلاةً كَثِيرَةً تَكُونُ لَهُمْ رِضاً وَلِحَقِّ مُحَمَّدٍ وَآلِ مُحَمَّدٍ أَداءً وَقَضاءً بِحَوْلٍ مِنْكَ وَقُوَّةٍ يا رَبَّ الْعالَمِينَ.
+اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الطَّيِّبِينَ الأَبْرارِ الأَخْيارِ، الَّذِينَ أَوْجَبْتَ حُقُوقَهُمْ، وَفَرَضْتَ طاعَتَهُمْ وَوِلايَتَهُمْ.
+اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاعْمُرْ قَلْبِي بِطاعَتِكَ، وَلا تُخْزِنِي بِمَعْصِيَتِكَ، وَارْزُقْنِي مُواساةَ مَنْ قَتَّرْتَ عَلَيْهِ مِنْ رِزْقِكَ بِما وَسَّعْتَ عَلَيَّ مِنْ فَضْلِكَ، وَنَشَرْتَ عَلَيَّ مِنْ عَدْلِكَ، وَأَحْيَيْتَنِي تَحْتَ ظِلِّكَ.
+وَهذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبانُ الَّذِي حَفَفْتَهُ مِنْكَ بِالرَّحْمَةِ وَالرِّضْوانِ، الَّذِي كانَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَآلِهِ يَدْأَبُ فِي صِيامِهِ وَقِيامِهِ فِي لَيالِيهِ وَأَيّامِهِ بُخُوعاً لَكَ فِي إِكْرامِهِ وَإِعْظامِهِ إِلى مَحَلِّ حِمامِهِ.
+اللّهُمَّ فَأَعِنّا عَلَى الاسْتِنانِ بِسُنَّتِهِ فِيهِ، وَنَيْلِ الشَّفاعَةِ لَدَيْهِ، اللّهُمَّ وَاجْعَلْهُ لِي شَفِيعاً مُشَفَّعاً، وَطَرِيقاً إِلَيْكَ مَهْيَعاً، وَاجْعَلْنِي لَهُ مُتَّبِعاً حَتّى أَلْقاكَ يَوْمَ الْقِيامَةِ عَنِّي راضِياً، وَعَنْ ذُنُوبِي غاضِياً، قَدْ أَوْجَبْتَ لِي مِنْكَ الرَّحْمَةَ وَالرِّضْوانَ، وَأَنْزَلْتَنِي دارَ الْقَرارِ وَمَحَلَّ الأَخْيارِ.`;
+
+    const FULL_MUNAJAT_TEXT = `بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ
+اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاسْمَعْ دُعائِي إِذا دَعَوْتُكَ، وَاسْمَعْ نِدائِي إِذا نادَيْتُكَ، وَأَقْبِلْ عَلَيَّ إِذا ناجَيْتُكَ، فَقَدْ هَرَبْتُ إِلَيْكَ، وَوَقَفْتُ بَيْنَ يَدَيْكَ مُسْتَكِيناً لَكَ، مُتَضَرِّعاً إِلَيْكَ، راجِياً لِما لَدَيْكَ ثَوابِي، وَتَعْلَمُ ما فِي نَفْسِي، وَتَخْبُرُ حاجَتِي، وَتَعْرِفُ ضَمِيرِي، وَلا يَخْفى عَلَيْكَ أَمْرُ مُنْقَلَبِي وَمَثْوايَ، وَما أُرِيدُ أَنْ أُبْدِئَ بِهِ مِنْ مَنْطِقِي، وَأَتَفَوَّهُ بِهِ مِنْ طَلِبَتِي، وَأَرْجُوهُ لِعاقِبَتِي.
+وَقَدْ جَرَتْ مَقادِيرُكَ عَلَيَّ يا سَيِّدِي فِيما يَكُونُ مِنِّي إِلى آخِرِ عُمْرِي مِنْ سَرِيرَتِي وَعَلانِيَتِي، وَبِيَدِكَ لا بِيَدِ غَيْرِكَ زِيادَتِي وَنَقْصِي وَنَفْعِي وَضَرِّي.
+إِلهِي إِنْ حَرَمْتَنِي فَمَنْ ذَا الَّذِي يَرْزُقُنِي، وَإِنْ خَذَلْتَنِي فَمَنْ ذَا الَّذِي يَنْصُرُنِي.
+إِلهِي أَعُوذُ بِكَ مِنْ غَضَبِكَ وَحُلُولِ سَخَطِكَ.
+إِلهِي إِنْ كُنْتُ غَيْرَ مُسْتَأْهِلٍ لِرَحْمَتِكَ فَأَنْتَ أَهْلٌ أَنْ تَجُودَ عَلَيَّ بِفَضْلِ سَعَتِكَ.
+إِلهِي كَأَنِّي بِنَفْسِي واقِفَةٌ بَيْنَ يَدَيْكَ، وَقَدْ أَظَلَّها حُسْنُ تَوَكُّلِي عَلَيْكَ، فَقُلْتَ ما أَنْتَ أَهْلُهُ، وَتَغَمَّدْتَنِي بِعَفْوِكَ.
+إِلهِي إِنْ عَفَوْتَ فَمَنْ أَوْلى مِنْكَ بِذلِكَ، وَإِنْ كانَ قَدْ دَنا أَجَلِي وَلَمْ يُدْنِنِي مِنْكَ عَمَلِي فَقَدْ جَعَلْتُ الإِقْرارَ بِالذَّنْبِ إِلَيْكَ وَسِيلَتِي.
+إِلهِي قَدْ جُرْتُ عَلى نَفْسِي فِي النَّظَرِ لَها، فَلَهَا الْوَيْلُ إِنْ لَمْ تَغْفِرْ لَها.
+إِلهِي لَمْ يَزَلْ بِرُّكَ عَلَيَّ أَيّامَ حَياتِي فَلا تَقْطَعْ بِرَّكَ عَنِّي فِي مَماتِي.
+إِلهِي كَيْفَ آيَسُ مِنْ حُسْنِ نَظَرِكَ لِي بَعْدَ مَماتِي وَأَنْتَ لَمْ تُوَلِّنِي إِلاّ الْجَمِيلَ فِي حَياتِي.
+إِلهِي تَوَلَّ مِنْ أَمْرِي ما أَنْتَ أَهْلُهُ، وَعُدْ عَلَيَّ بِفَضْلِكَ عَلى مُذْنِبٍ قَدْ غَمَرَهُ جَهْلُهُ.
+إِلهِي هَبْ لِي كَمالَ الانْقِطاعِ إِلَيْكَ، وَأَنِرْ أَبْصارَ قُلُوبِنا بِضِياءِ نَظَرِها إِلَيْكَ، حَتّى تَخْرِقَ أَبْصارُ الْقُلُوبِ حُجُبَ النُّورِ فَتَصِلَ إِلى مَعْدِنِ الْعَظَمَةِ، وَتَصِيرَ أَرْواحُنا مُعَلَّقَةً بِعِزِّ قُدْسِكَ.
+إِلهِي وَاجْعَلْنِي مِمَّنْ نادَيْتَهُ فَأَجابَكَ، وَلاحَظْتَهُ فَصَعِقَ لِجَلالِكَ، فَناجَيْتَهُ سِرّاً وَعَمِلَ لَكَ جَهْراً.`;
+
+    const FULL_ZIYARAT_TEXT = `اَلسَّلامُ عَلَيْكَ يَا بْنَ رَسُولِ اللهِ، اَلسَّلامُ عَلَيْكَ يَا بْنَ أَمِيرِ الْمُؤْمِنِينَ، اَلسَّلامُ عَلَيْكَ يَا بْنَ فاطِمَةَ الزَّهْراءِ سَيِّدَةِ نِساءِ الْعالَمِينَ، اَلسَّلامُ عَلَيْكَ يا ثارَ اللهِ وَابْنَ ثارِهِ وَالْوِتْرَ الْمَوْتُورَ، أَشْهَدُ أَنَّكَ قَدْ أَقَمْتَ الصَّلاةَ وَآتَيْتَ الزَّكاةَ وَأَمَرْتَ بِالْمَعْرُوفِ وَنَهَيْتَ عَنِ الْمُنْكَرِ وَأَطَعْتَ اللهَ حَتّى أَتاكَ الْيَقِينُ، فَلَعَنَ اللهُ أُمَّةً قَتَلَتْكَ وَلَعَنَ اللهُ أُمَّةً ظَلَمَتْكَ وَلَعَنَ اللهُ أُمَّةً سَمِعَتْ بِذلِكَ فَرَضِيَتْ بِهِ.
+
+اللّهُمَّ إِنِّي أَتَقَرَّبُ إِلَيْكَ بِمُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَأَسْأَلُكَ أَنْ تُصَلِّيَ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَأَنْ تَجْعَلَنِي مِنَ الْمُتَمَسِّكِينَ بِوِلايَتِهِمْ وَالْمُهْتَدِينَ بِهُداهُمْ.`;
+
     let state = {
       day: 1,
       filter: 'all',
       activeId: null,
-      progress: JSON.parse(localStorage.getItem('sh_prog_v8') || '{}'),
-      custom: JSON.parse(localStorage.getItem('sh_cust_v8') || '{}'),
-      notes: JSON.parse(localStorage.getItem('sh_notes_v8') || '[]'),
+      progress: JSON.parse(localStorage.getItem('sh_prog_v10') || '{}'),
+      notes: JSON.parse(localStorage.getItem('sh_notes_v10') || '[]'),
       tasbih: { count: 0, target: 70 },
-      fontSize: parseInt(localStorage.getItem('sh_font_v8') || '16', 10),
-      dark: localStorage.getItem('sh_dark_v8') === '1'
+      fontSize: parseInt(localStorage.getItem('sh_font_v10') || '16', 10),
+      dark: localStorage.getItem('sh_dark_v10') === '1'
     };
 
     function getTasksForDay(d) {
@@ -380,24 +435,18 @@
           section: "صلوات وأدعية اليوم",
           category: "day",
           title: `دعاء يوم ${d} شعبان`,
-          sub: `دعاء ${dayLabel} — اضغط للقراءة أو التخصيص`,
-          text: `دعاء ${dayLabel}:\n\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ يَوْمَنا هذَا يَوْمَ هِدايَةٍ وَرَحْمَةٍ وَمَغْفِرَةٍ، وَافْتَحْ لَنا فِيهِ أَبْوابَ الْخَيْرِ وَالتَّوْفِيقِ وَقَضاءِ الْحَوائِجِ، وَاحْفَظْنا فِيهِ مِنْ كُلِّ سُوءٍ وَمَكْرُوهٍ بِرَحْمَتِكَ يا أَرْحَمَ الرّاحِمِينَ.`
+          sub: `دعاء ${dayLabel}`,
+          counter: true,
+          text: `دعاء ${dayLabel}:\n\nبِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ يَوْمَنا هذَا يَوْمَ هِدايَةٍ وَرَحْمَةٍ وَمَغْفِرَةٍ وَقَبُولٍ، وَافْتَحْ لَنا فِيهِ أَبْوابَ الْخَيْرِ وَالتَّوْفِيقِ وَقَضاءِ الْحَوائِجِ، وَاحْفَظْنا فِيهِ مِنْ كُلِّ سُوءٍ وَمَكْرُوهٍ، وَقَرِّبْنا فِيهِ إِلَيْكَ زُلْفَى، وَارْزُقْنا حُسْنَ الْعاقِبَةِ بِرَحْمَتِكَ يا أَرْحَمَ الرّاحِمِينَ.`
         },
         {
           id: `day_pray_${d}`,
           section: "صلوات وأدعية اليوم",
           category: "day",
           title: `صلاة يوم ${d} شعبان`,
-          sub: `صلاة ${dayLabel} — اضغط للتفاصيل أو التخصيص`,
-          text: `صلاة ${dayLabel}:\n\nيُستحب التقرّب إلى الله تعالى في هذا اليوم بصلاة مستحبة بنية القربة والتوفيق والصفاء الروحي والتوسّل بمحمد وآل محمد (عليهم السلام)، مع الإكثار بعدها من الاستغفار والصلاة على النبي وآله.`
-        },
-        {
-          id: `fasting_${d}`,
-          section: "صلوات وأدعية اليوم",
-          category: "day",
-          title: "صيام اليوم من شهر شعبان",
-          sub: "مَن صام يوماً من شعبان وجبت له الجنة، وورد في فضل صيامه وصيام الاثنين والخميس",
-          text: "صيام شهر شعبان:\n\nورد في فضل صيام شهر شعبان روايات عديدة تُرغّب في اغتنام أيامه بالصيام؛ فمَن صام يوماً من شعبان وجبت له الجنة، ومَن صام ثلاثة أيام منه أو صام الاثنين والخميس من كل أسبوع نال عظيم الأجر والرحمة والاستعداد لرمضان المبارك."
+          sub: `صلاة ${dayLabel}`,
+          counter: true,
+          text: `صلاة ${dayLabel}:\n\nيُستحب التقرّب إلى الله تعالى في هذا اليوم بصلاة مستحبة بنية القربة والتوفيق والصفاء الروحي والتوسّل بمحمد وآل محمد (عليهم السلام)، مع الإكثار بعدها من التسبيح والاستغفار والصلاة على النبي وآله.`
         },
         {
           id: `istighfar_${d}`,
@@ -405,30 +454,25 @@
           category: "day",
           title: "الاستغفار اليومي (70 مرة)",
           sub: "أستغفرُ اللهَ وأسألُهُ التوبة",
-          target: 70
-        },
-        {
-          id: `sadaqah_${d}`,
-          section: "صلوات وأدعية اليوم",
-          category: "day",
-          title: "الصدقة اليومية في شعبان",
-          sub: "ولو بشقّ تمرة؛ فإن الله تعالى يُربّيها لصاحبها كما يُربّي أحدكم فلوّه",
-          text: "الصدقة في شهر شعبان:\n\nيُستحب التصدق في كل يوم من شعبان ولو بشقّ تمرة أو أقل ما يُمكن؛ فقد ورد أن الله تعالى يُربّي صدقة العبد في شعبان كما يُربّي أحدكم فلوّه حتى توافي صاحبها يوم القيامة وهي مثل جبل أُحد."
+          target: 70,
+          text: "أَسْتَغْفِرُ اللهَ وَأَسْأَلُهُ التَّوْبَةَ (70 مرة)."
         },
         {
           id: `night_dua_${d}`,
           section: "صلوات وأدعية الليلة",
           category: "night",
           title: `دعاء ليلة ${d} شعبان`,
-          sub: `دعاء ${nightLabel} — اضغط للقراءة أو التخصيص`,
-          text: `دعاء ${nightLabel}:\n\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ لَيْلَتَنا هذِهِ لَيْلَةَ أُنْسٍ بِكَ وَقُرْبٍ مِنْكَ وَمَغْفِرَةٍ لِلذُّنُوبِ وَسَتْرٍ لِلْعُيُوبِ وَإِجابَةٍ لِلدُّعاءِ، يا مَنْ لا يَرُدُّ سائِلَهُ ولا يُخَيِّبُ آمِلَهُ.`
+          sub: `دعاء ${nightLabel}`,
+          counter: true,
+          text: `دعاء ${nightLabel}:\n\nبِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ لَيْلَتَنا هذِهِ لَيْلَةَ أُنْسٍ بِكَ وَقُرْبٍ مِنْكَ وَمَغْفِرَةٍ لِلذُّنُوبِ وَسَتْرٍ لِلْعُيُوبِ وَإِجابَةٍ لِلدُّعاءِ، يا مَنْ لا يَرُدُّ سائِلَهُ ولا يُخَيِّبُ آمِلَهُ.`
         },
         {
           id: `night_pray_${d}`,
           section: "صلوات وأدعية الليلة",
           category: "night",
           title: `صلاة ليلة ${d} شعبان`,
-          sub: `صلاة ${nightLabel} — اضغط للتفاصيل أو التخصيص`,
+          sub: `صلاة ${nightLabel}`,
+          counter: true,
           text: `صلاة ${nightLabel}:\n\nيُستحب إحياء هذه الليلة بالصلاة والخشوع والذكر والدعاء والاستغفار ومناجاة الله تعالى في خلوة الليل.`
         },
         {
@@ -436,26 +480,29 @@
           section: "صلوات وأدعية الليلة",
           category: "night",
           title: "زيارة الإمام الحسين (عليه السلام)",
-          sub: "من أفضل أعمال شهر شعبان المواظبة على زيارة سيد الشهداء (عليه السلام)",
-          text: "اَلسَّلامُ عَلَيْكَ يَا بْنَ رَسُولِ اللهِ، اَلسَّلامُ عَلَيْكَ يَا بْنَ أَمِيرِ الْمُؤْمِنِينَ، اَلسَّلامُ عَلَيْكَ يَا بْنَ فاطِمَةَ الزَّهْراءِ سَيِّدَةِ نِساءِ الْعالَمِينَ، اَلسَّلامُ عَلَيْكَ يا ثارَ اللهِ وَابْنَ ثارِهِ وَالْوِتْرَ الْمَوْتُورَ، أَشْهَدُ أَنَّكَ قَدْ أَقَمْتَ الصَّلاةَ وَآتَيْتَ الزَّكاةَ وَأَمَرْتَ بِالْمَعْرُوفِ وَنَهَيْتَ عَنِ الْمُنْكَرِ وَأَطَعْتَ اللهَ حَتّى أَتاكَ الْيَقِينُ، فَلَعَنَ اللهُ أُمَّةً قَتَلَتْكَ وَلَعَنَ اللهُ أُمَّةً ظَلَمَتْكَ وَلَعَنَ اللهُ أُمَّةً سَمِعَتْ بِذلِكَ فَرَضِيَتْ بِهِ."
+          sub: "زيارة سيد الشهداء (عليه السلام) في شعبان",
+          counter: true,
+          text: FULL_ZIYARAT_TEXT
         },
         {
           id: `salawat_${d}`,
           section: "المناجاة والصلوات",
           category: "munajat",
           title: "الصلوات الشعبانية عند الزوال",
-          sub: "مروية عن الإمام زين العابدين (عليه السلام) في كل يوم من شعبان وعند الزوال",
-          text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ، وَمَوْضِعِ الرِّسالَةِ، وَمُخْتَلَفِ الْمَلائِكَةِ، وَمَعْدِنِ الْعِلْمِ، وَأَهْلِ بَيْتِ الْوَحْيِ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الْفُلْكِ الْجارِيَةِ فِي اللُّجَجِ الْغامِرَةِ، يَأْمَنُ مَنْ رَكِبَها، وَيَغْرَقُ مَنْ تَرَكَها، الْمُتَقَدِّمُ لَهُمْ مارِقٌ، وَالْمُتَأَخِّرُ عَنْهُمْ زاهِقٌ، وَاللاّزِمُ لَهُمْ لاحِقٌ.\nوَهذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبانُ الَّذِي حَفَفْتَهُ مِنْكَ بِالرَّحْمَةِ وَالرِّضْوانِ، اللّهُمَّ فَأَعِنّا عَلَى الاسْتِنانِ بِسُنَّتِهِ فِيهِ، وَنَيْلِ الشَّفاعَةِ لَدَيْهِ."
+          sub: "مروية عن الإمام زين العابدين (عليه السلام)",
+          counter: true,
+          text: FULL_SALAWAT_TEXT
         },
         {
           id: `munajat_${d}`,
           section: "المناجاة والصلوات",
           category: "munajat",
           title: "المناجاة الشعبانية المباركة",
-          sub: "مناجاة أهل البيت (عليهم السلام) في شهر شعبان",
-          text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاسْمَعْ دُعائِي إِذا دَعَوْتُكَ، وَاسْمَعْ نِدائِي إِذا نادَيْتُكَ، وَأَقْبِلْ عَلَيَّ إِذا ناجَيْتُكَ، فَقَدْ هَرَبْتُ إِلَيْكَ، وَوَقَفْتُ بَيْنَ يَدَيْكَ مُسْتَكِيناً لَكَ، مُتَضَرِّعاً إِلَيْكَ، راجِياً لِما لَدَيْكَ ثَوابِي."
+          sub: "مناجاة أهل البيت (عليهم السلام) في شعبان",
+          counter: true,
+          text: FULL_MUNAJAT_TEXT
         }
-      ].map(t => ({ ...t, text: state.custom[t.id] || t.text }));
+      ];
     }
 
     function renderDays() {
@@ -483,7 +530,11 @@
       let doneCount = 0;
       all.forEach(t => {
         const v = state.progress[dayKey][t.id];
-        if (t.target ? (v || 0) >= t.target : v === true) doneCount++;
+        if (t.target) {
+          if ((v || 0) >= t.target) doneCount++;
+        } else if (v === true || (typeof v === 'number' && v > 0)) {
+          doneCount++;
+        }
       });
       const pct = Math.round((doneCount / all.length) * 100);
       document.getElementById('progressRing').style.setProperty('--pct', pct);
@@ -514,15 +565,21 @@
 
         groups[sec].forEach(t => {
           const v = state.progress[dayKey][t.id];
-          const isDone = t.target ? (v || 0) >= t.target : v === true;
+          const numVal = typeof v === 'number' ? v : 0;
+          const isDone = t.target ? numVal >= t.target : (v === true || numVal > 0);
           const card = document.createElement('div');
           card.className = 'task-card' + (isDone ? ' completed' : '');
 
           let action = '';
           if (t.target) {
-            action = `<button class="counter-pill" onclick="stepCounter('${t.id}', ${t.target})">${t.target} / ${v || 0}</button>`;
+            action = `<button class="counter-pill" onclick="stepCounter('${t.id}', ${t.target})">${t.target} / ${numVal}</button>`;
+          } else if (t.counter) {
+            action = `
+              <button class="counter-pill" onclick="stepFreeCounter('${t.id}')">+${numVal}</button>
+              <button class="read-btn" onclick="openModal('${t.id}')">قراءة ❮</button>
+            `;
           } else if (t.text) {
-            action = `<button class="read-btn" onclick="openModal('${t.id}')">قراءة النص ❮</button>`;
+            action = `<button class="read-btn" onclick="openModal('${t.id}')">قراءة ❮</button>`;
           }
 
           card.innerHTML = `
@@ -549,52 +606,64 @@
       } else {
         state.progress[k][id] = !state.progress[k][id];
       }
-      localStorage.setItem('sh_prog_v8', JSON.stringify(state.progress));
+      localStorage.setItem('sh_prog_v10', JSON.stringify(state.progress));
       renderTasks();
     }
 
     function stepCounter(id, target) {
       const k = 'd_' + state.day;
       if (!state.progress[k]) state.progress[k] = {};
-      const c = state.progress[k][id] || 0;
+      const c = typeof state.progress[k][id] === 'number' ? state.progress[k][id] : 0;
       state.progress[k][id] = c >= target ? 0 : c + 1;
-      localStorage.setItem('sh_prog_v8', JSON.stringify(state.progress));
+      if (navigator.vibrate) navigator.vibrate(15);
+      localStorage.setItem('sh_prog_v10', JSON.stringify(state.progress));
       renderTasks();
+    }
+
+    function stepFreeCounter(id) {
+      const k = 'd_' + state.day;
+      if (!state.progress[k]) state.progress[k] = {};
+      const c = typeof state.progress[k][id] === 'number' ? state.progress[k][id] : 0;
+      state.progress[k][id] = c + 1;
+      if (navigator.vibrate) navigator.vibrate(15);
+      localStorage.setItem('sh_prog_v10', JSON.stringify(state.progress));
+      renderTasks();
+      if (state.activeId === id) {
+        document.getElementById('modalCounterText').textContent = 'عدّاد التسبيح: ' + state.progress[k][id];
+      }
+    }
+
+    function stepModalCounter() {
+      if (!state.activeId) return;
+      stepFreeCounter(state.activeId);
+    }
+
+    function resetModalCounter() {
+      if (!state.activeId) return;
+      const k = 'd_' + state.day;
+      if (!state.progress[k]) state.progress[k] = {};
+      state.progress[k][state.activeId] = 0;
+      localStorage.setItem('sh_prog_v10', JSON.stringify(state.progress));
+      renderTasks();
+      document.getElementById('modalCounterText').textContent = 'عدّاد التسبيح: 0';
     }
 
     function openModal(id) {
       const t = getTasksForDay(state.day).find(x => x.id === id);
       if (!t) return;
       state.activeId = id;
+      const k = 'd_' + state.day;
+      const cVal = state.progress[k] && typeof state.progress[k][id] === 'number' ? state.progress[k][id] : 0;
       document.getElementById('modalTitle').textContent = t.title;
+      document.getElementById('modalCounterText').textContent = 'عدّاد التسبيح: ' + cVal;
       document.getElementById('modalBody').textContent = t.text;
-      document.getElementById('editBox').value = t.text;
-      document.getElementById('editBox').style.display = 'none';
-      document.getElementById('saveCustomBtn').style.display = 'none';
       document.getElementById('duaModal').classList.add('open');
     }
 
-    function toggleEditText() {
-      const box = document.getElementById('editBox');
-      const btn = document.getElementById('saveCustomBtn');
-      const show = box.style.display !== 'block';
-      box.style.display = show ? 'block' : 'none';
-      btn.style.display = show ? 'block' : 'none';
+    function closeModal() {
+      document.getElementById('duaModal').classList.remove('open');
+      state.activeId = null;
     }
-
-    function saveCustomText() {
-      if (!state.activeId) return;
-      const val = document.getElementById('editBox').value.trim();
-      if (!val) return;
-      state.custom[state.activeId] = val;
-      localStorage.setItem('sh_cust_v8', JSON.stringify(state.custom));
-      document.getElementById('modalBody').textContent = val;
-      document.getElementById('editBox').style.display = 'none';
-      document.getElementById('saveCustomBtn').style.display = 'none';
-      renderTasks();
-    }
-
-    function closeModal() { document.getElementById('duaModal').classList.remove('open'); }
 
     function setFilter(f, btn) {
       state.filter = f;
@@ -620,7 +689,7 @@
     function resetTasbih() { state.tasbih.count = 0; updateTasbih(); }
     function updateTasbih() {
       document.getElementById('tasbihCount').textContent = state.tasbih.count;
-      document.getElementById('tasbihTarget').textContent = 'الهدف: ' + state.tasbih.target;
+      document.getElementById('tasbihTarget').textContent = state.tasbih.target > 0 ? ('الهدف: ' + state.tasbih.target) : 'عدّاد مفتوح';
     }
 
     function addNote() {
@@ -628,13 +697,13 @@
       const txt = inp.value.trim();
       if (!txt) return;
       state.notes.unshift({ id: Date.now(), day: state.day, txt });
-      localStorage.setItem('sh_notes_v8', JSON.stringify(state.notes));
+      localStorage.setItem('sh_notes_v10', JSON.stringify(state.notes));
       inp.value = '';
       renderNotes();
     }
     function deleteNote(id) {
       state.notes = state.notes.filter(n => n.id !== id);
-      localStorage.setItem('sh_notes_v8', JSON.stringify(state.notes));
+      localStorage.setItem('sh_notes_v10', JSON.stringify(state.notes));
       renderNotes();
     }
     function renderNotes() {
@@ -658,12 +727,12 @@
     }
     function toggleDarkMode() {
       state.dark = !state.dark;
-      localStorage.setItem('sh_dark_v8', state.dark ? '1' : '0');
+      localStorage.setItem('sh_dark_v10', state.dark ? '1' : '0');
       applySettings();
     }
     function changeFontSize(d) {
       state.fontSize = Math.min(22, Math.max(14, state.fontSize + d));
-      localStorage.setItem('sh_font_v8', state.fontSize);
+      localStorage.setItem('sh_font_v10', state.fontSize);
       applySettings();
     }
 
