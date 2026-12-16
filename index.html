@@ -44,6 +44,7 @@
       font-size: var(--font-size-base);
       line-height: 1.65;
       padding-bottom: 92px;
+      transition: background-color 0.25s, color 0.25s;
     }
 
     .container { max-width: 640px; margin: 0 auto; padding: 14px 14px 24px; }
@@ -85,12 +86,12 @@
     .day-pill {
       min-width: 52px; height: 62px; background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; cursor: pointer; flex-shrink: 0;
+      justify-content: center; cursor: pointer; flex-shrink: 0; transition: 0.2s;
     }
     .day-pill .num { font-size: 1.05rem; font-weight: 800; }
     .day-pill .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 4px; background: transparent; }
     .day-pill.special .dot { background: var(--accent); }
-    .day-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .day-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; transform: translateY(-2px); }
     .day-pill.active .dot { background: #fff; }
 
     .occasion-banner {
@@ -166,7 +167,7 @@
       width: 190px; height: 190px; border-radius: 50%; margin: 10px auto 18px;
       background: radial-gradient(circle at top, #2c664c, var(--primary)); color: #fff;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; user-select: none;
+      cursor: pointer; user-select: none; box-shadow: 0 12px 26px rgba(33, 78, 58, 0.25);
     }
     .tasbih-count { font-size: 2.8rem; font-weight: 800; line-height: 1.1; }
     .tasbih-target { font-size: 0.88rem; opacity: 0.85; margin-top: 4px; }
@@ -203,6 +204,7 @@
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
     }
     .modal-header h3 { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
     body.dark .modal-header h3 { color: #9be0be; }
@@ -225,7 +227,7 @@
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
       border-top: 1px solid var(--border); display: flex; justify-content: space-around;
       padding: 8px 6px 12px; z-index: 50; max-width: 640px; margin: 0 auto;
-      border-radius: 20px 20px 0 0;
+      border-radius: 20px 20px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
     }
     .nav-item {
       background: none; border: none; color: var(--text-muted); font-family: inherit;
@@ -346,45 +348,56 @@
 
   <script>
     const OCCASIONS = {
-      1: "غرة شهر شعبان المعظّم",
-      3: "3 شعبان — ولادة الإمام الحسين (عليه السلام)",
-      4: "4 شعبان — ولادة أبي الفضل العباس (عليه السلام)",
-      5: "5 شعبان — ولادة الإمام زين العابدين (عليه السلام)",
-      11: "11 شعبان — ولادة علي الأكبر (عليه السلام)",
-      13: "13 شعبان — أول الأيام البيض",
-      14: "14 شعبان — ثاني الأيام البيض",
-      15: "15 شعبان — ولادة الإمام المهدي (عجّل الله فرجه)"
+      1: "غرة شهر شعبان المعظّم — شهر النبي الأعظم محمد (صلى الله عليه وآله)",
+      3: "3 شعبان — ذكرى ولادة الإمام الحسين بن علي (عليه السلام)",
+      4: "4 شعبان — ذكرى ولادة أبي الفضل العباس بن أمير المؤمنين (عليه السلام)",
+      5: "5 شعبان — ذكرى ولادة الإمام علي بن الحسين زين العابدين (عليه السلام)",
+      11: "11 شعبان — ذكرى ولادة علي الأكبر بن الإمام الحسين (عليه السلام)",
+      13: "13 شعبان — أول الأيام البيض ولياليها المباركة",
+      14: "14 شعبان — ثاني الأيام البيض وليلة النصف المباركة",
+      15: "15 شعبان — ذكرى ولادة الإمام الحجة المهدي المنتظر (عجّل الله فرجه الشريف)"
     };
 
     let state = {
       day: 1,
       filter: 'all',
       activeId: null,
-      progress: JSON.parse(localStorage.getItem('sh_prog_v7') || '{}'),
-      custom: JSON.parse(localStorage.getItem('sh_cust_v7') || '{}'),
-      notes: JSON.parse(localStorage.getItem('sh_notes_v7') || '[]'),
+      progress: JSON.parse(localStorage.getItem('sh_prog_v8') || '{}'),
+      custom: JSON.parse(localStorage.getItem('sh_cust_v8') || '{}'),
+      notes: JSON.parse(localStorage.getItem('sh_notes_v8') || '[]'),
       tasbih: { count: 0, target: 70 },
-      fontSize: parseInt(localStorage.getItem('sh_font_v7') || '16', 10),
-      dark: localStorage.getItem('sh_dark_v7') === '1'
+      fontSize: parseInt(localStorage.getItem('sh_font_v8') || '16', 10),
+      dark: localStorage.getItem('sh_dark_v8') === '1'
     };
 
     function getTasksForDay(d) {
+      const dayLabel = d === 15 ? "يوم النصف من شعبان (15 شعبان)" : `يوم ${d} من شهر شعبان المعظّم`;
+      const nightLabel = d === 15 ? "ليلة النصف من شعبان المباركة (ليلة 15)" : `ليلة ${d} من شهر شعبان المعظّم`;
+
       return [
         {
           id: `day_dua_${d}`,
           section: "صلوات وأدعية اليوم",
           category: "day",
           title: `دعاء يوم ${d} شعبان`,
-          sub: "دعاء اليوم الخاص — اضغط للقراءة أو التخصيص",
-          text: `دعاء يوم ${d} من شهر شعبان المعظّم:\n\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ يَوْمَنا هذَا يَوْمَ خَيْرٍ وَرَحْمَةٍ وَمَغْفِرَةٍ، وَافْتَحْ لَنا فِيهِ أَبْوابَ التَّوْفِيقِ وَقَضاءِ الْحَوائِجِ بِرَحْمَتِكَ يا أَرْحَمَ الرّاحِمِينَ.`
+          sub: `دعاء ${dayLabel} — اضغط للقراءة أو التخصيص`,
+          text: `دعاء ${dayLabel}:\n\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ يَوْمَنا هذَا يَوْمَ هِدايَةٍ وَرَحْمَةٍ وَمَغْفِرَةٍ، وَافْتَحْ لَنا فِيهِ أَبْوابَ الْخَيْرِ وَالتَّوْفِيقِ وَقَضاءِ الْحَوائِجِ، وَاحْفَظْنا فِيهِ مِنْ كُلِّ سُوءٍ وَمَكْرُوهٍ بِرَحْمَتِكَ يا أَرْحَمَ الرّاحِمِينَ.`
         },
         {
           id: `day_pray_${d}`,
           section: "صلوات وأدعية اليوم",
           category: "day",
           title: `صلاة يوم ${d} شعبان`,
-          sub: "صلاة اليوم المستحبة — اضغط للتفاصيل أو التخصيص",
-          text: `صلاة يوم ${d} من شهر شعبان المعظّم:\n\nيُستحب إتيان صلاة مستحبة في هذا اليوم بنية القربة إلى الله تعالى والتوسّل بمحمد وآل محمد (عليهم السلام)، مع الإكثار بعدها من الاستغفار والصلاة على النبي وآله.`
+          sub: `صلاة ${dayLabel} — اضغط للتفاصيل أو التخصيص`,
+          text: `صلاة ${dayLabel}:\n\nيُستحب التقرّب إلى الله تعالى في هذا اليوم بصلاة مستحبة بنية القربة والتوفيق والصفاء الروحي والتوسّل بمحمد وآل محمد (عليهم السلام)، مع الإكثار بعدها من الاستغفار والصلاة على النبي وآله.`
+        },
+        {
+          id: `fasting_${d}`,
+          section: "صلوات وأدعية اليوم",
+          category: "day",
+          title: "صيام اليوم من شهر شعبان",
+          sub: "مَن صام يوماً من شعبان وجبت له الجنة، وورد في فضل صيامه وصيام الاثنين والخميس",
+          text: "صيام شهر شعبان:\n\nورد في فضل صيام شهر شعبان روايات عديدة تُرغّب في اغتنام أيامه بالصيام؛ فمَن صام يوماً من شعبان وجبت له الجنة، ومَن صام ثلاثة أيام منه أو صام الاثنين والخميس من كل أسبوع نال عظيم الأجر والرحمة والاستعداد لرمضان المبارك."
         },
         {
           id: `istighfar_${d}`,
@@ -395,36 +408,52 @@
           target: 70
         },
         {
+          id: `sadaqah_${d}`,
+          section: "صلوات وأدعية اليوم",
+          category: "day",
+          title: "الصدقة اليومية في شعبان",
+          sub: "ولو بشقّ تمرة؛ فإن الله تعالى يُربّيها لصاحبها كما يُربّي أحدكم فلوّه",
+          text: "الصدقة في شهر شعبان:\n\nيُستحب التصدق في كل يوم من شعبان ولو بشقّ تمرة أو أقل ما يُمكن؛ فقد ورد أن الله تعالى يُربّي صدقة العبد في شعبان كما يُربّي أحدكم فلوّه حتى توافي صاحبها يوم القيامة وهي مثل جبل أُحد."
+        },
+        {
           id: `night_dua_${d}`,
           section: "صلوات وأدعية الليلة",
           category: "night",
           title: `دعاء ليلة ${d} شعبان`,
-          sub: "دعاء الليلة الخاص — اضغط للقراءة أو التخصيص",
-          text: `دعاء ليلة ${d} من شهر شعبان المعظّم:\n\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ لَيْلَتَنا هذِهِ لَيْلَةَ أُنْسٍ بِكَ وَقُرْبٍ مِنْكَ وَمَغْفِرَةٍ لِلذُّنُوبِ وَإِجابَةٍ لِلدُّعاءِ.`
+          sub: `دعاء ${nightLabel} — اضغط للقراءة أو التخصيص`,
+          text: `دعاء ${nightLabel}:\n\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ لَيْلَتَنا هذِهِ لَيْلَةَ أُنْسٍ بِكَ وَقُرْبٍ مِنْكَ وَمَغْفِرَةٍ لِلذُّنُوبِ وَسَتْرٍ لِلْعُيُوبِ وَإِجابَةٍ لِلدُّعاءِ، يا مَنْ لا يَرُدُّ سائِلَهُ ولا يُخَيِّبُ آمِلَهُ.`
         },
         {
           id: `night_pray_${d}`,
           section: "صلوات وأدعية الليلة",
           category: "night",
           title: `صلاة ليلة ${d} شعبان`,
-          sub: "صلاة الليلة المستحبة — اضغط للتفاصيل أو التخصيص",
-          text: `صلاة ليلة ${d} من شهر شعبان المعظّم:\n\nيُستحب إحياء هذه الليلة بالصلاة والخشوع والذكر والدعاء والاستغفار ومناجاة الله تعالى.`
+          sub: `صلاة ${nightLabel} — اضغط للتفاصيل أو التخصيص`,
+          text: `صلاة ${nightLabel}:\n\nيُستحب إحياء هذه الليلة بالصلاة والخشوع والذكر والدعاء والاستغفار ومناجاة الله تعالى في خلوة الليل.`
+        },
+        {
+          id: `ziyarat_${d}`,
+          section: "صلوات وأدعية الليلة",
+          category: "night",
+          title: "زيارة الإمام الحسين (عليه السلام)",
+          sub: "من أفضل أعمال شهر شعبان المواظبة على زيارة سيد الشهداء (عليه السلام)",
+          text: "اَلسَّلامُ عَلَيْكَ يَا بْنَ رَسُولِ اللهِ، اَلسَّلامُ عَلَيْكَ يَا بْنَ أَمِيرِ الْمُؤْمِنِينَ، اَلسَّلامُ عَلَيْكَ يَا بْنَ فاطِمَةَ الزَّهْراءِ سَيِّدَةِ نِساءِ الْعالَمِينَ، اَلسَّلامُ عَلَيْكَ يا ثارَ اللهِ وَابْنَ ثارِهِ وَالْوِتْرَ الْمَوْتُورَ، أَشْهَدُ أَنَّكَ قَدْ أَقَمْتَ الصَّلاةَ وَآتَيْتَ الزَّكاةَ وَأَمَرْتَ بِالْمَعْرُوفِ وَنَهَيْتَ عَنِ الْمُنْكَرِ وَأَطَعْتَ اللهَ حَتّى أَتاكَ الْيَقِينُ، فَلَعَنَ اللهُ أُمَّةً قَتَلَتْكَ وَلَعَنَ اللهُ أُمَّةً ظَلَمَتْكَ وَلَعَنَ اللهُ أُمَّةً سَمِعَتْ بِذلِكَ فَرَضِيَتْ بِهِ."
         },
         {
           id: `salawat_${d}`,
           section: "المناجاة والصلوات",
           category: "munajat",
           title: "الصلوات الشعبانية عند الزوال",
-          sub: "مروية عن الإمام زين العابدين (عليه السلام)",
-          text: "اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ، وَمَوْضِعِ الرِّسالَةِ، وَمُخْتَلَفِ الْمَلائِكَةِ، وَمَعْدِنِ الْعِلْمِ، وَأَهْلِ بَيْتِ الْوَحْيِ.\n\nوَهذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبانُ الَّذِي حَفَفْتَهُ مِنْكَ بِالرَّحْمَةِ وَالرِّضْوانِ، اللّهُمَّ فَأَعِنّا عَلَى الاسْتِنانِ بِسُنَّتِهِ فِيهِ، وَنَيْلِ الشَّفاعَةِ لَدَيْهِ."
+          sub: "مروية عن الإمام زين العابدين (عليه السلام) في كل يوم من شعبان وعند الزوال",
+          text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ، وَمَوْضِعِ الرِّسالَةِ، وَمُخْتَلَفِ الْمَلائِكَةِ، وَمَعْدِنِ الْعِلْمِ، وَأَهْلِ بَيْتِ الْوَحْيِ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الْفُلْكِ الْجارِيَةِ فِي اللُّجَجِ الْغامِرَةِ، يَأْمَنُ مَنْ رَكِبَها، وَيَغْرَقُ مَنْ تَرَكَها، الْمُتَقَدِّمُ لَهُمْ مارِقٌ، وَالْمُتَأَخِّرُ عَنْهُمْ زاهِقٌ، وَاللاّزِمُ لَهُمْ لاحِقٌ.\nوَهذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبانُ الَّذِي حَفَفْتَهُ مِنْكَ بِالرَّحْمَةِ وَالرِّضْوانِ، اللّهُمَّ فَأَعِنّا عَلَى الاسْتِنانِ بِسُنَّتِهِ فِيهِ، وَنَيْلِ الشَّفاعَةِ لَدَيْهِ."
         },
         {
           id: `munajat_${d}`,
           section: "المناجاة والصلوات",
           category: "munajat",
-          title: "المناجاة الشعبانية",
-          sub: "مناجاة أهل البيت (عليهم السلام) في شعبان",
-          text: "اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاسْمَعْ دُعائِي إِذا دَعَوْتُكَ، وَاسْمَعْ نِدائِي إِذا نادَيْتُكَ، وَأَقْبِلْ عَلَيَّ إِذا ناجَيْتُكَ، فَقَدْ هَرَبْتُ إِلَيْكَ، وَوَقَفْتُ بَيْنَ يَدَيْكَ مُسْتَكِيناً لَكَ، مُتَضَرِّعاً إِلَيْكَ."
+          title: "المناجاة الشعبانية المباركة",
+          sub: "مناجاة أهل البيت (عليهم السلام) في شهر شعبان",
+          text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاسْمَعْ دُعائِي إِذا دَعَوْتُكَ، وَاسْمَعْ نِدائِي إِذا نادَيْتُكَ، وَأَقْبِلْ عَلَيَّ إِذا ناجَيْتُكَ، فَقَدْ هَرَبْتُ إِلَيْكَ، وَوَقَفْتُ بَيْنَ يَدَيْكَ مُسْتَكِيناً لَكَ، مُتَضَرِّعاً إِلَيْكَ، راجِياً لِما لَدَيْكَ ثَوابِي."
         }
       ].map(t => ({ ...t, text: state.custom[t.id] || t.text }));
     }
@@ -438,6 +467,10 @@
         b.innerHTML = `<span class="num">${d}</span><span class="dot"></span>`;
         b.onclick = () => { state.day = d; renderAll(); };
         strip.appendChild(b);
+      }
+      const activePill = strip.children[state.day - 1];
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     }
 
@@ -489,7 +522,7 @@
           if (t.target) {
             action = `<button class="counter-pill" onclick="stepCounter('${t.id}', ${t.target})">${t.target} / ${v || 0}</button>`;
           } else if (t.text) {
-            action = `<button class="read-btn" onclick="openModal('${t.id}')">قراءة ❮</button>`;
+            action = `<button class="read-btn" onclick="openModal('${t.id}')">قراءة النص ❮</button>`;
           }
 
           card.innerHTML = `
@@ -516,7 +549,7 @@
       } else {
         state.progress[k][id] = !state.progress[k][id];
       }
-      localStorage.setItem('sh_prog_v7', JSON.stringify(state.progress));
+      localStorage.setItem('sh_prog_v8', JSON.stringify(state.progress));
       renderTasks();
     }
 
@@ -525,7 +558,7 @@
       if (!state.progress[k]) state.progress[k] = {};
       const c = state.progress[k][id] || 0;
       state.progress[k][id] = c >= target ? 0 : c + 1;
-      localStorage.setItem('sh_prog_v7', JSON.stringify(state.progress));
+      localStorage.setItem('sh_prog_v8', JSON.stringify(state.progress));
       renderTasks();
     }
 
@@ -554,7 +587,7 @@
       const val = document.getElementById('editBox').value.trim();
       if (!val) return;
       state.custom[state.activeId] = val;
-      localStorage.setItem('sh_cust_v7', JSON.stringify(state.custom));
+      localStorage.setItem('sh_cust_v8', JSON.stringify(state.custom));
       document.getElementById('modalBody').textContent = val;
       document.getElementById('editBox').style.display = 'none';
       document.getElementById('saveCustomBtn').style.display = 'none';
@@ -583,7 +616,7 @@
       state.tasbih.count = 0;
       updateTasbih();
     }
-    function incrementTasbih() { state.tasbih.count++; updateTasbih(); }
+    function incrementTasbih() { state.tasbih.count++; if (navigator.vibrate) navigator.vibrate(20); updateTasbih(); }
     function resetTasbih() { state.tasbih.count = 0; updateTasbih(); }
     function updateTasbih() {
       document.getElementById('tasbihCount').textContent = state.tasbih.count;
@@ -595,13 +628,13 @@
       const txt = inp.value.trim();
       if (!txt) return;
       state.notes.unshift({ id: Date.now(), day: state.day, txt });
-      localStorage.setItem('sh_notes_v7', JSON.stringify(state.notes));
+      localStorage.setItem('sh_notes_v8', JSON.stringify(state.notes));
       inp.value = '';
       renderNotes();
     }
     function deleteNote(id) {
       state.notes = state.notes.filter(n => n.id !== id);
-      localStorage.setItem('sh_notes_v7', JSON.stringify(state.notes));
+      localStorage.setItem('sh_notes_v8', JSON.stringify(state.notes));
       renderNotes();
     }
     function renderNotes() {
@@ -625,12 +658,12 @@
     }
     function toggleDarkMode() {
       state.dark = !state.dark;
-      localStorage.setItem('sh_dark_v7', state.dark ? '1' : '0');
+      localStorage.setItem('sh_dark_v8', state.dark ? '1' : '0');
       applySettings();
     }
     function changeFontSize(d) {
       state.fontSize = Math.min(22, Math.max(14, state.fontSize + d));
-      localStorage.setItem('sh_font_v7', state.fontSize);
+      localStorage.setItem('sh_font_v8', state.fontSize);
       applySettings();
     }
 
