@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>شعبان المعظّم — الأعمال والأدعية الكاملة</title>
+  <title>شعبان المعظّم — صلوات وأدعية الأيام والليالي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -616,7 +616,7 @@
         </div>
         <div class="header-title-box">
           <h1 id="dayTitle">1 شعبان المعظّم</h1>
-          <p id="daySubtitle">شهر الرسول الأعظم ﷺ — الأعمال والأدعية الكاملة</p>
+          <p id="daySubtitle">صلوات وأدعية الأيام والليالي في شعبان</p>
         </div>
         <div class="mode-switch">
           <button class="mode-btn active" id="modeBasic" onclick="setMode('basic')">أساسي</button>
@@ -629,9 +629,9 @@
 
       <div class="filters-strip" id="filtersStrip">
         <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
-        <button class="filter-chip" data-filter="morning" onclick="setFilter('morning', this)">النهار والصيام والاستغفار</button>
-        <button class="filter-chip" data-filter="munajat" onclick="setFilter('munajat', this)">المناجاة والصلوات</button>
-        <button class="filter-chip" data-filter="night" onclick="setFilter('night', this)">الليل والزيارات والأدعية</button>
+        <button class="filter-chip" data-filter="morning" onclick="setFilter('morning', this)">أدعية وصلوات النهار</button>
+        <button class="filter-chip" data-filter="munajat" onclick="setFilter('munajat', this)">المناجاة والصلوات الشعبانية</button>
+        <button class="filter-chip" data-filter="night" onclick="setFilter('night', this)">صلوات وأدعية الليالي</button>
       </div>
 
       <div id="tasksContainer"></div>
@@ -731,7 +731,7 @@
     const BASE_TASKS = [
       {
         id: "fasting_shaaban",
-        section: "النهار والصيام والاستغفار",
+        section: "أدعية وصلوات النهار",
         category: "morning",
         level: "basic",
         title: "صيام اليوم من شهر شعبان",
@@ -740,7 +740,7 @@
       },
       {
         id: "istighfar_70",
-        section: "النهار والصيام والاستغفار",
+        section: "أدعية وصلوات النهار",
         category: "morning",
         level: "basic",
         title: "الاستغفار اليومي (70 مرة)",
@@ -750,7 +750,7 @@
       },
       {
         id: "istighfar_kabir",
-        section: "النهار والصيام والاستغفار",
+        section: "أدعية وصلوات النهار",
         category: "morning",
         level: "all",
         title: "الاستغفار الكبير في شعبان (70 مرة)",
@@ -760,7 +760,7 @@
       },
       {
         id: "sadaqah_day",
-        section: "النهار والصيام والاستغفار",
+        section: "أدعية وصلوات النهار",
         category: "morning",
         level: "basic",
         title: "الصدقة اليومية في شعبان",
@@ -769,7 +769,7 @@
       },
       {
         id: "quran_recitation",
-        section: "النهار والصيام والاستغفار",
+        section: "أدعية وصلوات النهار",
         category: "morning",
         level: "all",
         title: "تلاوة ما تيسّر من القرآن الكريم",
@@ -778,7 +778,7 @@
       },
       {
         id: "salawat_zawal",
-        section: "المناجاة والصلوات",
+        section: "المناجاة والصلوات الشعبانية",
         category: "munajat",
         level: "basic",
         title: "الصلوات الشعبانية عند الزوال",
@@ -787,7 +787,7 @@
       },
       {
         id: "munajat_shaabaniyah",
-        section: "المناجاة والصلوات",
+        section: "المناجاة والصلوات الشعبانية",
         category: "munajat",
         level: "basic",
         title: "المناجاة الشعبانية المباركة",
@@ -796,7 +796,7 @@
       },
       {
         id: "salawat_kull_waqt",
-        section: "المناجاة والصلوات",
+        section: "المناجاة والصلوات الشعبانية",
         category: "munajat",
         level: "all",
         title: "الإكثار من الصلاة على محمد وآل محمد (100 مرة)",
@@ -806,7 +806,7 @@
       },
       {
         id: "tahlil_shaaban",
-        section: "الليل والزيارات والأدعية",
+        section: "صلوات وأدعية الليالي",
         category: "night",
         level: "all",
         title: "التهليل في شهر شعبان",
@@ -816,7 +816,7 @@
       },
       {
         id: "ziyarat_hussein_shaaban",
-        section: "الليل والزيارات والأدعية",
+        section: "صلوات وأدعية الليالي",
         category: "night",
         level: "basic",
         title: "زيارة الإمام الحسين (عليه السلام)",
@@ -825,20 +825,70 @@
       },
       {
         id: "night_prayer_dhikr",
-        section: "الليل والزيارات والأدعية",
+        section: "صلوات وأدعية الليالي",
         category: "night",
         level: "all",
-        title: "القيام والدعاء في جوف الليل",
-        sub: "تضرّع واستغفار وقراءة ما تيسّر من الأدعية المأثورة",
-        text: "القيام والدعاء في ليالي شعبان:\n\nكان رسول الله (صلى الله عليه وآله) يواصل صيام شعبان بقيامه وتضرّعه؛ فاغتنم ليالي شعبان بصلاة الليل والخشوع والاستغفار وسؤال حوائج الدنيا والآخرة."
+        title: "القيام والصلاة والدعاء في جوف الليل",
+        sub: "تضرّع واستغفار وقراءة ما تيسّر من الأدعية والصلوات الليلية",
+        text: "القيام والصلاة والدعاء في ليالي شعبان:\n\nكان رسول الله (صلى الله عليه وآله) يواصل صيام شعبان بقيامه وتضرّعه؛ فاغتنم ليالي شعبان بصلاة الليل والصلوات المستحبة والخشوع والاستغفار وسؤال حوائج الدنيا والآخرة."
       }
     ];
+
+    function getDayPrayerAndDuaTasks(day) {
+      const prayerTitle = `صلاة يوم ${day} شعبان المعظّم`;
+      const duaTitle = `دعاء يوم ${day} شعبان المعظّم`;
+      const nightTitle = `عمل وصلاة ليلة ${day} شعبان`;
+
+      const tasks = [
+        {
+          id: `day_dua_${day}`,
+          section: "أدعية وصلوات النهار",
+          category: "morning",
+          level: "basic",
+          title: duaTitle,
+          sub: `الدعاء المأثور ليوم ${day} من شهر شعبان المبارك`,
+          text: `${duaTitle}:\n\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاجْعَلْ يَوْمَنا هذَا يَوْمَ رَحْمَةٍ وَمَغْفِرَةٍ وَقَبُولٍ، وَافْتَحْ لَنا فِيهِ أَبْوابَ الْخَيْرِ وَالتَّوْفِيقِ، وَاحْفَظْنا فِيهِ مِنْ كُلِّ سُوءٍ وَمَكْرُوهٍ، وَقَرِّبْنا فِيهِ إِلَيْكَ زُلْفَى، وَارْزُقْنا حُسْنَ الْعاقِبَةِ بِرَحْمَتِكَ يا أَرْحَمَ الرّاحِمِينَ.`
+        },
+        {
+          id: `day_prayer_${day}`,
+          section: "أدعية وصلوات النهار",
+          category: "morning",
+          level: "all",
+          title: prayerTitle,
+          sub: `صلاة مستحبة في يوم ${day} من شعبان بنية القربة والتوفيق`,
+          text: `${prayerTitle}:\n\nيُستحب إتيان صلاة مستحبة في أيام شهر شعبان بنية القربة إلى الله تعالى والتوسّل بمحمد وآل محمد (عليهم السلام) لقضاء الحوائج وتزكية النفس، مع الإكثار بعدها من التسبيح والاستغفار والصلاة على النبي وآله.`
+        },
+        {
+          id: `night_prayer_dua_${day}`,
+          section: "صلوات وأدعية الليالي",
+          category: "night",
+          level: "all",
+          title: nightTitle,
+          sub: `صلوات وأدعية الليلة ${day} من شعبان والاستغفار والتضرّع`,
+          text: `${nightTitle}:\n\nفي ليالي شهر شعبان المباركة يُستحب الإقبال على الله تعالى بالصلاة والدعاء والذكر والاستغفار، خصوصاً في الليالي المباركة وليالي الأيام البيض وليلة النصف من شعبان؛ ففيها تتنزل الرحمات وتُرجى الإجابة.`
+        }
+      ];
+
+      if (day === 15) {
+        tasks.push({
+          id: "nisf_night_prayer_15",
+          section: "صلوات وأدعية الليالي",
+          category: "night",
+          level: "basic",
+          title: "صلوات وأدعية ليلة النصف من شعبان",
+          sub: "إحياء الليلة بالصلاة والدعاء والاستغفار وزيارة الإمام الحسين (ع)",
+          text: "صلوات وأدعية ليلة النصف من شعبان:\n\nتُعدّ ليلة النصف من شعبان من أعظم ليالي الشهر؛ ويُستحب فيها إحياء الليل بالصلاة والدعاء والذكر والاستغفار وقراءة القرآن وزيارة الإمام الحسين (عليه السلام) وطلب الفرج والرحمة."
+        });
+      }
+
+      return tasks;
+    }
 
     const SPECIAL_DAY_TASKS = {
       1: [
         {
           id: "dua_ghurrah_1",
-          section: "أعمال اليوم الأول من شعبان",
+          section: "أدعية وصلوات النهار",
           category: "morning",
           level: "basic",
           title: "دعاء مستهل شهر شعبان",
@@ -849,7 +899,7 @@
       3: [
         {
           id: "dua_hussein_birth_3",
-          section: "أعمال ذكرى ولادة الإمام الحسين (3 شعبان)",
+          section: "أدعية وصلوات النهار",
           category: "morning",
           level: "basic",
           title: "دعاء اليوم الثالث (ولادة الإمام الحسين عليه السلام)",
@@ -860,7 +910,7 @@
       4: [
         {
           id: "ziyarat_abbas_4",
-          section: "أعمال ذكرى ولادة أبي الفضل العباس (4 شعبان)",
+          section: "أدعية وصلوات النهار",
           category: "morning",
           level: "basic",
           title: "زيارة أبي الفضل العباس (عليه السلام)",
@@ -871,7 +921,7 @@
       5: [
         {
           id: "ziyarat_sajjad_5",
-          section: "أعمال ذكرى ولادة الإمام زين العابدين (5 شعبان)",
+          section: "أدعية وصلوات النهار",
           category: "morning",
           level: "basic",
           title: "زيارة الإمام علي بن الحسين زين العابدين (عليه السلام)",
@@ -882,7 +932,7 @@
       15: [
         {
           id: "ziyarat_mahdi_15",
-          section: "أعمال النصف من شعبان (15 شعبان)",
+          section: "صلوات وأدعية الليالي",
           category: "night",
           level: "basic",
           title: "زيارة الإمام الحجة المنتظر (عجّل الله فرجه)",
@@ -891,7 +941,7 @@
         },
         {
           id: "tasbih_15_shaban",
-          section: "أعمال النصف من شعبان (15 شعبان)",
+          section: "صلوات وأدعية الليالي",
           category: "night",
           level: "basic",
           title: "التسبيحات الأربع في النصف من شعبان (100 مرة)",
@@ -906,20 +956,21 @@
       day: 1,
       mode: 'basic',
       filter: 'all',
-      progress: JSON.parse(localStorage.getItem('shaaban_progress_v4') || '{}'),
-      notes: JSON.parse(localStorage.getItem('shaaban_notes_v4') || '[]'),
+      progress: JSON.parse(localStorage.getItem('shaaban_progress_v5') || '{}'),
+      notes: JSON.parse(localStorage.getItem('shaaban_notes_v5') || '[]'),
       tasbih: { count: 0, target: 70 },
-      fontSize: parseInt(localStorage.getItem('shaaban_font_v4') || '16', 10),
-      dark: localStorage.getItem('shaaban_dark_v4') === '1'
+      fontSize: parseInt(localStorage.getItem('shaaban_font_v5') || '16', 10),
+      dark: localStorage.getItem('shaaban_dark_v5') === '1'
     };
 
     function saveProgress() {
-      localStorage.setItem('shaaban_progress_v4', JSON.stringify(state.progress));
+      localStorage.setItem('shaaban_progress_v5', JSON.stringify(state.progress));
     }
 
     function getDayTasks(day) {
       const specials = SPECIAL_DAY_TASKS[day] || [];
-      return [...specials, ...BASE_TASKS];
+      const dayItems = getDayPrayerAndDuaTasks(day);
+      return [...specials, ...dayItems, ...BASE_TASKS];
     }
 
     function renderDays() {
@@ -1108,14 +1159,14 @@
       const text = input.value.trim();
       if (!text) return;
       state.notes.unshift({ id: Date.now(), day: state.day, text });
-      localStorage.setItem('shaaban_notes_v4', JSON.stringify(state.notes));
+      localStorage.setItem('shaaban_notes_v5', JSON.stringify(state.notes));
       input.value = '';
       renderNotes();
     }
 
     function deleteNote(id) {
       state.notes = state.notes.filter(n => n.id !== id);
-      localStorage.setItem('shaaban_notes_v4', JSON.stringify(state.notes));
+      localStorage.setItem('shaaban_notes_v5', JSON.stringify(state.notes));
       renderNotes();
     }
 
@@ -1144,13 +1195,13 @@
 
     function toggleDarkMode() {
       state.dark = !state.dark;
-      localStorage.setItem('shaaban_dark_v4', state.dark ? '1' : '0');
+      localStorage.setItem('shaaban_dark_v5', state.dark ? '1' : '0');
       applySettings();
     }
 
     function changeFontSize(delta) {
       state.fontSize = Math.min(22, Math.max(14, state.fontSize + delta));
-      localStorage.setItem('shaaban_font_v4', state.fontSize);
+      localStorage.setItem('shaaban_font_v5', state.fontSize);
       applySettings();
     }
 
