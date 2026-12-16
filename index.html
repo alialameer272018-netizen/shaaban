@@ -255,41 +255,51 @@
         </div>
       </div>
 
-      <!-- بطاقة التعديلات اليومية: صلوات اليوم وأدعية اليوم (الليل والنهار) -->
-      <div id="dailyPrayersDuasCard" class="rounded-3xl border subtle-border paper-canvas p-4 sm:p-5 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-2 border-b subtle-border pb-3">
-          <div>
-            <span class="text-xs font-bold" style="color: var(--accent-primary);">صلوات وأدعية اليوم المخصّصة</span>
-            <h3 id="dailyPrayersDuasHeading" class="text-base sm:text-lg font-bold mt-0.5"></h3>
+      <!-- بطاقتان مستقلتان لكل يوم: بطاقة صلاة كل يوم وليلة + بطاقة دعاء اليوم والليلة -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- بطاقة صلاة كل يوم وليلة -->
+        <div id="dailyNightDayPrayerCard" class="rounded-3xl border subtle-border paper-canvas p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background-color: color-mix(in srgb, var(--accent-primary) 13%, transparent); color: var(--accent-primary);">
+                صلاة كل يوم وليلة
+              </span>
+              <span id="nightDayPrayerBadge" class="text-[11px] font-bold muted-text"></span>
+            </div>
+            <h3 id="nightDayPrayerTitle" class="text-base sm:text-lg font-bold leading-snug"></h3>
+            <p id="nightDayPrayerDesc" class="text-xs sm:text-sm leading-relaxed muted-text"></p>
           </div>
-          <button type="button" onclick="openReaderWithText('daily_prayers_duas')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm transition active:scale-95" style="background-color: var(--accent-primary);">
-            قراءة النص الكامل في القارئ
-          </button>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t subtle-border">
+            <button id="nightDayPrayerDoneBtn" type="button" onclick="toggleCardCompletion('card_night_day_prayer')" class="px-3.5 py-2 rounded-xl text-xs font-bold border subtle-border surface-card transition active:scale-95">
+              إتمام الصلاة
+            </button>
+            <button type="button" onclick="openReaderWithText('daily_prayers_duas')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white shadow-sm transition active:scale-95" style="background-color: var(--accent-primary);">
+              فتح في القارئ
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <!-- صلوات اليوم والليلة -->
-          <div class="rounded-2xl border subtle-border surface-card p-3.5 space-y-2">
+        <!-- بطاقة دعاء اليوم والليلة -->
+        <div id="dailyNightDayDuaCard" class="rounded-3xl border subtle-border paper-canvas p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent); color: var(--accent-primary);">
-                صلوات اليوم
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background-color: color-mix(in srgb, var(--accent-gold) 16%, transparent); color: var(--accent-gold);">
+                دعاء اليوم والليلة
               </span>
-              <span id="dailyPrayerCountBadge" class="text-[11px] font-bold muted-text"></span>
+              <span id="nightDayDuaBadge" class="text-[11px] font-bold muted-text"></span>
             </div>
-            <h4 id="dailyPrayerTitle" class="text-sm sm:text-base font-bold"></h4>
-            <p id="dailyPrayerDetails" class="text-xs sm:text-sm leading-relaxed muted-text"></p>
+            <h3 id="nightDayDuaTitle" class="text-base sm:text-lg font-bold leading-snug"></h3>
+            <p id="nightDayDuaExcerpt" class="text-sm sm:text-base leading-relaxed reader-font-amiri" style="font-size: 17px;"></p>
           </div>
 
-          <!-- أدعية اليوم والليلة -->
-          <div class="rounded-2xl border subtle-border surface-card p-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background-color: color-mix(in srgb, var(--accent-gold) 15%, transparent); color: var(--accent-gold);">
-                أدعية اليوم
-              </span>
-              <span id="dailyDuaTimeBadge" class="text-[11px] font-bold muted-text"></span>
-            </div>
-            <h4 id="dailyDuaTitle" class="text-sm sm:text-base font-bold"></h4>
-            <p id="dailyDuaExcerpt" class="text-xs sm:text-sm leading-relaxed reader-font-amiri" style="font-size: 16px;"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t subtle-border">
+            <button id="nightDayDuaDoneBtn" type="button" onclick="toggleCardCompletion('card_night_day_dua')" class="px-3.5 py-2 rounded-xl text-xs font-bold border subtle-border surface-card transition active:scale-95">
+              إتمام الدعاء
+            </button>
+            <button type="button" onclick="openReaderWithText('daily_prayers_duas')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white shadow-sm transition active:scale-95" style="background-color: var(--accent-primary);">
+              قراءة النص الكامل
+            </button>
           </div>
         </div>
       </div>
@@ -650,108 +660,110 @@
       30: "ومن صام ثلاثين يوماً من شعبان ناداه جبرئيل من قدام العرش: يا هذا استأنف العمل عملاً جديداً فقد غفر لك ما مضى وما تقدم من ذنوبك..."
     };
 
-    // صلوات وأدعية مخصّصة لكل يوم (1..30) في شعبان
-    function getDailyPrayersAndDuas(day) {
+    // صلاة كل يوم وليلة + دعاء اليوم والليلة لكل يوم (1..30)
+    function getNightAndDayProgram(day) {
       const isThursday = day % 7 === 0 || [3, 10, 17, 24].includes(day);
       const isFriday = [4, 11, 18, 25].includes(day);
 
-      let prayerTitle = `صلاة اليوم ${day} من شعبان وصلوات الزوال اليومية`;
-      let prayerCount = "ركعتان / صلوات شعبان";
-      let prayerDetails = "يستحب في أيام شعبان الإكثار من الصلاة على النبي وآله عند الزوال وفي كل وقت، وإقامة صلاة ركعتين أو التطوع بالصلاة التي يُكتب فيها الثواب المضاعف في شهر الرسول صلى الله عليه وآله.";
-      let duaTime = "الليل والنهار وعند الزوال";
-      let duaTitle = `دعاء اليوم ${day} من شعبان ومناجاة أهل البيت عليهم السلام`;
-      let duaExcerpt = "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاسْمَعْ دُعَائِي إِذا دَعَوْتُكَ... إِلهِي هَبْ لِي قَلْبَا يُدْنِيهِ مِنْكَ شَوْقُهُ وَلِساناً يُرْفَعُ إِلَيْكَ صِدْقُهُ».";
+      let nightDayPrayerTitle = `صلاة ليلة ونهار اليوم ${day} من شهر شعبان`;
+      let nightDayPrayerBadge = "الليلة واليوم";
+      let nightDayPrayerDesc = "يُستحب في ليلة ونهار هذا اليوم إقامة صلاة ركعتين أو التطوع بالصلاة في شهر الرسول صلى الله عليه وآله، مع صلوات كل يوم من أيام شعبان عند الزوال.";
+
+      let nightDayDuaTitle = `دعاء ليلة ونهار اليوم ${day} من شهر شعبان`;
+      let nightDayDuaBadge = "دعاء الليلة واليوم";
+      let nightDayDuaExcerpt = "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ وَمَوْضِعِ الرِّسالَةِ... إِلهِي هَبْ لِي قَلْبَا يُدْنِيهِ مِنْكَ شَوْقُهُ وَلِساناً يُرْفَعُ إِلَيْكَ صِدْقُهُ».";
 
       if (day === 1) {
-        prayerTitle = "صلاة أول ليلة ويوم غرّة شعبان وصلوات الزوال";
-        prayerCount = "ركعتان / صلاة الزوال";
-        prayerDetails = "يستحب في غرّة شعبان التوجه بالصلاة والدعاء عند الزوال بصلوات كل يوم من أيام شعبان، واستقبال الشهر بقلب خاشع ونية صادقة.";
-        duaTime = "الغروب والزوال";
-        duaTitle = "دعاء غرّة شعبان وصلوات الزوال";
-        duaExcerpt = "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ وَمَوْضِعِ الرِّسالَةِ... وَهَذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبَانُ».";
+        nightDayPrayerTitle = "صلاة أول ليلة ويوم غرّة شعبان وصلوات الزوال";
+        nightDayPrayerBadge = "أول الليلة واليوم";
+        nightDayPrayerDesc = "صلاة ركعتين في أول ليلة من شعبان ونهار غرّته، وصلوات كل يوم من أيام شعبان عند الزوال بتعظيم شهر النبي صلى الله عليه وآله.";
+        nightDayDuaTitle = "دعاء غرّة شعبان وصلوات الزوال";
+        nightDayDuaBadge = "دعاء الغرّة";
+        nightDayDuaExcerpt = "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ وَمَوْضِعِ الرِّسالَةِ... وَهَذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبَانُ».";
       } else if (day === 3) {
-        prayerTitle = "صلاة اليوم الثالث وذكرى مولد الإمام الحسين عليه السلام";
-        prayerCount = "نوافل وصلاة الزيارة";
-        prayerDetails = "يستحب في هذا اليوم المبارك الصيام وزيارة سيد الشهداء الإمام الحسين عليه السلام مع التضرع والخشوع واستحضار عظمته.";
-        duaTime = "نهار الثالث من شعبان";
-        duaTitle = "دعاء «بحق المولود في هذا اليوم» ودعاء يوم كوثر";
-        duaExcerpt = "«أللهم إني أسألك بحق المولود في هذا اليوم الموعود بشهادته قبل استهلاله وولادته... أللهم متعالي المكان، عظيم الجبروت...».";
+        nightDayPrayerTitle = "صلاة ليلة ويوم الثالث من شعبان (مولد الإمام الحسين ع)";
+        nightDayPrayerBadge = "3 شعبان • المولد";
+        nightDayPrayerDesc = "إحياء الليلة واليوم بالصلاة والنافلة وزيارة سيد الشهداء الإمام الحسين عليه السلام واستحضار بركة ولادته.";
+        nightDayDuaTitle = "دعاء «بحق المولود في هذا اليوم» ودعاء يوم كوثر";
+        nightDayDuaBadge = "دعاء اليوم الثالث";
+        nightDayDuaExcerpt = "«أللهم إني أسألك بحق المولود في هذا اليوم الموعود بشهادته قبل استهلاله وولادته... أللهم متعالي المكان، عظيم الجبروت...».";
       } else if (day === 4) {
-        prayerTitle = "صلاة اليوم الرابع وزيارة أبي الفضل العباس عليه السلام";
-        prayerCount = "صلاة الزيارة والنافلة";
-        prayerDetails = "إحياء ذكرى مولد أبي الفضل العباس عليه السلام وزيارته بالمأثور مع صلوات شعبان عند الزوال.";
-        duaTime = "الصباح والزوال";
-        duaTitle = "دعاء اليوم الرابع وزيارة قمر بني هاشم عليه السلام";
-        duaExcerpt = "«اللهم صلّ على محمد وآل محمد واعمر قلبي بطاعتك ولا تخزني بمعصيتك وارزقني مواساة من قتّرت عليه من رزقك».";
+        nightDayPrayerTitle = "صلاة ليلة ويوم الرابع من شعبان (مولد أبي الفضل العباس ع)";
+        nightDayPrayerBadge = "4 شعبان • المولد";
+        nightDayPrayerDesc = "صلاة الليلة واليوم وزيارة مولانا أبي الفضل العباس عليه السلام بالمأثور مع صلوات الزوال.";
+        nightDayDuaTitle = "دعاء الرابع من شعبان وزيارة قمر بني هاشم عليه السلام";
+        nightDayDuaBadge = "دعاء اليوم الرابع";
+        nightDayDuaExcerpt = "«اللهم صلّ على محمد وآل محمد واعمر قلبي بطاعتك ولا تخزني بمعصيتك وارزقني مواساة من قتّرت عليه من رزقك».";
       } else if (day === 5) {
-        prayerTitle = "صلاة اليوم الخامس والتهجد في ذكرى الإمام السجاد عليه السلام";
-        prayerCount = "نوافل وصلاة الليل";
-        prayerDetails = "يستحب في ذكرى مولد الإمام زين العابدين عليه السلام الإكثار من الصلاة والتهجد ومطالعة أدعية الصحيفة السجادية.";
-        duaTime = "الليل والنهار";
-        duaTitle = "دعاء اليوم الخامس ومناجاة الذاكرين والتائبين";
-        duaExcerpt = "«إلهي ألبسني لباس تقواك، واجعلني ممن يحبّك ويخشاك، وهب لي كمال الانقطاع إليك».";
+        nightDayPrayerTitle = "صلاة ليلة ويوم الخامس من شعبان (مولد الإمام السجاد ع)";
+        nightDayPrayerBadge = "5 شعبان • المولد";
+        nightDayPrayerDesc = "التهجد وصلاة الليل والنافلة في ذكرى مولد الإمام زين العابدين عليه السلام ومناجاة أهل البيت عليهم السلام.";
+        nightDayDuaTitle = "دعاء الخامس من شعبان وأدعية الصحيفة السجادية";
+        nightDayDuaBadge = "دعاء اليوم الخامس";
+        nightDayDuaExcerpt = "«إلهي ألبسني لباس تقواك، واجعلني ممن يحبّك ويخشاك، وهب لي كمال الانقطاع إليك».";
       } else if (day === 14) {
-        prayerTitle = "صلاة ليلة النصف من شعبان وصلاة جعفر الطيار عليه السلام";
-        prayerCount = "ركعتان بعد العشاء + نوافل الليل";
-        prayerDetails = "تُصلّى في ليلة النصف ركعتان بعد العشاء، وصلاة جعفر الطيار ع، وصلاة 100 ركعة أو ما تيسر منها مع إحياء الليلة بالعبادة.";
-        duaTime = "ليلة النصف (بعد العشاء والسحر)";
-        duaTitle = "دعاء «يا من إليه ملجأ العباد» ودعاء مولد الحجة ع";
-        duaExcerpt = "«يا من إليه ملجأ العباد في المهمات وإليه يفزع الخلق في الملمات... أللهم بحق ليلتنا ومولودها وحجتك وموعودها».";
+        nightDayPrayerTitle = "صلاة ليلة النصف من شعبان وصلاة جعفر الطيار عليه السلام";
+        nightDayPrayerBadge = "ليلة النصف";
+        nightDayPrayerDesc = "ركعتان بعد العشاء، وصلاة جعفر الطيار ع، وصلاة 100 ركعة أو ما تيسر منها مع إحياء الليلة بالعبادة.";
+        nightDayDuaTitle = "دعاء «يا من إليه ملجأ العباد» ودعاء مولد الحجة ع";
+        nightDayDuaBadge = "أدعية ليلة النصف";
+        nightDayDuaExcerpt = "«يا من إليه ملجأ العباد في المهمات وإليه يفزع الخلق في الملمات... أللهم بحق ليلتنا ومولودها وحجتك وموعودها».";
       } else if (day === 15) {
-        prayerTitle = "صلاة يوم النصف من شعبان وصلاة الليلة الخامسة عشر";
-        prayerCount = "4 ركعات / صلاة بين العشاءين";
-        prayerDetails = "«إذا صار النصف من شعبان فاقضوا ليلته بالعبادة ويومه بالصيام»؛ وتُستحب صلاة أربع ركعات وصلاة الليلة الخامسة عشر وزيارة الإمام الحسين ع والإمام الحجة ع.";
-        duaTime = "يوم النصف وليلتها";
-        duaTitle = "أدعية يوم وليلة النصف من شعبان (الصادق ع والنبي ص)";
-        duaExcerpt = "«أللهم اقسم لنا من خشيتك ما يحول بيننا وبين معصيتك... واغفر لي وارحمني واكفني ما أهمني واقض ديني».";
+        nightDayPrayerTitle = "صلاة ليلة ويوم النصف من شعبان (4 ركعات وصلاة الليلة)";
+        nightDayPrayerBadge = "15 شعبان • النصف";
+        nightDayPrayerDesc = "صلاة أربع ركعات وصلاة الليلة الخامسة عشر وزيارة الإمام الحسين ع والإمام الحجة عجل الله فرجه.";
+        nightDayDuaTitle = "أدعية ليلة ويوم النصف (الصادق ع والنبي ص والملجأ)";
+        nightDayDuaBadge = "أدعية النصف";
+        nightDayDuaExcerpt = "«أللهم اقسم لنا من خشيتك ما يحول بيننا وبين معصيتك... واغفر لي وارحمني واكفني ما أهمني واقض ديني».";
       } else if (day >= 24) {
-        prayerTitle = "صلوات أواخر شعبان وصلاة الجمعة الأخيرة / النافلة";
-        prayerCount = "نوافل وصلاة الليل";
-        prayerDetails = "الإكثار من الصلاة والتطوع في أواخر شعبان استعداداً لرمضان المبارك، مع صلوات الزوال والاستغفار.";
-        duaTime = "أواخر شعبان وعند الغروب";
-        duaTitle = "دعاء أواخر شعبان ودعاء الإمام زين العابدين ع في وداع شعبان";
-        duaExcerpt = "«اللهم إن لم تكن غفرت لنا فيما مضى من شعبان، فاغفر لنا فيما بقي منه... الحمد لله الذي حبانا بدينه واختصنا بملته».";
+        nightDayPrayerTitle = "صلوات ليالي وأيام أواخر شعبان والاستعداد لرمضان";
+        nightDayPrayerBadge = "أواخر شعبان";
+        nightDayPrayerDesc = "الاجتهاد في صلاة الليل والنافلة وصلوات الزوال في أواخر شعبان استعداداً لضيافة شهر رمضان.";
+        nightDayDuaTitle = "دعاء أواخر شعبان ووداعه ودعاء الصحيفة السجادية";
+        nightDayDuaBadge = "دعاء الأواخر";
+        nightDayDuaExcerpt = "«اللهم إن لم تكن غفرت لنا فيما مضى من شعبان، فاغفر لنا فيما بقي منه... الحمد لله الذي حبانا بدينه».";
       } else if (isThursday) {
-        prayerTitle = "صلاة يوم الخميس من شعبان (ركعتان)";
-        prayerCount = "ركعتان (الحمد مرة والتوحيد 100 مرة)";
-        prayerDetails = "في كل ركعة الحمد مرة و«قل هو الله أحد» مائة مرة، فإذا سلّم صلّى على النبي وآله مائة مرة، مع استحباب الصيام.";
-        duaTime = "عصر الخميس وليلة الجمعة";
-        duaTitle = "دعاء يوم الخميس وصلوات الاستغفار";
-        duaExcerpt = "«اللهم صلّ على محمد وآل محمد واجعلني من أهل طاعتك والمرضيّين عندك في الدنيا والآخرة».";
+        nightDayPrayerTitle = "صلاة ليلة ويوم الخميس من شعبان (ركعتان)";
+        nightDayPrayerBadge = "ليلة ويوم الخميس";
+        nightDayPrayerDesc = "ركعتان: في كل ركعة الحمد مرة و«قل هو الله أحد» مائة مرة، فإذا سلّم صلّى على النبي وآله مائة مرة.";
+        nightDayDuaTitle = "دعاء ليلة ويوم الخميس وصلوات الاستغفار";
+        nightDayDuaBadge = "دعاء الخميس";
+        nightDayDuaExcerpt = "«اللهم صلّ على محمد وآل محمد واجعلني من أهل طاعتك والمرضيّين عندك في الدنيا والآخرة».";
       } else if (isFriday) {
-        prayerTitle = "صلوات وأذكار يوم الجمعة في شهر شعبان";
-        prayerCount = "نوافل الجمعة وصلوات شعبان";
-        prayerDetails = "الإكثار من الصلاة على النبي محمد وآل محمد في يوم الجمعة المبارك وفي شهره الكريم شعبان.";
-        duaTime = "ساعات يوم الجمعة";
-        duaTitle = "دعاء يوم الجمعة والمناجاة الشعبانية";
-        duaExcerpt = "«اللهم صلّ على محمد وآل محمد الطيبين الطاهرين، واجعلنا من التوابين المتطهرين».";
+        nightDayPrayerTitle = "صلوات ليلة ويوم الجمعة في شهر شعبان";
+        nightDayPrayerBadge = "ليلة ويوم الجمعة";
+        nightDayPrayerDesc = "الإكثار من الصلاة على النبي محمد وآل محمد في ليلة ويوم الجمعة وفي شهر شعبان المبارك.";
+        nightDayDuaTitle = "دعاء ليلة ويوم الجمعة والمناجاة الشعبانية";
+        nightDayDuaBadge = "دعاء الجمعة";
+        nightDayDuaExcerpt = "«اللهم صلّ على محمد وآل محمد الطيبين الطاهرين، واجعلنا من التوابين المتطهرين».";
       }
 
       const fullText = `====================================================
-صلوات اليوم ${day} من شهر شعبان المبارك
+صلاة ليلة ونهار اليوم ${day} من شهر شعبان
 ====================================================
-• المقدار / الصفة: ${prayerCount}
-• التفصيل: ${prayerDetails}
+• العنوان: ${nightDayPrayerTitle}
+• الوقت: ${nightDayPrayerBadge}
+• التفاصيل: ${nightDayPrayerDesc}
 
 ====================================================
-أدعية اليوم ${day} من شهر شعبان المبارك
+دعاء ليلة ونهار اليوم ${day} من شهر شعبان
 ====================================================
-• وقت الدعاء: ${duaTime}
-• عنوان الدعاء: ${duaTitle}
+• العنوان: ${nightDayDuaTitle}
+• الوقت: ${nightDayDuaBadge}
 
-${duaExcerpt}
+${nightDayDuaExcerpt}
 
-• ذكر يومي مأثور:
+• أذكار مأثورة لليلة واليوم:
 «أستغفر الله وأسأله التوبة» (70 مرة)
 «اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ وَمَوْضِعِ الرِّسالَةِ...»`;
 
       return {
-        prayerTitle,
-        prayerCount,
-        prayerDetails,
-        duaTime,
-        duaTitle,
-        duaExcerpt,
+        nightDayPrayerTitle,
+        nightDayPrayerBadge,
+        nightDayPrayerDesc,
+        nightDayDuaTitle,
+        nightDayDuaBadge,
+        nightDayDuaExcerpt,
         fullText
       };
     }
@@ -759,8 +771,8 @@ ${duaExcerpt}
     const READER_TEXTS = {
       daily_prayers_duas: {
         id: "daily_prayers_duas",
-        title: "صلوات وأدعية اليوم المختار من شهر شعبان",
-        source: "أعمال شهر شعبان • صلوات وأدعية الأيام",
+        title: "صلاة ودعاء الليلة واليوم المختار من شعبان",
+        source: "أعمال شهر شعبان • صلوات وأدعية الليالي والأيام",
         body: ""
       },
       munajat_shaabaniyya: {
@@ -1081,7 +1093,7 @@ ${duaExcerpt}
     }
 
     /* ========================================================================
-       4. أعمال اليوم وصلوات وأدعية اليوم المخصّصة
+       4. أعمال اليوم وبطاقتا صلاة الليلة واليوم ودعاء الليلة واليوم
        ======================================================================== */
 
     function getOccasionInfo(day) {
@@ -1151,25 +1163,15 @@ ${duaExcerpt}
     }
 
     function syncDailyReaderText(day) {
-      const pd = getDailyPrayersAndDuas(day);
-      READER_TEXTS.daily_prayers_duas.title = `صلوات وأدعية اليوم ${day} من شعبان`;
-      READER_TEXTS.daily_prayers_duas.body = pd.fullText;
+      const nd = getNightAndDayProgram(day);
+      READER_TEXTS.daily_prayers_duas.title = `صلاة ودعاء الليلة واليوم ${day} من شعبان`;
+      READER_TEXTS.daily_prayers_duas.body = nd.fullText;
     }
 
     function buildActsForDay(day) {
       const occ = getOccasionInfo(day);
-      const pd = getDailyPrayersAndDuas(day);
 
       const acts = [
-        {
-          id: "daily_prayers_act",
-          timeSlot: "صلوات وأدعية اليوم",
-          title: pd.prayerTitle,
-          description: `${pd.prayerDetails} — الدعاء: ${pd.duaTitle}.`,
-          targetCount: 1,
-          readerId: "daily_prayers_duas",
-          readerLabel: "صلوات وأدعية اليوم"
-        },
         {
           id: "fasting_day",
           timeSlot: "الفجر إلى المغرب",
@@ -1344,6 +1346,14 @@ ${duaExcerpt}
       selectDay(next);
     }
 
+    function toggleCardCompletion(cardKey) {
+      const day = state.selectedDay;
+      if (!state.dayCompletions[day]) state.dayCompletions[day] = {};
+      state.dayCompletions[day][cardKey] = !state.dayCompletions[day][cardKey];
+      saveState();
+      renderTodayView();
+    }
+
     function toggleDayAct(day, actId) {
       if (!state.dayCompletions[day]) state.dayCompletions[day] = {};
       state.dayCompletions[day][actId] = !state.dayCompletions[day][actId];
@@ -1373,7 +1383,7 @@ ${duaExcerpt}
     function renderTodayView() {
       const day = state.selectedDay;
       const occ = getOccasionInfo(day);
-      const pd = getDailyPrayersAndDuas(day);
+      const nd = getNightAndDayProgram(day);
       syncDailyReaderText(day);
       const acts = buildActsForDay(day);
 
@@ -1409,14 +1419,27 @@ ${duaExcerpt}
       document.getElementById("selectedDayTitle").textContent = occ.title;
       document.getElementById("selectedDaySubtitle").textContent = occ.subtitle;
 
-      // تحديث بطاقة صلوات وأدعية اليوم
-      document.getElementById("dailyPrayersDuasHeading").textContent = `برنامج صلوات وأدعية اليوم ${day} من شعبان`;
-      document.getElementById("dailyPrayerCountBadge").textContent = pd.prayerCount;
-      document.getElementById("dailyPrayerTitle").textContent = pd.prayerTitle;
-      document.getElementById("dailyPrayerDetails").textContent = pd.prayerDetails;
-      document.getElementById("dailyDuaTimeBadge").textContent = pd.duaTime;
-      document.getElementById("dailyDuaTitle").textContent = pd.duaTitle;
-      document.getElementById("dailyDuaExcerpt").textContent = pd.duaExcerpt;
+      // تحديث بطاقة صلاة كل يوم وليلة
+      const dayMap = state.dayCompletions[day] || {};
+      const prayerDone = Boolean(dayMap.card_night_day_prayer);
+      const duaDone = Boolean(dayMap.card_night_day_dua);
+
+      document.getElementById("nightDayPrayerBadge").textContent = nd.nightDayPrayerBadge;
+      document.getElementById("nightDayPrayerTitle").textContent = nd.nightDayPrayerTitle;
+      document.getElementById("nightDayPrayerDesc").textContent = nd.nightDayPrayerDesc;
+      const prayerBtn = document.getElementById("nightDayPrayerDoneBtn");
+      prayerBtn.textContent = prayerDone ? "تمت الصلاة ✓" : "إتمام الصلاة";
+      prayerBtn.style.backgroundColor = prayerDone ? "var(--accent-primary)" : "";
+      prayerBtn.style.color = prayerDone ? "#ffffff" : "";
+
+      // تحديث بطاقة دعاء اليوم والليلة
+      document.getElementById("nightDayDuaBadge").textContent = nd.nightDayDuaBadge;
+      document.getElementById("nightDayDuaTitle").textContent = nd.nightDayDuaTitle;
+      document.getElementById("nightDayDuaExcerpt").textContent = nd.nightDayDuaExcerpt;
+      const duaBtn = document.getElementById("nightDayDuaDoneBtn");
+      duaBtn.textContent = duaDone ? "تم الدعاء ✓" : "إتمام الدعاء";
+      duaBtn.style.backgroundColor = duaDone ? "var(--accent-primary)" : "";
+      duaBtn.style.color = duaDone ? "#ffffff" : "";
 
       // تحديث بطاقة فضل الصيام
       document.getElementById("fastingMeritTitle").textContent = `ثواب صيام اليوم ${day} من شعبان`;
@@ -1424,8 +1447,7 @@ ${duaExcerpt}
 
       const container = document.getElementById("dailyActsContainer");
       container.innerHTML = "";
-      const dayMap = state.dayCompletions[day] || {};
-      let completedCount = 0;
+      let completedCount = (prayerDone ? 1 : 0) + (duaDone ? 1 : 0);
 
       acts.forEach(act => {
         const done = Boolean(dayMap[act.id]);
@@ -1482,7 +1504,7 @@ ${duaExcerpt}
         container.appendChild(card);
       });
 
-      const totalActs = acts.length;
+      const totalActs = acts.length + 2;
       const pct = totalActs > 0 ? Math.round((completedCount / totalActs) * 100) : 0;
       document.getElementById("dayProgressLabel").textContent = `${completedCount} / ${totalActs} (${pct}%)`;
       document.getElementById("dayProgressBar").style.width = `${pct}%`;
@@ -1502,11 +1524,13 @@ ${duaExcerpt}
       for (let d = 1; d <= 30; d++) {
         const acts = buildActsForDay(d);
         const map = state.dayCompletions[d] || {};
-        const doneCount = acts.filter(a => Boolean(map[a.id])).length;
+        const cardDoneCount = (map.card_night_day_prayer ? 1 : 0) + (map.card_night_day_dua ? 1 : 0);
+        const doneCount = acts.filter(a => Boolean(map[a.id])).length + cardDoneCount;
+        const dayTotal = acts.length + 2;
         totalDone += doneCount;
-        totalPossible += acts.length;
+        totalPossible += dayTotal;
 
-        const pct = acts.length > 0 ? Math.round((doneCount / acts.length) * 100) : 0;
+        const pct = dayTotal > 0 ? Math.round((doneCount / dayTotal) * 100) : 0;
         const occ = getOccasionInfo(d);
         const isCurrent = d === state.selectedDay;
 
