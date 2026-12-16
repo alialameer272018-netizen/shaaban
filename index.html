@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>شعبان المعظّم</title>
+  <title>شعبان المعظّم — الأعمال والأدعية الكاملة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -47,18 +47,17 @@
       background-color: var(--bg);
       color: var(--text);
       font-size: var(--font-size-base);
-      line-height: 1.6;
+      line-height: 1.65;
       padding-bottom: 92px;
       transition: background-color 0.25s, color 0.25s;
     }
 
     .container {
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
       padding: 14px 14px 24px;
     }
 
-    /* البطاقة العلوية (الهيدر) */
     .header-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -102,13 +101,13 @@
     }
 
     .header-title-box h1 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--text);
     }
 
     .header-title-box p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -139,7 +138,6 @@
       color: #fff;
     }
 
-    /* شريط الأيام الأفقي */
     .days-strip {
       display: flex;
       gap: 8px;
@@ -166,7 +164,6 @@
       cursor: pointer;
       flex-shrink: 0;
       transition: 0.2s;
-      position: relative;
     }
 
     .day-pill .num {
@@ -186,10 +183,6 @@
       background: var(--accent);
     }
 
-    .day-pill.done .dot {
-      background: #2e8b57;
-    }
-
     .day-pill.active {
       background: var(--primary);
       border-color: var(--primary);
@@ -201,26 +194,21 @@
       background: #fff;
     }
 
-    /* شريط المناسبة اليومية إن وجدت */
     .occasion-banner {
       background: var(--primary-light);
       color: var(--primary);
-      border: 1px solid rgba(33, 78, 58, 0.15);
+      border: 1px solid rgba(33, 78, 58, 0.16);
       border-radius: 14px;
       padding: 10px 14px;
       font-size: 0.9rem;
       font-weight: 700;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     body.dark .occasion-banner {
       color: #9be0be;
     }
 
-    /* فلاتر الأوقات */
     .filters-strip {
       display: flex;
       gap: 8px;
@@ -238,9 +226,9 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
@@ -257,7 +245,6 @@
       color: #a9e8c9;
     }
 
-    /* عنوان القسم */
     .section-heading {
       font-size: 1.05rem;
       font-weight: 800;
@@ -267,7 +254,6 @@
       color: var(--text);
     }
 
-    /* بطاقات الأعمال */
     .task-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -323,7 +309,7 @@
     }
 
     .task-sub {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -341,7 +327,7 @@
       border-radius: 12px;
       padding: 6px 12px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text);
       cursor: pointer;
       user-select: none;
@@ -382,7 +368,6 @@
       transition: width 0.25s;
     }
 
-    /* التبويبات الأخرى (المفكرة / المسبحة / الإعدادات) */
     .view-panel {
       display: none;
     }
@@ -391,7 +376,6 @@
       display: block;
     }
 
-    /* المسبحة */
     .tasbih-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -409,7 +393,7 @@
       background: var(--surface-soft);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 18px;
     }
@@ -458,7 +442,6 @@
       cursor: pointer;
     }
 
-    /* المفكرة */
     .note-input-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -493,7 +476,6 @@
       width: 100%;
     }
 
-    /* نافذة قراءة الدعاء الكاملة */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -511,10 +493,10 @@
     .modal-sheet {
       background: var(--surface);
       width: 100%;
-      max-width: 600px;
-      max-height: 86vh;
+      max-width: 640px;
+      max-height: 88vh;
       border-radius: 24px 24px 0 0;
-      padding: 20px 18px 28px;
+      padding: 20px 18px 30px;
       overflow-y: auto;
       box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
     }
@@ -526,10 +508,14 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
       margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
     }
 
     .modal-header h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--primary);
     }
@@ -559,7 +545,6 @@
       text-align: justify;
     }
 
-    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -571,7 +556,7 @@
       justify-content: space-around;
       padding: 8px 6px 12px;
       z-index: 50;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
       border-radius: 20px 20px 0 0;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
@@ -624,7 +609,6 @@
 <body>
 
   <div class="container">
-    <!-- تبويب اليوم -->
     <div id="view-today" class="view-panel active">
       <div class="header-card">
         <div class="progress-ring" id="progressRing">
@@ -632,7 +616,7 @@
         </div>
         <div class="header-title-box">
           <h1 id="dayTitle">1 شعبان المعظّم</h1>
-          <p id="daySubtitle">أعمال وأدعية شهر شعبان المبارك</p>
+          <p id="daySubtitle">شهر الرسول الأعظم ﷺ — الأعمال والأدعية الكاملة</p>
         </div>
         <div class="mode-switch">
           <button class="mode-btn active" id="modeBasic" onclick="setMode('basic')">أساسي</button>
@@ -641,20 +625,18 @@
       </div>
 
       <div class="days-strip" id="daysStrip"></div>
-
       <div class="occasion-banner" id="occasionBanner" style="display:none;"></div>
 
       <div class="filters-strip" id="filtersStrip">
         <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
-        <button class="filter-chip" data-filter="morning" onclick="setFilter('morning', this)">الصباح والنهار</button>
+        <button class="filter-chip" data-filter="morning" onclick="setFilter('morning', this)">النهار والصيام والاستغفار</button>
         <button class="filter-chip" data-filter="munajat" onclick="setFilter('munajat', this)">المناجاة والصلوات</button>
-        <button class="filter-chip" data-filter="night" onclick="setFilter('night', this)">الليل والزيارات</button>
+        <button class="filter-chip" data-filter="night" onclick="setFilter('night', this)">الليل والزيارات والأدعية</button>
       </div>
 
       <div id="tasksContainer"></div>
     </div>
 
-    <!-- تبويب المفكرة -->
     <div id="view-notes" class="view-panel">
       <div class="section-heading">مفكرة شعبان ومحاسبة النفس</div>
       <div class="note-input-card">
@@ -664,16 +646,16 @@
       <div id="notesList"></div>
     </div>
 
-    <!-- تبويب المسبحة -->
     <div id="view-tasbih" class="view-panel">
       <div class="section-heading">مسبحة الأذكار الشعبانية</div>
       <div class="tasbih-box">
         <select class="tasbih-select" id="tasbihSelect" onchange="changeTasbihPreset()">
           <option value="70|أستغفرُ اللهَ وأسألُهُ التوبة (70 مرة)">أستغفرُ اللهَ وأسألُهُ التوبة (70 مرة)</option>
-          <option value="70|أستغفرُ اللهَ الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه (70 مرة)">أستغفرُ اللهَ الذي لا إله إلا هو... (70 مرة)</option>
-          <option value="1000|لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون (1000 مرة)">تهليل شهر شعبان (1000 مرة في الشهر)</option>
-          <option value="100|اللهم صلِّ على محمد وآل محمد وعجِّل فرجهم (100 مرة)">الصلوات الشعبانية (100 مرة)</option>
-          <option value="34|الله أكبر (تسبيح الزهراء عليها السلام)">تسبيح الزهراء عليها السلام</option>
+          <option value="70|أستغفرُ اللهَ الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه (70 مرة)">أستغفرُ اللهَ الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه (70 مرة)</option>
+          <option value="33|لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون">التهليل في شهر شعبان</option>
+          <option value="100|اللهم صلِّ على محمد وآل محمد وعجِّل فرجهم (100 مرة)">الصلوات الشعبانية والإكثار من الصلاة على النبي وآله (100 مرة)</option>
+          <option value="100|سبحان الله والحمد لله ولا إله إلا الله والله أكبر (100 مرة)">التسبيحات الأربع (100 مرة)</option>
+          <option value="34|تسبيح الزهراء عليها السلام">تسبيح الزهراء عليها السلام</option>
         </select>
 
         <div class="tasbih-circle" onclick="incrementTasbih()">
@@ -685,7 +667,6 @@
       </div>
     </div>
 
-    <!-- تبويب الإعدادات -->
     <div id="view-settings" class="view-panel">
       <div class="section-heading">إعدادات التطبيق</div>
       <div class="setting-row">
@@ -693,7 +674,7 @@
         <button class="btn-secondary" onclick="toggleDarkMode()" id="darkBtn">تفعيل</button>
       </div>
       <div class="setting-row">
-        <span>حجم خط الأدعية</span>
+        <span>حجم خط الأدعية والنصوص</span>
         <div style="display:flex; gap:8px;">
           <button class="btn-secondary" onclick="changeFontSize(-1)">أ-</button>
           <button class="btn-secondary" onclick="changeFontSize(1)">أ+</button>
@@ -706,8 +687,7 @@
     </div>
   </div>
 
-  <!-- نافذة قراءة النص الكامل -->
-  <div class="modal-overlay" id="duaModal" onclick="closeModal(event)">
+  <div class="modal-overlay" id="duaModal" onclick="closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h3 id="modalTitle">عنوان الدعاء</h3>
@@ -717,7 +697,6 @@
     </div>
   </div>
 
-  <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="switchTab('today', this)">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
@@ -739,91 +718,165 @@
 
   <script>
     const OCCASIONS = {
-      1: "اليوم الأول من شهر شعبان المعظّم — استحباب الصيام والاستغفار",
+      1: "غرة شهر شعبان المعظّم — شهر النبي الأعظم محمد (صلى الله عليه وآله)",
       3: "3 شعبان — ذكرى ولادة الإمام الحسين بن علي (عليه السلام)",
       4: "4 شعبان — ذكرى ولادة أبي الفضل العباس بن أمير المؤمنين (عليه السلام)",
       5: "5 شعبان — ذكرى ولادة الإمام علي بن الحسين زين العابدين (عليه السلام)",
       11: "11 شعبان — ذكرى ولادة علي الأكبر بن الإمام الحسين (عليه السلام)",
-      13: "13 شعبان — أول الأيام البيض (يُستحب صيامه)",
+      13: "13 شعبان — أول الأيام البيض ولياليها المباركة",
       14: "14 شعبان — ثاني الأيام البيض وليلة النصف المباركة",
-      15: "15 شعبان — ذكرى ولادة الإمام المهدي المنتظر (عجّل الله فرجه الشريف)"
+      15: "15 شعبان — ذكرى ولادة الإمام الحجة المهدي المنتظر (عجّل الله فرجه الشريف)"
     };
 
     const BASE_TASKS = [
       {
-        id: "istighfar70_1",
-        section: "أعمال الصباح والنهار",
+        id: "fasting_shaaban",
+        section: "النهار والصيام والاستغفار",
+        category: "morning",
+        level: "basic",
+        title: "صيام اليوم من شهر شعبان",
+        sub: "مَن صام يوماً من شعبان وجبت له الجنة، وورد في فضل صيامه وصيام الاثنين والخميس",
+        text: "صيام شهر شعبان:\n\nورد في فضل صيام شهر شعبان روايات عديدة تُرغّب في اغتنام أيامه بالصيام؛ فمَن صام يوماً من شعبان وجبت له الجنة، ومَن صام ثلاثة أيام منه أو صام الاثنين والخميس من كل أسبوع نال عظيم الأجر والرحمة والاستعداد لرمضان المبارك."
+      },
+      {
+        id: "istighfar_70",
+        section: "النهار والصيام والاستغفار",
         category: "morning",
         level: "basic",
         title: "الاستغفار اليومي (70 مرة)",
         sub: "أستغفرُ اللهَ وأسألُهُ التوبة",
-        target: 70
+        target: 70,
+        text: "الاستغفار اليومي في شعبان (سبعين مرة):\n\nيُقال في كل يوم من شهر شعبان المعظّم: «أَسْتَغْفِرُ اللهَ وَأَسْأَلُهُ التَّوْبَةَ» سبعين مرة؛ لما في الاستغفار في هذا الشهر من تطهير القلب وتجديد العهد مع الله تعالى."
       },
       {
-        id: "istighfar70_2",
-        section: "أعمال الصباح والنهار",
+        id: "istighfar_kabir",
+        section: "النهار والصيام والاستغفار",
         category: "morning",
         level: "all",
-        title: "الاستغفار الكبير (70 مرة)",
+        title: "الاستغفار الكبير في شعبان (70 مرة)",
         sub: "أستغفرُ اللهَ الذي لا إله إلا هو الرحمن الرحيم الحي القيوم وأتوب إليه",
-        target: 70
+        target: 70,
+        text: "أَسْتَغْفِرُ اللهَ الَّذِي لا إِلهَ إِلاّ هُوَ الرَّحْمنُ الرَّحِيمُ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ، تَوْبَةَ عَبْدٍ خاضِعٍ مِسْكِينٍ لا يَسْتَطِيعُ لِنَفْسِهِ صَرْفاً وَلا عَدْلاً وَلا نَفْعاً وَلا ضَرّاً وَلا حَياةً وَلا مَوْتاً وَلا نُشُوراً.\n\nيُستحب أن يُقال في كل يوم من شعبان سبعين مرة؛ ففي الحديث أن مَن استغفر في شعبان كل يوم سبعين مرة كان كأنما استغفر في سائر الشهور ألف مرة."
       },
       {
-        id: "sadaqah",
-        section: "أعمال الصباح والنهار",
+        id: "sadaqah_day",
+        section: "النهار والصيام والاستغفار",
         category: "morning",
         level: "basic",
-        title: "الصدقة اليومية ولو بشقّ تمرة",
-        sub: "تُربّي كما يُربّى الفلوّ حتى تُوافي يوم القيامة مثل أُحد"
+        title: "الصدقة اليومية في شعبان",
+        sub: "ولو بشقّ تمرة؛ فإن الله تعالى يُربّيها لصاحبها كما يُربّي أحدكم فلوّه",
+        text: "الصدقة في شهر شعبان:\n\nيُستحب التصدق في كل يوم من شعبان ولو بشقّ تمرة أو أقل ما يُمكن؛ فقد ورد أن الله تعالى يُربّي صدقة العبد في شعبان كما يُربّي أحدكم فلوّه حتى توافي صاحبها يوم القيامة وهي مثل جبل أُحد."
       },
       {
-        id: "salawat",
-        section: "المناجاة والصلوات الشعبانية",
+        id: "quran_recitation",
+        section: "النهار والصيام والاستغفار",
+        category: "morning",
+        level: "all",
+        title: "تلاوة ما تيسّر من القرآن الكريم",
+        sub: "المداومة على ورد يومي وتدبّر معاني الهداية والرحمة",
+        text: "تلاوة القرآن الكريم:\n\nاجعل لك في كل يوم من شعبان ورداً ثابتاً من كتاب الله تعالى تتلوه بخشوع وتدبّر، وتُهدي ثوابه لرسول الله وآله الأطهار وللمؤمنين والمؤمنات."
+      },
+      {
+        id: "salawat_zawal",
+        section: "المناجاة والصلوات",
         category: "munajat",
         level: "basic",
         title: "الصلوات الشعبانية عند الزوال",
-        sub: "مروية عن الإمام زين العابدين (عليه السلام)",
+        sub: "مروية عن الإمام زين العابدين (عليه السلام) في كل يوم من شعبان وعند الزوال",
         text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ شَجَرَةِ النُّبُوَّةِ، وَمَوْضِعِ الرِّسالَةِ، وَمُخْتَلَفِ الْمَلائِكَةِ، وَمَعْدِنِ الْعِلْمِ، وَأَهْلِ بَيْتِ الْوَحْيِ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الْفُلْكِ الْجارِيَةِ فِي اللُّجَجِ الْغامِرَةِ، يَأْمَنُ مَنْ رَكِبَها، وَيَغْرَقُ مَنْ تَرَكَها، الْمُتَقَدِّمُ لَهُمْ مارِقٌ، وَالْمُتَأَخِّرُ عَنْهُمْ زاهِقٌ، وَاللاّزِمُ لَهُمْ لاحِقٌ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الْكَهْفِ الْحَصِينِ، وَغِياثِ الْمُضْطَرِّ الْمُسْتَكِينِ، وَمَلْجَإِ الْهارِبِينَ، وَعِصْمَةِ الْمُعْتَصِمِينَ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ صَلاةً كَثِيرَةً تَكُونُ لَهُمْ رِضاً وَلِحَقِّ مُحَمَّدٍ وَآلِ مُحَمَّدٍ أَداءً وَقَضاءً بِحَوْلٍ مِنْكَ وَقُوَّةٍ يا رَبَّ الْعالَمِينَ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ الطَّيِّبِينَ الأَبْرارِ الأَخْيارِ، الَّذِينَ أَوْجَبْتَ حُقُوقَهُمْ، وَفَرَضْتَ طاعَتَهُمْ وَوِلايَتَهُمْ.\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاعْمُرْ قَلْبِي بِطاعَتِكَ، وَلا تُخْزِنِي بِمَعْصِيَتِكَ، وَارْزُقْنِي مُواساةَ مَنْ قَتَّرْتَ عَلَيْهِ مِنْ رِزْقِكَ بِما وَسَّعْتَ عَلَيَّ مِنْ فَضْلِكَ، وَنَشَرْتَ عَلَيَّ مِنْ عَدْلِكَ، وَأَحْيَيْتَنِي تَحْتَ ظِلِّكَ.\nوَهذا شَهْرُ نَبِيِّكَ سَيِّدِ رُسُلِكَ شَعْبانُ الَّذِي حَفَفْتَهُ مِنْكَ بِالرَّحْمَةِ وَالرِّضْوانِ، الَّذِي كانَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَآلِهِ يَدْأَبُ فِي صِيامِهِ وَقِيامِهِ فِي لَيالِيهِ وَأَيّامِهِ بُخُوعاً لَكَ فِي إِكْرامِهِ وَإِعْظامِهِ إِلى مَحَلِّ حِمامِهِ.\nاللّهُمَّ فَأَعِنّا عَلَى الاسْتِنانِ بِسُنَّتِهِ فِيهِ، وَنَيْلِ الشَّفاعَةِ لَدَيْهِ، اللّهُمَّ وَاجْعَلْهُ لِي شَفِيعاً مُشَفَّعاً، وَطَرِيقاً إِلَيْكَ مَهْيَعاً، وَاجْعَلْنِي لَهُ مُتَّبِعاً حَتّى أَلْقاكَ يَوْمَ الْقِيامَةِ عَنِّي راضِياً، وَعَنْ ذُنُوبِي غاضِياً، قَدْ أَوْجَبْتَ لِي مِنْكَ الرَّحْمَةَ وَالرِّضْوانَ، وَأَنْزَلْتَنِي دارَ الْقَرارِ وَمَحَلَّ الأَخْيارِ."
       },
       {
         id: "munajat_shaabaniyah",
-        section: "المناجاة والصلوات الشعبانية",
+        section: "المناجاة والصلوات",
         category: "munajat",
         level: "basic",
-        title: "المناجاة الشعبانية",
-        sub: "مناجاة أمير المؤمنين والأئمة (عليهم السلام)",
+        title: "المناجاة الشعبانية المباركة",
+        sub: "مناجاة أهل البيت (عليهم السلام) في شهر شعبان",
         text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ\nاللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَاسْمَعْ دُعائِي إِذا دَعَوْتُكَ، وَاسْمَعْ نِدائِي إِذا نادَيْتُكَ، وَأَقْبِلْ عَلَيَّ إِذا ناجَيْتُكَ، فَقَدْ هَرَبْتُ إِلَيْكَ، وَوَقَفْتُ بَيْنَ يَدَيْكَ مُسْتَكِيناً لَكَ، مُتَضَرِّعاً إِلَيْكَ، راجِياً لِما لَدَيْكَ ثَوابِي، وَتَعْلَمُ ما فِي نَفْسِي، وَتَخْبُرُ حاجَتِي، وَتَعْرِفُ ضَمِيرِي، وَلا يَخْفى عَلَيْكَ أَمْرُ مُنْقَلَبِي وَمَثْوايَ، وَما أُرِيدُ أَنْ أُبْدِئَ بِهِ مِنْ مَنْطِقِي، وَأَتَفَوَّهُ بِهِ مِنْ طَلِبَتِي، وَأَرْجُوهُ لِعاقِبَتِي.\nوَقَدْ جَرَتْ مَقادِيرُكَ عَلَيَّ يا سَيِّدِي فِيما يَكُونُ مِنِّي إِلى آخِرِ عُمْرِي مِنْ سَرِيرَتِي وَعَلانِيَتِي، وَبِيَدِكَ لا بِيَدِ غَيْرِكَ زِيادَتِي وَنَقْصِي وَنَفْعِي وَضَرِّي.\nإِلهِي إِنْ حَرَمْتَنِي فَمَنْ ذَا الَّذِي يَرْزُقُنِي، وَإِنْ خَذَلْتَنِي فَمَنْ ذَا الَّذِي يَنْصُرُنِي.\nإِلهِي أَعُوذُ بِكَ مِنْ غَضَبِكَ وَحُلُولِ سَخَطِكَ.\nإِلهِي إِنْ كُنْتُ غَيْرَ مُسْتَأْهِلٍ لِرَحْمَتِكَ فَأَنْتَ أَهْلٌ أَنْ تَجُودَ عَلَيَّ بِفَضْلِ سَعَتِكَ.\nإِلهِي كَأَنِّي بِنَفْسِي واقِفَةٌ بَيْنَ يَدَيْكَ، وَقَدْ أَظَلَّها حُسْنُ تَوَكُّلِي عَلَيْكَ، فَقُلْتَ ما أَنْتَ أَهْلُهُ، وَتَغَمَّدْتَنِي بِعَفْوِكَ.\nإِلهِي إِنْ عَفَوْتَ فَمَنْ أَوْلى مِنْكَ بِذلِكَ، وَإِنْ كانَ قَدْ دَنا أَجَلِي وَلَمْ يُدْنِنِي مِنْكَ عَمَلِي فَقَدْ جَعَلْتُ الإِقْرارَ بِالذَّنْبِ إِلَيْكَ وَسِيلَتِي.\nإِلهِي قَدْ جُرْتُ عَلى نَفْسِي فِي النَّظَرِ لَها، فَلَهَا الْوَيْلُ إِنْ لَمْ تَغْفِرْ لَها.\nإِلهِي لَمْ يَزَلْ بِرُّكَ عَلَيَّ أَيّامَ حَياتِي فَلا تَقْطَعْ بِرَّكَ عَنِّي فِي مَماتِي.\nإِلهِي كَيْفَ آيَسُ مِنْ حُسْنِ نَظَرِكَ لِي بَعْدَ مَماتِي وَأَنْتَ لَمْ تُوَلِّنِي إِلاّ الْجَمِيلَ فِي حَياتِي.\nإِلهِي تَوَلَّ مِنْ أَمْرِي ما أَنْتَ أَهْلُهُ، وَعُدْ عَلَيَّ بِفَضْلِكَ عَلى مُذْنِبٍ قَدْ غَمَرَهُ جَهْلُهُ.\nإِلهِي هَبْ لِي كَمالَ الانْقِطاعِ إِلَيْكَ، وَأَنِرْ أَبْصارَ قُلُوبِنا بِضِياءِ نَظَرِها إِلَيْكَ، حَتّى تَخْرِقَ أَبْصارُ الْقُلُوبِ حُجُبَ النُّورِ فَتَصِلَ إِلى مَعْدِنِ الْعَظَمَةِ، وَتَصِيرَ أَرْواحُنا مُعَلَّقَةً بِعِزِّ قُدْسِكَ.\nإِلهِي وَاجْعَلْنِي مِمَّنْ نادَيْتَهُ فَأَجابَكَ، وَلاحَظْتَهُ فَصَعِقَ لِجَلالِكَ، فَناجَيْتَهُ سِرّاً وَعَمِلَ لَكَ جَهْراً."
       },
       {
-        id: "tahlil",
-        section: "أعمال الليل والزيارات",
+        id: "salawat_kull_waqt",
+        section: "المناجاة والصلوات",
+        category: "munajat",
+        level: "all",
+        title: "الإكثار من الصلاة على محمد وآل محمد (100 مرة)",
+        sub: "اللهم صلِّ على محمد وآل محمد وعجِّل فرجهم",
+        target: 100,
+        text: "الصلاة على محمد وآل محمد:\n\n«اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَعَجِّلْ فَرَجَهُمْ».\n\nمن أفضل الأعمال في شهر شعبان المعظّم الإكثار من الصلاة على النبي المصطفى وآله الطيبين الطاهرين (عليهم السلام) في كل وقت وحين."
+      },
+      {
+        id: "tahlil_shaaban",
+        section: "الليل والزيارات والأدعية",
         category: "night",
         level: "all",
         title: "التهليل في شهر شعبان",
         sub: "لا إله إلا الله ولا نعبد إلا إياه مخلصين له الدين ولو كره المشركون",
-        target: 33
+        target: 33,
+        text: "لا إِلهَ إِلاّ اللهُ وَلا نَعْبُدُ إِلاّ إِيّاهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْمُشْرِكُونَ.\n\nيُستحب الإكثار من هذا الذكر المبارك في ليالي وأيام شهر شعبان؛ وقد ورد في فضل إتمام ألف مرة منه في الشهر غفران الذنوب."
       },
       {
-        id: "ziyarat_amin",
-        section: "أعمال الليل والزيارات",
+        id: "ziyarat_hussein_shaaban",
+        section: "الليل والزيارات والأدعية",
+        category: "night",
+        level: "basic",
+        title: "زيارة الإمام الحسين (عليه السلام)",
+        sub: "من أفضل أعمال شهر شعبان المواظبة على زيارة سيد الشهداء (عليه السلام)",
+        text: "اَلسَّلامُ عَلَيْكَ يَا بْنَ رَسُولِ اللهِ، اَلسَّلامُ عَلَيْكَ يَا بْنَ أَمِيرِ الْمُؤْمِنِينَ، اَلسَّلامُ عَلَيْكَ يَا بْنَ فاطِمَةَ الزَّهْراءِ سَيِّدَةِ نِساءِ الْعالَمِينَ، اَلسَّلامُ عَلَيْكَ يا ثارَ اللهِ وَابْنَ ثارِهِ وَالْوِتْرَ الْمَوْتُورَ، أَشْهَدُ أَنَّكَ قَدْ أَقَمْتَ الصَّلاةَ وَآتَيْتَ الزَّكاةَ وَأَمَرْتَ بِالْمَعْرُوفِ وَنَهَيْتَ عَنِ الْمُنْكَرِ وَأَطَعْتَ اللهَ حَتّى أَتاكَ الْيَقِينُ، فَلَعَنَ اللهُ أُمَّةً قَتَلَتْكَ وَلَعَنَ اللهُ أُمَّةً ظَلَمَتْكَ وَلَعَنَ اللهُ أُمَّةً سَمِعَتْ بِذلِكَ فَرَضِيَتْ بِهِ.\n\nاللّهُمَّ إِنِّي أَتَقَرَّبُ إِلَيْكَ بِمُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَأَسْأَلُكَ أَنْ تُصَلِّيَ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَأَنْ تَجْعَلَنِي مِنَ الْمُتَمَسِّكِينَ بِوِلايَتِهِمْ وَالْمُهْتَدِينَ بِهُداهُمْ."
+      },
+      {
+        id: "night_prayer_dhikr",
+        section: "الليل والزيارات والأدعية",
         category: "night",
         level: "all",
-        title: "زيارة الإمام الحسين (عليه السلام)",
-        sub: "تُستحب المواظبة عليها في ليالي وأيام شعبان",
-        text: "اَلسَّلامُ عَلَيْكَ يَا بْنَ رَسُولِ اللهِ، اَلسَّلامُ عَلَيْكَ يَا بْنَ أَمِيرِ الْمُؤْمِنِينَ، اَلسَّلامُ عَلَيْكَ يَا بْنَ فاطِمَةَ الزَّهْراءِ سَيِّدَةِ نِساءِ الْعالَمِينَ، اَلسَّلامُ عَلَيْكَ يا ثارَ اللهِ وَابْنَ ثارِهِ وَالْوِتْرَ الْمَوْتُورَ، أَشْهَدُ أَنَّكَ قَدْ أَقَمْتَ الصَّلاةَ وَآتَيْتَ الزَّكاةَ وَأَمَرْتَ بِالْمَعْرُوفِ وَنَهَيْتَ عَنِ الْمُنْكَرِ وَأَطَعْتَ اللهَ حَتّى أَتاكَ الْيَقِينُ، فَلَعَنَ اللهُ أُمَّةً قَتَلَتْكَ وَلَعَنَ اللهُ أُمَّةً ظَلَمَتْكَ وَلَعَنَ اللهُ أُمَّةً سَمِعَتْ بِذلِكَ فَرَضِيَتْ بِهِ."
+        title: "القيام والدعاء في جوف الليل",
+        sub: "تضرّع واستغفار وقراءة ما تيسّر من الأدعية المأثورة",
+        text: "القيام والدعاء في ليالي شعبان:\n\nكان رسول الله (صلى الله عليه وآله) يواصل صيام شعبان بقيامه وتضرّعه؛ فاغتنم ليالي شعبان بصلاة الليل والخشوع والاستغفار وسؤال حوائج الدنيا والآخرة."
       }
     ];
 
     const SPECIAL_DAY_TASKS = {
-      3: [
+      1: [
         {
-          id: "dua_hussein_3",
-          section: "أعمال اليوم الخاص (3 شعبان)",
+          id: "dua_ghurrah_1",
+          section: "أعمال اليوم الأول من شعبان",
           category: "morning",
           level: "basic",
-          title: "دعاء يوم ولادة الإمام الحسين (ع)",
+          title: "دعاء مستهل شهر شعبان",
+          sub: "دعاء يُقرأ في أول يوم من شعبان المعظّم",
+          text: "اللّهُمَّ إِنِّي أَسْأَلُكَ بِحَقِّ مُحَمَّدٍ وَآلِ مُحَمَّدٍ عَلَيْهِمُ السَّلامُ أَنْ تَجْعَلَ هذَا الشَّهْرَ شَهْرَ خَيْرٍ وَبَرَكَةٍ وَرَحْمَةٍ وَمَغْفِرَةٍ، وَأَنْ تُعِينَنِي فِيهِ عَلَى الصِّيامِ وَالْقِيامِ وَغَضِّ الْبَصَرِ وَحِفْظِ اللِّسانِ، وَأَنْ تَخْتِمَهُ لِي بِالرِّضْوانِ وَالْعِتْقِ مِنَ النِّيرانِ."
+        }
+      ],
+      3: [
+        {
+          id: "dua_hussein_birth_3",
+          section: "أعمال ذكرى ولادة الإمام الحسين (3 شعبان)",
+          category: "morning",
+          level: "basic",
+          title: "دعاء اليوم الثالث (ولادة الإمام الحسين عليه السلام)",
           sub: "اللهم إني أسألك بحق المولود في هذا اليوم...",
           text: "اَللّـهُمَّ اِنّي اَسْاَلُكَ بِحَقِّ الْمَوْلُودِ في هذَا الْيَوْمِ، الْمَوْعُودِ بِشَهادَتِهِ قَبْلَ اسْتِهْلالِهِ وَوِلادَتِهِ، بَكَتْهُ السَّماءُ وَمَنْ فيها، وَالأَرْضُ وَمَنْ عَلَيْها، وَلَمّا يَطَأْ لابَتَيْها، قَتيلِ الْعَبْرَةِ، وَسَيِّدِ الأُسْرَةِ، الْمَمْدُودِ بِالنُّصْرَةِ يَوْمَ الْكَرَّةِ، الْمُعَوَّضِ مِنْ قَتْلِهِ اَنَّ الأَئِمَّةَ مِنْ نَسْلِهِ، وَالشِّفاءَ في تُرْبَتِهِ، وَالْفَوْزَ مَعَهُ في اَوْبَتِهِ، وَالأَوْصِياءَ مِنْ عِتْرَتِهِ بَعْدَ قائِمِهِمْ وَغَيْبَتِهِ حَتّى يُدْرِكُوا الأَوْتارَ، وَيَثْأَرُوا الثّارَ، وَيُرْضُوا الْجَبّارَ، وَيَكُونُوا خَيْرَ اَنْصارٍ، صَلَّى اللهُ عَلَيْهِمْ مَعَ اخْتِلافِ اللَّيلِ وَالنَّهارِ."
+        }
+      ],
+      4: [
+        {
+          id: "ziyarat_abbas_4",
+          section: "أعمال ذكرى ولادة أبي الفضل العباس (4 شعبان)",
+          category: "morning",
+          level: "basic",
+          title: "زيارة أبي الفضل العباس (عليه السلام)",
+          sub: "السلام عليك أيها العبد الصالح المطيع لله ولرسوله...",
+          text: "اَلسَّلامُ عَلَيْكَ اَيُّهَا الْعَبْدُ الصّالِحُ الْمُطِيعُ للهِ وَلِرَسُولِهِ وَلأَمِيرِ الْمُؤْمِنِينَ وَالْحَسَنِ وَالْحُسَيْنِ صَلَّى اللهُ عَلَيْهِمْ وَسَلَّمَ، اَلسَّلامُ عَلَيْكَ وَرَحْمَةُ اللهِ وَبَرَكاتُهُ وَمَغْفِرَتُهُ وَرِضْوانُهُ وَعَلى رُوحِكَ وَبَدَنِكَ، اَشْهَدُ اَنَّكَ مَضَيْتَ عَلى ما مَضى عَلَيْهِ الْبادُونَ مِنْ مُجاهِدي سَبِيلِ اللهِ وَالْمُشِيدِينَ لِكَلِمَتِهِ وَالْمُحامِينَ عَنْ دِينِهِ وَالنّاصِرِينَ لِأَوْلِيائِهِ وَالذّابِّينَ عَنْ اَوْلِيائِهِ."
+        }
+      ],
+      5: [
+        {
+          id: "ziyarat_sajjad_5",
+          section: "أعمال ذكرى ولادة الإمام زين العابدين (5 شعبان)",
+          category: "morning",
+          level: "basic",
+          title: "زيارة الإمام علي بن الحسين زين العابدين (عليه السلام)",
+          sub: "السلام عليك يا زين العابدين وسيد الساجدين...",
+          text: "اَلسَّلامُ عَلَيْكَ يا زَيْنَ الْعابِدِينَ، اَلسَّلامُ عَلَيْكَ يا سَيِّدَ السّاجِدِينَ، اَلسَّلامُ عَلَيْكَ يا بْنَ خاتَمِ النَّبِيِّينَ، اَلسَّلامُ عَلَيْكَ يا بْنَ سَيِّدِ الْوَصِيِّينَ، اَلسَّلامُ عَلَيْكَ يا بْنَ فاطِمَةَ الزَّهْراءِ سَيِّدَةِ نِساءِ الْعالَمِينَ، رَحْمَةُ اللهِ وَبَرَكاتُهُ."
         }
       ],
       15: [
@@ -832,18 +885,19 @@
           section: "أعمال النصف من شعبان (15 شعبان)",
           category: "night",
           level: "basic",
-          title: "زيارة الإمام الحجة المنتظر (عج)",
+          title: "زيارة الإمام الحجة المنتظر (عجّل الله فرجه)",
           sub: "زيارة صاحب الزمان في ليلة ويوم النصف من شعبان",
           text: "اَلسَّلامُ عَلَيْكَ يا حُجَّةَ اللهِ في اَرْضِهِ، اَلسَّلامُ عَلَيْكَ يا عَيْنَ اللهِ في خَلْقِهِ، اَلسَّلامُ عَلَيْكَ يا نُورَ اللهِ الَّذي يَهْتَدي بِهِ الْمُهْتَدُونَ وَيُفَرَّجُ بِهِ عَنِ الْمُؤْمِنينَ، اَلسَّلامُ عَلَيْكَ اَيُّهَا الْمُهَذَّبُ الْخائِفُ، اَلسَّلامُ عَلَيْكَ اَيُّهَا الْوَلِيُّ النّاصِحُ، اَلسَّلامُ عَلَيْكَ يا سَفينَةَ النَّجاةِ، اَلسَّلامُ عَلَيْكَ يا عَيْنَ الْحَياةِ، اَلسَّلامُ عَلَيْكَ صَلَّى اللهُ عَلَيْكَ وَعَلى آلِ بَيْتِكَ الطَّيِّبينَ الطّاهِرينَ، اَلسَّلامُ عَلَيْكَ عَجَّلَ اللهُ لَكَ ما وَعَدَكَ مِنَ النَّصْرِ وَظُهُورِ الأَمْرِ."
         },
         {
-          id: "tasbih_15",
+          id: "tasbih_15_shaban",
           section: "أعمال النصف من شعبان (15 شعبان)",
           category: "night",
           level: "basic",
-          title: "التسبيحات الأربع (100 مرة)",
+          title: "التسبيحات الأربع في النصف من شعبان (100 مرة)",
           sub: "سبحان الله والحمد لله ولا إله إلا الله والله أكبر",
-          target: 100
+          target: 100,
+          text: "سُبْحانَ اللهِ وَالْحَمْدُ لِلّهِ وَلا إِلهَ إِلاّ اللهُ وَاللهُ أَكْبَرُ (مائة مرة).\n\nيُستحب إتيانها في ليلة ويوم النصف من شعبان المبارك لما ورد في فضلها من سعة الرزق وغفران الذنوب."
         }
       ]
     };
@@ -852,15 +906,15 @@
       day: 1,
       mode: 'basic',
       filter: 'all',
-      progress: JSON.parse(localStorage.getItem('shaaban_progress_v2') || '{}'),
-      notes: JSON.parse(localStorage.getItem('shaaban_notes_v2') || '[]'),
+      progress: JSON.parse(localStorage.getItem('shaaban_progress_v4') || '{}'),
+      notes: JSON.parse(localStorage.getItem('shaaban_notes_v4') || '[]'),
       tasbih: { count: 0, target: 70 },
-      fontSize: parseInt(localStorage.getItem('shaaban_font_v2') || '16', 10),
-      dark: localStorage.getItem('shaaban_dark_v2') === '1'
+      fontSize: parseInt(localStorage.getItem('shaaban_font_v4') || '16', 10),
+      dark: localStorage.getItem('shaaban_dark_v4') === '1'
     };
 
     function saveProgress() {
-      localStorage.setItem('shaaban_progress_v2', JSON.stringify(state.progress));
+      localStorage.setItem('shaaban_progress_v4', JSON.stringify(state.progress));
     }
 
     function getDayTasks(day) {
@@ -895,7 +949,6 @@
       const dayKey = `d_${state.day}`;
       if (!state.progress[dayKey]) state.progress[dayKey] = {};
 
-      // حساب نسبة الإنجاز حسب النمط الحالي
       const modeTasks = allTasks.filter(t => state.mode === 'all' || t.level === 'basic');
       let completedCount = 0;
       modeTasks.forEach(t => {
@@ -911,20 +964,17 @@
       document.getElementById('progressRing').style.setProperty('--pct', pct);
       document.getElementById('progressText').textContent = `${pct}%`;
 
-      // عنوان اليوم والمناسبة
       document.getElementById('dayTitle').textContent = `${state.day} شعبان المعظّم`;
       const banner = document.getElementById('occasionBanner');
       if (OCCASIONS[state.day]) {
-        banner.style.display = 'flex';
+        banner.style.display = 'block';
         banner.textContent = `✨ ${OCCASIONS[state.day]}`;
       } else {
         banner.style.display = 'none';
       }
 
-      // تصفية البطاقات للعرض
       const visibleTasks = modeTasks.filter(t => state.filter === 'all' || t.category === state.filter);
 
-      // تجميع حسب القسم
       const grouped = {};
       visibleTasks.forEach(t => {
         if (!grouped[t.section]) grouped[t.section] = [];
@@ -1030,7 +1080,6 @@
       if (tab === 'notes') renderNotes();
     }
 
-    // المسبحة
     function changeTasbihPreset() {
       const [target] = document.getElementById('tasbihSelect').value.split('|');
       state.tasbih.target = parseInt(target, 10);
@@ -1054,20 +1103,19 @@
       document.getElementById('tasbihTarget').textContent = `الهدف: ${state.tasbih.target}`;
     }
 
-    // المفكرة
     function addNote() {
       const input = document.getElementById('noteInput');
       const text = input.value.trim();
       if (!text) return;
       state.notes.unshift({ id: Date.now(), day: state.day, text });
-      localStorage.setItem('shaaban_notes_v2', JSON.stringify(state.notes));
+      localStorage.setItem('shaaban_notes_v4', JSON.stringify(state.notes));
       input.value = '';
       renderNotes();
     }
 
     function deleteNote(id) {
       state.notes = state.notes.filter(n => n.id !== id);
-      localStorage.setItem('shaaban_notes_v2', JSON.stringify(state.notes));
+      localStorage.setItem('shaaban_notes_v4', JSON.stringify(state.notes));
       renderNotes();
     }
 
@@ -1088,7 +1136,6 @@
       `).join('');
     }
 
-    // الإعدادات
     function applySettings() {
       document.body.classList.toggle('dark', state.dark);
       document.getElementById('darkBtn').textContent = state.dark ? 'إيقاف' : 'تفعيل';
@@ -1097,13 +1144,13 @@
 
     function toggleDarkMode() {
       state.dark = !state.dark;
-      localStorage.setItem('shaaban_dark_v2', state.dark ? '1' : '0');
+      localStorage.setItem('shaaban_dark_v4', state.dark ? '1' : '0');
       applySettings();
     }
 
     function changeFontSize(delta) {
       state.fontSize = Math.min(22, Math.max(14, state.fontSize + delta));
-      localStorage.setItem('shaaban_font_v2', state.fontSize);
+      localStorage.setItem('shaaban_font_v4', state.fontSize);
       applySettings();
     }
 
